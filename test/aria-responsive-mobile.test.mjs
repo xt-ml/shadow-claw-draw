@@ -345,3 +345,110 @@ test("Component root wrapper CSS classes stay aligned with .scdraw-* BEM selecto
     );
   }
 });
+
+test("Animation UI Components: ARIA, container queries, coarse touch targets, swipe guard, and Trusted Types safety", async () => {
+  const files = [
+    "shadow-claw-draw-timeline.js",
+    "shadow-claw-draw-animation-stage.js",
+    "shadow-claw-draw-export-panel.js",
+    "shadow-claw-draw-capture-panel.js",
+    "shadow-claw-draw-animation-workbench/shadow-claw-draw-animation-workbench.js",
+  ];
+
+  for (const rel of files) {
+    const src = await readComp(rel);
+    assert.doesNotMatch(
+      src,
+      /\b(alert|confirm|prompt)\s*\(/,
+      `${rel} must not use blocking dialogs`,
+    );
+    assert.match(src, /SHARED_STYLES/, `${rel} must include SHARED_STYLES`);
+  }
+
+  const timelineSrc = await readComp("shadow-claw-draw-timeline.js");
+  assert.match(timelineSrc, /role="listbox"/);
+  assert.match(timelineSrc, /aria-live="polite"/);
+  assert.match(timelineSrc, /touch-action:\s*pan-x/);
+  assert.match(timelineSrc, /44px/);
+
+  const wbSrc = await readComp(
+    "shadow-claw-draw-animation-workbench/shadow-claw-draw-animation-workbench.js",
+  );
+  assert.match(wbSrc, /@container\s+shadow-claw-draw-animation-workbench/);
+  assert.match(wbSrc, /@supports\s+not\s*\(container-type:\s*inline-size\)/);
+  assert.match(wbSrc, /installPageSwipeGuard/);
+  assert.match(wbSrc, /setupWorkbenchFullscreen/);
+  assert.match(wbSrc, /prefers-reduced-motion/);
+
+  const layersSrc = await readComp("shadow-claw-draw-layers-panel.js");
+  assert.match(layersSrc, /scdraw-layers__body/);
+  assert.match(layersSrc, /\.scdraw-layers__body[\s\S]*overflow-y:\s*auto/);
+  assert.match(layersSrc, /\.scdraw-layers__body[\s\S]*touch-action:\s*pan-y/);
+
+  const exportSrc = await readComp("shadow-claw-draw-export-panel.js");
+  assert.match(exportSrc, /scdraw-exp-bg-transparent/);
+  assert.match(exportSrc, /scdraw-exp-bg-color/);
+  assert.match(exportSrc, /set_background/);
+  assert.match(exportSrc, /scdraw-exp-resolution/);
+  assert.match(exportSrc, /scdraw-exp-quality/);
+  assert.match(exportSrc, /scdraw-exp-include-audio/);
+  assert.match(exportSrc, /scdraw-exp-audio-bitrate/);
+  assert.match(exportSrc, /scdraw-exp-video-preview/);
+
+  // Layout & overflow regression checks
+  assert.doesNotMatch(
+    wbSrc,
+    /\.scdraw-anim-wb__timeline-dock\s*\{[^}]*height:\s*196px/,
+  );
+  assert.match(
+    wbSrc,
+    /\.scdraw-anim-wb__timeline-dock\s*\{[^}]*height:\s*auto[^}]*flex:\s*0\s+0\s+auto/,
+  );
+  assert.doesNotMatch(wbSrc, /\.scdraw-anim-wb__pane\s*>\s*\*\s*\{/);
+  assert.match(
+    wbSrc,
+    /\.scdraw-anim-wb__right-tabs\s*\{[^}]*flex:\s*0\s+0\s+auto/,
+  );
+  assert.match(wbSrc, /:host\s*\{[^}]*overflow-y:\s*visible/);
+  assert.match(
+    wbSrc,
+    /:host\(\.scdraw-workbench--fullscreen\)\s+\.scdraw-anim-wb[\s\S]*?overflow-y:\s*auto/,
+  );
+  assert.match(
+    wbSrc,
+    /\.scdraw-anim-wb__workspace\s*\{[^}]*flex:\s*1\s+0\s+clamp\(/,
+  );
+
+  assert.match(timelineSrc, /class="scdraw-timeline scdraw-scrollable"/);
+  assert.match(
+    timelineSrc,
+    /\.scdraw-timeline\s*\{[^}]*height:\s*auto[^}]*overflow-y:\s*auto/,
+  );
+  assert.match(
+    timelineSrc,
+    /\.scdraw-timeline__trim\s*\{[^}]*flex:\s*0\s+0\s+auto/,
+  );
+
+  const captureSrc = await readComp("shadow-claw-draw-capture-panel.js");
+  assert.match(captureSrc, /scdraw-cap-mic/);
+  assert.match(captureSrc, /scdraw-cap-audio-mode/);
+  assert.match(captureSrc, /scdraw-cap-mic-device/);
+  assert.match(captureSrc, /scdraw-cap-res/);
+  for (const [label, src, bodyCls] of [
+    ["shadow-claw-draw-export-panel.js", exportSrc, "scdraw-export__body"],
+    ["shadow-claw-draw-capture-panel.js", captureSrc, "scdraw-capture__body"],
+  ]) {
+    assert.match(
+      src,
+      /:host\s*\{[^}]*height:\s*100%[^}]*min-height:\s*0[^}]*overflow:\s*hidden/,
+      `${label} :host must constrain height cleanly for scrolling`,
+    );
+    assert.match(
+      src,
+      new RegExp(
+        `\\.${bodyCls}\\s*\\{[^}]*flex:\\s*1\\s+1\\s+0[^}]*overflow-y:\\s*auto[^}]*touch-action:\\s*pan-y[^}]*scrollbar-gutter:\\s*stable`,
+      ),
+      `${label} .${bodyCls} must scroll vertically`,
+    );
+  }
+});
