@@ -1,15 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createAnimationDocument,
-  cloneAnimationDocument,
-  applyAnimationCommand,
-  getEffectiveFrameRange,
-  computePlaybackSequence,
-  computeTotalDurationMs,
-  formatTimecode,
-} from "../.agents/scripts/shadow-claw-draw-animation.js";
-import { normalizeVectorElement } from "../.agents/scripts/shadow-claw-draw-vector.js";
+import { createAnimationDocument } from "../.agents/scripts/shadow-claw-draw-animation/create-animation-document.js";
+import { cloneAnimationDocument } from "../.agents/scripts/shadow-claw-draw-animation/clone-animation-document.js";
+import { applyAnimationCommand } from "../.agents/scripts/shadow-claw-draw-animation/apply-animation-command.js";
+import { getEffectiveFrameRange } from "../.agents/scripts/shadow-claw-draw-animation/get-effective-frame-range.js";
+import { computePlaybackSequence } from "../.agents/scripts/shadow-claw-draw-animation/compute-playback-sequence.js";
+import { computeTotalDurationMs } from "../.agents/scripts/shadow-claw-draw-animation/compute-total-duration-ms.js";
+import { formatTimecode } from "../.agents/scripts/shadow-claw-draw-animation/format-timecode.js";
+import { normalizeVectorElement } from "../.agents/scripts/shadow-claw-draw-vector/normalize-vector-element.js";
 
 test("Animation Model: createAnimationDocument initializes defaults for vector and bitmap modes", () => {
   const vecAnim = createAnimationDocument({ mode: "vector" });

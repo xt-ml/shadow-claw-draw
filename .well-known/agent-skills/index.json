@@ -261,193 +261,895 @@
       "name": "shadow-claw-draw-animation-stage",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-animation-stage.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-animation-stage.js",
-      "digest": "sha256:15a6d7c2896c822d2f4154a4491ec75645e5e17bb82e486dda36166e1311f894"
+      "digest": "sha256:37ab792ecb5f355b7483f355496b740a242cad11b41f7063a16ae1aa667cd216"
+    },
+    {
+      "name": "resolve-animation-responsive-layout",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-animation-responsive-layout.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-animation-workbench/resolve-animation-responsive-layout.js",
+      "digest": "sha256:e8d19b63b69a9bfccaf7348fcede6c27fe10466265866d9067324f007d1f7494"
     },
     {
       "name": "shadow-claw-draw-animation-workbench",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-animation-workbench.",
-      "url": "../../.agents/scripts/components/shadow-claw-draw-animation-workbench.js",
-      "digest": "sha256:aa361c4b9553f2b73e20af4a6229d0aab11feb76be53298c8c793f68c95b0ffe"
+      "url": "../../.agents/scripts/components/shadow-claw-draw-animation-workbench/shadow-claw-draw-animation-workbench.js",
+      "digest": "sha256:94db647758e76e5b8de5ddd913cef4eb4e395d56de7dc1c3ff777b0072668f9a"
+    },
+    {
+      "name": "client-to-bitmap-point",
+      "description": "Portable ESM engine logic and tool execution handler for client-to-bitmap-point.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/client-to-bitmap-point.js",
+      "digest": "sha256:ddad9ded88973340430fdd7ab0d18651f9679b1b6cc9e3f664f9a4100d6584ab"
+    },
+    {
+      "name": "compute-brush-cursor-radius",
+      "description": "Portable ESM engine logic and tool execution handler for compute-brush-cursor-radius.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/compute-brush-cursor-radius.js",
+      "digest": "sha256:6b0f2f3ded85f80678c697ba8a7767e01224e35bad315572bcc4d897ebf77a6b"
+    },
+    {
+      "name": "compute-fit-scale",
+      "description": "Portable ESM engine logic and tool execution handler for compute-fit-scale.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/compute-fit-scale.js",
+      "digest": "sha256:b7db26e0795cacc854123f6776ad15fc1eeeeb05476795bed2d4cf094fd5fd8f"
+    },
+    {
+      "name": "is-point-inside-rect",
+      "description": "Portable ESM engine logic and tool execution handler for is-point-inside-rect.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/is-point-inside-rect.js",
+      "digest": "sha256:02e57835b620806b1975c011c61ac1efb8b80d38563a60d71919caf135ef4117"
     },
     {
       "name": "shadow-claw-draw-bitmap-canvas",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-bitmap-canvas.",
-      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas.js",
-      "digest": "sha256:eb41be351cdb41eb8d681a8596ffd1e1a77ca6acb93a01951f670846f4038a67"
+      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/shadow-claw-draw-bitmap-canvas.js",
+      "digest": "sha256:4d81bd77dd1ceb41f14acf6f8afdf6c7cc8dbeb0f1ff9cdfcadd8cf8e8f1681f"
+    },
+    {
+      "name": "translate-selection-rect",
+      "description": "Portable ESM engine logic and tool execution handler for translate-selection-rect.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/translate-selection-rect.js",
+      "digest": "sha256:c83102e290b78c6c406b6a43a1f8d3e88d95c2b4ce9d9aaf1626026d6debe29a"
+    },
+    {
+      "name": "resolve-bitmap-responsive-layout",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-bitmap-responsive-layout.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-workbench/resolve-bitmap-responsive-layout.js",
+      "digest": "sha256:b7c9e67e91a0b9a951ac6e35b5ad49307a0626967ef91786dfb586590c2fba3a"
     },
     {
       "name": "shadow-claw-draw-bitmap-workbench",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-bitmap-workbench.",
-      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-workbench.js",
-      "digest": "sha256:3ff7f959094476687314768d3b7f660ce8efdce3800b07893e9175d4c1982db6"
+      "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-workbench/shadow-claw-draw-bitmap-workbench.js",
+      "digest": "sha256:697667e54aff33ad95df4ab3f18bf23ba3c7e3eabfc81638ca5a66a0f169fa05"
     },
     {
       "name": "shadow-claw-draw-capture-panel",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-capture-panel.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-capture-panel.js",
-      "digest": "sha256:a8e2fd7e2f407d74f8c0ef7af00e560f9a09c5e388ca23bda43349fa9f27952d"
+      "digest": "sha256:23a832264905b5da9687c9b3118970d4566874544a10c587c884289cb32ffbe9"
     },
     {
       "name": "shadow-claw-draw-export-panel",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-export-panel.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-export-panel.js",
-      "digest": "sha256:4c53ecc87f6280054e93f0d8e551b2d8d3fc11103de6ab326409bc6f47e5e2b1"
+      "digest": "sha256:a7e45fa941dbe64532f6df1b5f11393ba15fd5a32b8ed429d0efe92f0456176b"
+    },
+    {
+      "name": "get-filter-control-descriptors",
+      "description": "Portable ESM engine logic and tool execution handler for get-filter-control-descriptors.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-filter-panel/get-filter-control-descriptors.js",
+      "digest": "sha256:7d56f7c35df7de68ffedd04ccab915123940a1cc7cd3d68dc0400220afca09bc"
     },
     {
       "name": "shadow-claw-draw-filter-panel",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-filter-panel.",
-      "url": "../../.agents/scripts/components/shadow-claw-draw-filter-panel.js",
-      "digest": "sha256:0834ae8eee9fd1c602adffac01000ee321d678538d70f08a54aa19c719cf2eab"
+      "url": "../../.agents/scripts/components/shadow-claw-draw-filter-panel/shadow-claw-draw-filter-panel.js",
+      "digest": "sha256:92f563eea15139faff315bba7ceba20fc120d6b731ba283bf21a4e99f0a9a816"
     },
     {
       "name": "shadow-claw-draw-inspector",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-inspector.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-inspector.js",
-      "digest": "sha256:4b9081d561faa1e9a03842216bc6e4dd796c23078b50f7757f8861859dd7bf4b"
+      "digest": "sha256:9f3017e1db6cdd75c705c4efd2aaac369a856ab83df9b9302a074e2c4205fe41"
     },
     {
       "name": "shadow-claw-draw-layers-panel",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-layers-panel.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-layers-panel.js",
-      "digest": "sha256:73c270cf9711e90cdbcfea8f93ce21413d4600a42ffea30e3d34b0d41737e26e"
+      "digest": "sha256:a5db2adbe5dee5fed2858794b819fe80828800819e1c03852e606834c8aff828"
     },
     {
       "name": "shadow-claw-draw-resize-handle",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-resize-handle.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-resize-handle.js",
-      "digest": "sha256:2f62085f6263e5f10b549b5f8344743a4683346770cc10f0de883ad51fe7da40"
+      "digest": "sha256:d0d50e9ce2074fcf5c1fe77f3d06ff29fa1e3bd0cce8654b739c52cd7444410e"
     },
     {
       "name": "shadow-claw-draw-status-bar",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-status-bar.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-status-bar.js",
-      "digest": "sha256:27571af696f6ae249c3dd3a4f485e999d27dbf697796d3140ee6f6084ad93c8a"
+      "digest": "sha256:d8bd37c57bb71f2054366b7be28cd1c38685cb79efdb269141f4e6dcb39b3baf"
+    },
+    {
+      "name": "compute-workspace-grid-columns",
+      "description": "Portable ESM engine logic and tool execution handler for compute-workspace-grid-columns.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-styles/compute-workspace-grid-columns.js",
+      "digest": "sha256:67311e95d4ac2069e37e58e436367ee483f90dd21e463bb55f7dc4529f5b157a"
+    },
+    {
+      "name": "install-page-swipe-guard",
+      "description": "Portable ESM engine logic and tool execution handler for install-page-swipe-guard.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-styles/install-page-swipe-guard.js",
+      "digest": "sha256:0858d02edf4f1791a03d703339de9cb30c7a5b6a0ce85d13dd9ba51472dfbdeb"
+    },
+    {
+      "name": "resolve-workbench-fullscreen-state",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-workbench-fullscreen-state.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-styles/resolve-workbench-fullscreen-state.js",
+      "digest": "sha256:16e45f3c3fcb57200119fccf3fc1c3ff35ff755b27db1fdffc08b9be33a6c6f8"
+    },
+    {
+      "name": "setup-workbench-fullscreen",
+      "description": "Portable ESM engine logic and tool execution handler for setup-workbench-fullscreen.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-styles/setup-workbench-fullscreen.js",
+      "digest": "sha256:cc8b42f16e2fb6ee0e9680649dd29e0d961cc74c788ace85a346ed79eb04a6c7"
     },
     {
       "name": "shadow-claw-draw-styles",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-styles.",
-      "url": "../../.agents/scripts/components/shadow-claw-draw-styles.js",
-      "digest": "sha256:0bfa2a379bde2eb28f43bb8f097e9bddffd760f1f8a86512197649cacb1f2e0b"
+      "url": "../../.agents/scripts/components/shadow-claw-draw-styles/shadow-claw-draw-styles.js",
+      "digest": "sha256:9f578e3ced9968a12cb71b49b9b46e6efe23eaad0500c7ad1b09bcbfd26df574"
     },
     {
       "name": "shadow-claw-draw-timeline",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-timeline.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-timeline.js",
-      "digest": "sha256:e1f847f67a897c0f6716eec74e416f0b67ae27e09fdf0f66b45d2da3693d2d16"
+      "digest": "sha256:5a4c1793b4ce6bd94fb74455412c7e78b1007d6bac016e7bfee2c8f60d142f98"
+    },
+    {
+      "name": "get-toolbox-items-for-mode",
+      "description": "Portable ESM engine logic and tool execution handler for get-toolbox-items-for-mode.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-toolbox/get-toolbox-items-for-mode.js",
+      "digest": "sha256:fb7944c47cd5936a22a050add04b4665e2b5f66749a7ab2a00a81b682299a120"
     },
     {
       "name": "shadow-claw-draw-toolbox",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-toolbox.",
-      "url": "../../.agents/scripts/components/shadow-claw-draw-toolbox.js",
-      "digest": "sha256:109953b0173576b6a911d5dddffc8fc0aaf42b9e6d94b4b7e1ac58fc456228b4"
+      "url": "../../.agents/scripts/components/shadow-claw-draw-toolbox/shadow-claw-draw-toolbox.js",
+      "digest": "sha256:c73eeae9a83d5a56f790351a21a3a25ca99625a7a295fafb9893ba27a536d4f0"
+    },
+    {
+      "name": "client-to-svg-point",
+      "description": "Portable ESM engine logic and tool execution handler for client-to-svg-point.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/client-to-svg-point.js",
+      "digest": "sha256:adcc7a804841fb1bd8d5188a8e8a272db57e724844c29c874cd08f5d04f3c4aa"
+    },
+    {
+      "name": "compute-fit-scale",
+      "description": "Portable ESM engine logic and tool execution handler for compute-fit-scale.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/compute-fit-scale.js",
+      "digest": "sha256:eca40ccb8480fb72528e29bcbb752b3662da6e746a7661ee1af5b6ae309c39c4"
+    },
+    {
+      "name": "compute-keyboard-nudge",
+      "description": "Portable ESM engine logic and tool execution handler for compute-keyboard-nudge.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/compute-keyboard-nudge.js",
+      "digest": "sha256:6cfc8599ddee0bb803875cd1b87572f180eb1f399cef6e67ebb0cbdbcd619cf7"
+    },
+    {
+      "name": "compute-marquee-selection",
+      "description": "Portable ESM engine logic and tool execution handler for compute-marquee-selection.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/compute-marquee-selection.js",
+      "digest": "sha256:7c71d45bfc86f8e5e703911a154fbfd5900dfdaa9a5aa676e7cfc3842b408637"
+    },
+    {
+      "name": "pen-constants",
+      "description": "Portable ESM engine logic and tool execution handler for pen-constants.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/pen-constants.js",
+      "digest": "sha256:bce8b77169990e4614a701ad984494671e7de2ff9dcb74f2b107903b268768d5"
+    },
+    {
+      "name": "process-pen-pointer-down",
+      "description": "Portable ESM engine logic and tool execution handler for process-pen-pointer-down.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/process-pen-pointer-down.js",
+      "digest": "sha256:9630664aaf3379544273b817b0dda4cb7b05617bdac1e5aa6bff197ab46229c1"
     },
     {
       "name": "shadow-claw-draw-vector-canvas",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-vector-canvas.",
-      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-canvas.js",
-      "digest": "sha256:8791781fa5d4a12fee34862b220ac238b2976074d6a814435a544de18165e165"
+      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/shadow-claw-draw-vector-canvas.js",
+      "digest": "sha256:ea8de8614ecd5b7766a8e0c44269268879205996a5e4b17648272c6323df220b"
+    },
+    {
+      "name": "resolve-draw-responsive-layout",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-draw-responsive-layout.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-workbench/resolve-draw-responsive-layout.js",
+      "digest": "sha256:f75dc2c84843123e5bf27250504cf7bc11345244e86154833d0fad665b9b4202"
     },
     {
       "name": "shadow-claw-draw-vector-workbench",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-vector-workbench.",
-      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-workbench.js",
-      "digest": "sha256:668ebac1fbda0d75c3be74ab8915f69d3e64ef0a782bc5e2938b5c1f523c12c0"
+      "url": "../../.agents/scripts/components/shadow-claw-draw-vector-workbench/shadow-claw-draw-vector-workbench.js",
+      "digest": "sha256:19fe3bd00b19c29dfeb5cd678160bc8e2824b7ddce0c2a50057e398627c64f47"
+    },
+    {
+      "name": "types",
+      "description": "Portable ESM engine logic and tool execution handler for types.",
+      "url": "../../.agents/scripts/components/types.js",
+      "digest": "sha256:5a1710fc2692728d24d5c928853eb4ad57ff47f41d188f143c3bb45f4e361d93"
+    },
+    {
+      "name": "handle-tool-dispatch",
+      "description": "Portable ESM engine logic and tool execution handler for handle-tool-dispatch.",
+      "url": "../../.agents/scripts/shadow-claw-draw-adapter/handle-tool-dispatch.js",
+      "digest": "sha256:625b2942b4aca7713c8cca096277b19c3163321cce9421299ee46fdeaca05d93"
+    },
+    {
+      "name": "register-native-web-mcp",
+      "description": "Portable ESM engine logic and tool execution handler for register-native-web-mcp.",
+      "url": "../../.agents/scripts/shadow-claw-draw-adapter/register-native-web-mcp.js",
+      "digest": "sha256:22c24ca773de564c4cbccaa98f04e45f8a9f20ffc9bde46f005d2c740f72eda7"
+    },
+    {
+      "name": "restore-vector-studio-if-default-pages",
+      "description": "Portable ESM engine logic and tool execution handler for restore-vector-studio-if-default-pages.",
+      "url": "../../.agents/scripts/shadow-claw-draw-adapter/restore-vector-studio-if-default-pages.js",
+      "digest": "sha256:5ca015198ef5d489cc525f36243b4a7154d919fe3e7fa5f7a65082a9b22be1a5"
     },
     {
       "name": "shadow-claw-draw-adapter",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-adapter.",
-      "url": "../../.agents/scripts/shadow-claw-draw-adapter.js",
-      "digest": "sha256:8dffe9756f287de7a06bb2314c53f5ac546f070b8a57e69a402553f8484b973a"
+      "url": "../../.agents/scripts/shadow-claw-draw-adapter/shadow-claw-draw-adapter.js",
+      "digest": "sha256:e95de3bf4eff4377c79ec9ccc5143028995c3af8432ea1dcf4060ca34f7afb02"
     },
     {
-      "name": "shadow-claw-draw-anim-svg",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-anim-svg.",
-      "url": "../../.agents/scripts/shadow-claw-draw-anim-svg.js",
-      "digest": "sha256:6e97459172dba99e60628d3a249eead5c43bf9fdab9aa0d9a9c939492069503d"
+      "name": "compute-animated-svg-viewport",
+      "description": "Portable ESM engine logic and tool execution handler for compute-animated-svg-viewport.",
+      "url": "../../.agents/scripts/shadow-claw-draw-anim-svg/compute-animated-svg-viewport.js",
+      "digest": "sha256:1052e9ca7a089a102144b0e8bcf7e1455872863961f9c72e9a3e280f896c7840"
     },
     {
-      "name": "shadow-claw-draw-animation",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-animation.",
-      "url": "../../.agents/scripts/shadow-claw-draw-animation.js",
-      "digest": "sha256:4fe238647eda791eec9189dfe36c5178ca207329d861fff545033b918076267c"
+      "name": "parse-animated-svg-to-animation-document",
+      "description": "Portable ESM engine logic and tool execution handler for parse-animated-svg-to-animation-document.",
+      "url": "../../.agents/scripts/shadow-claw-draw-anim-svg/parse-animated-svg-to-animation-document.js",
+      "digest": "sha256:155676954b6e862e4e6d8a6cbbb5cbd6323c354291d82d7d012e0cff3a1b8f47"
     },
     {
-      "name": "shadow-claw-draw-apng-codec",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-apng-codec.",
-      "url": "../../.agents/scripts/shadow-claw-draw-apng-codec.js",
-      "digest": "sha256:e9c586ad277018c16b4ea21d5135d641494fae6e738a8ced732d52b5b7c17dc7"
+      "name": "serialize-animated-vector-document-to-svg",
+      "description": "Portable ESM engine logic and tool execution handler for serialize-animated-vector-document-to-svg.",
+      "url": "../../.agents/scripts/shadow-claw-draw-anim-svg/serialize-animated-vector-document-to-svg.js",
+      "digest": "sha256:b66eb6f5aeaad4b0278dc09988f3cf9f39355123c64b07b5c1718887556a4096"
     },
     {
-      "name": "shadow-claw-draw-bitmap",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-bitmap.",
-      "url": "../../.agents/scripts/shadow-claw-draw-bitmap.js",
-      "digest": "sha256:3d468ab31f56414fa1b09716033e33b72cfa7b8fb08cc3cc1943e45031f4c308"
+      "name": "apply-animation-command",
+      "description": "Portable ESM engine logic and tool execution handler for apply-animation-command.",
+      "url": "../../.agents/scripts/shadow-claw-draw-animation/apply-animation-command.js",
+      "digest": "sha256:856a6c6d2ed1a8665a195c34ee762a25a34a07be9a3609a43d03b30ae50bdc72"
     },
     {
-      "name": "shadow-claw-draw-capture",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-capture.",
-      "url": "../../.agents/scripts/shadow-claw-draw-capture.js",
-      "digest": "sha256:5ef5545d025be5ef2ba9ef74a37e1d1fe9eb17c9d220c248d88f8f3330a3ca2f"
+      "name": "clone-animation-document",
+      "description": "Portable ESM engine logic and tool execution handler for clone-animation-document.",
+      "url": "../../.agents/scripts/shadow-claw-draw-animation/clone-animation-document.js",
+      "digest": "sha256:8aab7ece7652444f30701362ab071c85eed2946add790b2274d1b46ca1956721"
+    },
+    {
+      "name": "clone-frame-doc",
+      "description": "Portable ESM engine logic and tool execution handler for clone-frame-doc.",
+      "url": "../../.agents/scripts/shadow-claw-draw-animation/clone-frame-doc.js",
+      "digest": "sha256:e05092779c17afd2eeaf62d7831a47831c690e144439a7b6edd1ab0e77268c4e"
+    },
+    {
+      "name": "compute-playback-sequence",
+      "description": "Portable ESM engine logic and tool execution handler for compute-playback-sequence.",
+      "url": "../../.agents/scripts/shadow-claw-draw-animation/compute-playback-sequence.js",
+      "digest": "sha256:e14447706d24ca219f788e785fcfddc2aeb138ea24ec86d54bdec8a5d57465fa"
+    },
+    {
+      "name": "compute-total-duration-ms",
+      "description": "Portable ESM engine logic and tool execution handler for compute-total-duration-ms.",
+      "url": "../../.agents/scripts/shadow-claw-draw-animation/compute-total-duration-ms.js",
+      "digest": "sha256:2ecd0a1041391894f3d08acd7cb93a67255412c80edd30b463919bbba89fda98"
+    },
+    {
+      "name": "create-animation-document",
+      "description": "Portable ESM engine logic and tool execution handler for create-animation-document.",
+      "url": "../../.agents/scripts/shadow-claw-draw-animation/create-animation-document.js",
+      "digest": "sha256:cb73465ac5ecdd4324d2a25fc6984a6401e6712750bd8635dab398a98b271c41"
+    },
+    {
+      "name": "create-animation-frame",
+      "description": "Portable ESM engine logic and tool execution handler for create-animation-frame.",
+      "url": "../../.agents/scripts/shadow-claw-draw-animation/create-animation-frame.js",
+      "digest": "sha256:44567687a5486baafc709ac3ede7ed501c88cddf37171a1ce7276074935fb75e"
+    },
+    {
+      "name": "format-timecode",
+      "description": "Portable ESM engine logic and tool execution handler for format-timecode.",
+      "url": "../../.agents/scripts/shadow-claw-draw-animation/format-timecode.js",
+      "digest": "sha256:c6bba4ad3d218440a57eca9e23492872c2157238ee83303751b192093014809a"
+    },
+    {
+      "name": "get-effective-frame-range",
+      "description": "Portable ESM engine logic and tool execution handler for get-effective-frame-range.",
+      "url": "../../.agents/scripts/shadow-claw-draw-animation/get-effective-frame-range.js",
+      "digest": "sha256:1ca862e7cad72a77a80ffc79a381ddfd1f1d749e9253099a5e3714ca8d829329"
+    },
+    {
+      "name": "concat-uint8-arrays",
+      "description": "Portable ESM engine logic and tool execution handler for concat-uint8-arrays.",
+      "url": "../../.agents/scripts/shadow-claw-draw-apng-codec/concat-uint8-arrays.js",
+      "digest": "sha256:c03deb9f17271bd42fe1a849842055a4e490d11ce41554f8aa5cafa760c18e55"
+    },
+    {
+      "name": "constants",
+      "description": "Portable ESM engine logic and tool execution handler for constants.",
+      "url": "../../.agents/scripts/shadow-claw-draw-apng-codec/constants.js",
+      "digest": "sha256:de04a65ea3dd043d95d33627b3953b76d9da2bc8092853bfde5b5581a1759c86"
+    },
+    {
+      "name": "crc32",
+      "description": "Portable ESM engine logic and tool execution handler for crc32.",
+      "url": "../../.agents/scripts/shadow-claw-draw-apng-codec/crc32.js",
+      "digest": "sha256:1ba8ed35e7e1582542940a30899623af784d7dc0d6525e29d9a8023bd332a4ef"
+    },
+    {
+      "name": "decode-apng-to-png-frames",
+      "description": "Portable ESM engine logic and tool execution handler for decode-apng-to-png-frames.",
+      "url": "../../.agents/scripts/shadow-claw-draw-apng-codec/decode-apng-to-png-frames.js",
+      "digest": "sha256:bdf84bd3aed15a93b4e75326a4a1af190efaf84c36db525607fd5984df53d69b"
+    },
+    {
+      "name": "encode-apng-from-png-frames",
+      "description": "Portable ESM engine logic and tool execution handler for encode-apng-from-png-frames.",
+      "url": "../../.agents/scripts/shadow-claw-draw-apng-codec/encode-apng-from-png-frames.js",
+      "digest": "sha256:57a74aac2dd26564325dd21ef4ca6384b6a41059efde8799fcdc067433a51326"
+    },
+    {
+      "name": "make-chunk",
+      "description": "Portable ESM engine logic and tool execution handler for make-chunk.",
+      "url": "../../.agents/scripts/shadow-claw-draw-apng-codec/make-chunk.js",
+      "digest": "sha256:04ac4e78feb99cbdd87dd1549edc3051d80417649ce53a6272e3a30f503eddf5"
+    },
+    {
+      "name": "parse-png-chunks",
+      "description": "Portable ESM engine logic and tool execution handler for parse-png-chunks.",
+      "url": "../../.agents/scripts/shadow-claw-draw-apng-codec/parse-png-chunks.js",
+      "digest": "sha256:48717341a97762265c5ac4d178b1ea4bcc8cb3486f3e63d9d3d9c54a7e2b11ae"
+    },
+    {
+      "name": "read-u32-be",
+      "description": "Portable ESM engine logic and tool execution handler for read-u32-be.",
+      "url": "../../.agents/scripts/shadow-claw-draw-apng-codec/read-u32-be.js",
+      "digest": "sha256:d0c97277d258a89275671cdec283e5ddd5b9d036c0997e32e5ff7b14f2230549"
+    },
+    {
+      "name": "apply-bitmap-command",
+      "description": "Portable ESM engine logic and tool execution handler for apply-bitmap-command.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/apply-bitmap-command.js",
+      "digest": "sha256:311c413717c5ee01e5821922a6a5ff020dd82e53f316d9bcb83ac922303368f2"
+    },
+    {
+      "name": "apply-levels-and-desaturate",
+      "description": "Portable ESM engine logic and tool execution handler for apply-levels-and-desaturate.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/apply-levels-and-desaturate.js",
+      "digest": "sha256:b372cf20998bd0cffec2497825cdb75b2ad55e6e1718e010c5d5d27d14553604"
+    },
+    {
+      "name": "blend-pixel",
+      "description": "Portable ESM engine logic and tool execution handler for blend-pixel.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/blend-pixel.js",
+      "digest": "sha256:a683cbd949736aa84089369efbe3697b523d8fa8011e0c7f5e0a201531149365"
+    },
+    {
+      "name": "clamp-selection-to-doc",
+      "description": "Portable ESM engine logic and tool execution handler for clamp-selection-to-doc.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/clamp-selection-to-doc.js",
+      "digest": "sha256:fc206503e538cf353b21d884a4ea624d2514431c462b098767eb3f7af77c22fd"
+    },
+    {
+      "name": "clone-bitmap-document",
+      "description": "Portable ESM engine logic and tool execution handler for clone-bitmap-document.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/clone-bitmap-document.js",
+      "digest": "sha256:32f0b6f1df5e21e45b73c27c9bf67c227b2d60eadf10734a96416b95d1d2c92c"
+    },
+    {
+      "name": "composite-bitmap-layers",
+      "description": "Portable ESM engine logic and tool execution handler for composite-bitmap-layers.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/composite-bitmap-layers.js",
+      "digest": "sha256:4a426ec94c6e9396550ab410a45157337ecaf28fa804df40e963953c515a4e6e"
+    },
+    {
+      "name": "create-bitmap-document",
+      "description": "Portable ESM engine logic and tool execution handler for create-bitmap-document.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/create-bitmap-document.js",
+      "digest": "sha256:1ed6325e903e1f6b743156042b17de7024be38584c3a0a4e82fc4ab13dba48dd"
+    },
+    {
+      "name": "create-bitmap-layer",
+      "description": "Portable ESM engine logic and tool execution handler for create-bitmap-layer.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/create-bitmap-layer.js",
+      "digest": "sha256:e84070a1f1435caa67ebfe880556e5bdb6bd6bd361ee5c7c18bc4c76f0456f42"
+    },
+    {
+      "name": "create-filled-buffer",
+      "description": "Portable ESM engine logic and tool execution handler for create-filled-buffer.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/create-filled-buffer.js",
+      "digest": "sha256:c070bae36004e5baf71718d4f166e5b753a28a6e83e8c3cd30cc4a04e0cf8ceb"
+    },
+    {
+      "name": "crop-layer-pixels",
+      "description": "Portable ESM engine logic and tool execution handler for crop-layer-pixels.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/crop-layer-pixels.js",
+      "digest": "sha256:53cf59d39027ecf9100f5d74788a4ab3267b14988a8fe1617d616e2af9d71bd5"
+    },
+    {
+      "name": "doc-to-layer-point",
+      "description": "Portable ESM engine logic and tool execution handler for doc-to-layer-point.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/doc-to-layer-point.js",
+      "digest": "sha256:e937ee714dc5166239f9c3b8defc5d9ea94dc06794be4818ef3169e1eca01e39"
+    },
+    {
+      "name": "ensure-layer-covers-doc-rect",
+      "description": "Portable ESM engine logic and tool execution handler for ensure-layer-covers-doc-rect.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/ensure-layer-covers-doc-rect.js",
+      "digest": "sha256:62ee23f9668ef90811d6ea60e5d25228b6320e2edbe374dd3fd8f9a6aef7d9a8"
+    },
+    {
+      "name": "extract-selection-pixels",
+      "description": "Portable ESM engine logic and tool execution handler for extract-selection-pixels.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/extract-selection-pixels.js",
+      "digest": "sha256:f83425d926233c92d2375cd9aa37766e021c88df1c328119d1cf4981fdea5585"
+    },
+    {
+      "name": "find-bitmap-layer",
+      "description": "Portable ESM engine logic and tool execution handler for find-bitmap-layer.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/find-bitmap-layer.js",
+      "digest": "sha256:2a6e53c8c75122fc77549209a1d2a61eaee1cc02a83f6b3d751778dbc4347a06"
+    },
+    {
+      "name": "flip-pixels-horizontal",
+      "description": "Portable ESM engine logic and tool execution handler for flip-pixels-horizontal.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/flip-pixels-horizontal.js",
+      "digest": "sha256:22e22b4e94507e114d79a17018775a3e13d43f58094e931d7c917423305e73f9"
+    },
+    {
+      "name": "flip-pixels-vertical",
+      "description": "Portable ESM engine logic and tool execution handler for flip-pixels-vertical.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/flip-pixels-vertical.js",
+      "digest": "sha256:6a17b7d0daf0ea7cee20ebbbd07c6642d9256e8be11e4db4a68aab3576dfc68a"
+    },
+    {
+      "name": "flood-fill-pixels",
+      "description": "Portable ESM engine logic and tool execution handler for flood-fill-pixels.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/flood-fill-pixels.js",
+      "digest": "sha256:5915be74949aefabf61448dc00eca35fd1830d298c5a9139e3ff4d9390acce81"
+    },
+    {
+      "name": "is-doc-point-selected",
+      "description": "Portable ESM engine logic and tool execution handler for is-doc-point-selected.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/is-doc-point-selected.js",
+      "digest": "sha256:62864d5c0fb8cc25cf8d3b96a8e5201147dcf7cc8a43969468ed707235b64160"
+    },
+    {
+      "name": "normalize-selection-rect",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-selection-rect.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/normalize-selection-rect.js",
+      "digest": "sha256:881ff9fda1396e29810cd3058f0358689868adb8562ca35bb43d49d1a5cbe5d1"
+    },
+    {
+      "name": "parse-hex-color",
+      "description": "Portable ESM engine logic and tool execution handler for parse-hex-color.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/parse-hex-color.js",
+      "digest": "sha256:44f315e295470b8fbad5859d2f2325bf8cab4386fb97161f711ec834861358c3"
+    },
+    {
+      "name": "pick-color-at",
+      "description": "Portable ESM engine logic and tool execution handler for pick-color-at.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/pick-color-at.js",
+      "digest": "sha256:1360e2b87a3fe818f3014247ec49cdf629058cd0dc9c69e2f9cc7068fdaaac24"
+    },
+    {
+      "name": "rgba-to-hex",
+      "description": "Portable ESM engine logic and tool execution handler for rgba-to-hex.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/rgba-to-hex.js",
+      "digest": "sha256:d662da3997e665ab4ed86a4d657951811e0fa74caf6b5c437226c1acae9ba386"
+    },
+    {
+      "name": "rotate-pixels-90-ccw",
+      "description": "Portable ESM engine logic and tool execution handler for rotate-pixels-90-ccw.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/rotate-pixels-90-ccw.js",
+      "digest": "sha256:3eccdc73795b23d90fa59839b12fc0168c47a380be5ca59833fd0e619334219a"
+    },
+    {
+      "name": "rotate-pixels-90-cw",
+      "description": "Portable ESM engine logic and tool execution handler for rotate-pixels-90-cw.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/rotate-pixels-90-cw.js",
+      "digest": "sha256:082615c1709558f53f6522a56c9e8278c008d768401ca97e21a82e32700d953c"
+    },
+    {
+      "name": "stamp-stroke-dabs",
+      "description": "Portable ESM engine logic and tool execution handler for stamp-stroke-dabs.",
+      "url": "../../.agents/scripts/shadow-claw-draw-bitmap/stamp-stroke-dabs.js",
+      "digest": "sha256:57489c108ea7cc01c6a63eb135adff9cbfdcabd89004d91ce63c5a52a2cc6610"
+    },
+    {
+      "name": "build-audio-constraints",
+      "description": "Portable ESM engine logic and tool execution handler for build-audio-constraints.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/build-audio-constraints.js",
+      "digest": "sha256:5447f353b70334559c002c1892bba16839cb5b60a1694e1016cf3802693ef380"
+    },
+    {
+      "name": "build-video-constraints",
+      "description": "Portable ESM engine logic and tool execution handler for build-video-constraints.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/build-video-constraints.js",
+      "digest": "sha256:bca50515423593552f4926f9cd2055636dc6ae80f89b35d4ed988367e8d3b5c8"
+    },
+    {
+      "name": "extract-frames-from-video-blob",
+      "description": "Portable ESM engine logic and tool execution handler for extract-frames-from-video-blob.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/extract-frames-from-video-blob.js",
+      "digest": "sha256:da113aa59587679ca93b4dd0bcdee9f651bf23d6071ffdac8f88f69b3f48aeea"
+    },
+    {
+      "name": "get-media-devices",
+      "description": "Portable ESM engine logic and tool execution handler for get-media-devices.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/get-media-devices.js",
+      "digest": "sha256:cb5db0f7a8f784e0997562eeb908842aaab2228eb9993ee4c39364d0920a05b6"
+    },
+    {
+      "name": "is-microphone-capture-supported",
+      "description": "Portable ESM engine logic and tool execution handler for is-microphone-capture-supported.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/is-microphone-capture-supported.js",
+      "digest": "sha256:3d85112e7fa7215ff782308a80ba9499f5c44abd999ac585657050811cba1568"
+    },
+    {
+      "name": "is-screen-capture-supported",
+      "description": "Portable ESM engine logic and tool execution handler for is-screen-capture-supported.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/is-screen-capture-supported.js",
+      "digest": "sha256:caf8cdb95273b11113e0e0217f02ff548777ac9988904263657d9edccdb702a5"
+    },
+    {
+      "name": "is-webcam-capture-supported",
+      "description": "Portable ESM engine logic and tool execution handler for is-webcam-capture-supported.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/is-webcam-capture-supported.js",
+      "digest": "sha256:3e818a62e5021ea0485c064190f52c50d2441ff801fcfeba850521ef28deae74"
+    },
+    {
+      "name": "list-audio-input-devices",
+      "description": "Portable ESM engine logic and tool execution handler for list-audio-input-devices.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/list-audio-input-devices.js",
+      "digest": "sha256:818bf64da236d507a431f9049451cb0126152a9e8cd5bfc45a7ef68f838ec6dd"
+    },
+    {
+      "name": "record-media-stream",
+      "description": "Portable ESM engine logic and tool execution handler for record-media-stream.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/record-media-stream.js",
+      "digest": "sha256:83c5550b07d91fc202337f24d8b2893cfaa30208dbacfba249d18c309593a84f"
+    },
+    {
+      "name": "select-recorder-mime-type",
+      "description": "Portable ESM engine logic and tool execution handler for select-recorder-mime-type.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/select-recorder-mime-type.js",
+      "digest": "sha256:ebb2acba8978e02562d1a5ea152ffb9c0eb52fcd817044d8f6338a44a9c5c947"
+    },
+    {
+      "name": "start-microphone-capture",
+      "description": "Portable ESM engine logic and tool execution handler for start-microphone-capture.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/start-microphone-capture.js",
+      "digest": "sha256:c420e5ec620a40cdd98fcdd7db0ef028b3279d2d42d8a9d04515640653277940"
+    },
+    {
+      "name": "start-screen-capture",
+      "description": "Portable ESM engine logic and tool execution handler for start-screen-capture.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/start-screen-capture.js",
+      "digest": "sha256:b4e6823f6765051f5e37f3a5bd61fd50a7e9f95dc6d3817b9ce4cb54e0286903"
+    },
+    {
+      "name": "start-webcam-capture",
+      "description": "Portable ESM engine logic and tool execution handler for start-webcam-capture.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/start-webcam-capture.js",
+      "digest": "sha256:d34fdc1e9221be3017d690acc0c7e72a63746e4dedbaf0fd11b6ad4fecf59992"
+    },
+    {
+      "name": "stop-media-stream",
+      "description": "Portable ESM engine logic and tool execution handler for stop-media-stream.",
+      "url": "../../.agents/scripts/shadow-claw-draw-capture/stop-media-stream.js",
+      "digest": "sha256:d2061f29a87dff79571f13f2e27fed900a780e26063d3406ff7c1c06e7591449"
     },
     {
       "name": "shadow-claw-draw-element",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-element.",
       "url": "../../.agents/scripts/shadow-claw-draw-element.js",
-      "digest": "sha256:840d580a0a07e8ac80cc4e320a01984761c1dc79a2bc13d700eb28ff9643852b"
+      "digest": "sha256:3f118b881adb6003db33a2be31facf2063d6dc259836d671d2154c11f7d8bf07"
     },
     {
-      "name": "shadow-claw-draw-encoders",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-encoders.",
-      "url": "../../.agents/scripts/shadow-claw-draw-encoders.js",
-      "digest": "sha256:91d374bf137e580c19b6fa40e1a2b015c887fa8ecdbcd1dbaa27fc4820fa8afb"
+      "name": "canvas-to-png-uint8-array",
+      "description": "Portable ESM engine logic and tool execution handler for canvas-to-png-uint8-array.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/canvas-to-png-uint8-array.js",
+      "digest": "sha256:2bf3e23d286d45fd44aa81f317f956721a557c71785868f0e596bedee463f0d0"
+    },
+    {
+      "name": "cdn-urls",
+      "description": "Portable ESM engine logic and tool execution handler for cdn-urls.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/cdn-urls.js",
+      "digest": "sha256:7dd13b1ce15511a5ecf55177528e6c35d5158f1506cca0798c98bd24766b8b3d"
+    },
+    {
+      "name": "compute-video-bits-per-second",
+      "description": "Portable ESM engine logic and tool execution handler for compute-video-bits-per-second.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/compute-video-bits-per-second.js",
+      "digest": "sha256:2b2bf3c74f60950e807ce8df942b0312afcf2ef8533a4501bd2b67489179a7db"
+    },
+    {
+      "name": "create-module-worker-blob-url",
+      "description": "Portable ESM engine logic and tool execution handler for create-module-worker-blob-url.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/create-module-worker-blob-url.js",
+      "digest": "sha256:4f0bc498363dc5c8b54868e42af2c092be0e066c70c46e82e5d9243eaab79a18"
+    },
+    {
+      "name": "decode-apng-file",
+      "description": "Portable ESM engine logic and tool execution handler for decode-apng-file.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/decode-apng-file.js",
+      "digest": "sha256:1cc3e29a6b44087f8e4c24615f915af6bab7084fd8bf1c07b5ef9d207aa4b88f"
+    },
+    {
+      "name": "decode-gif-file",
+      "description": "Portable ESM engine logic and tool execution handler for decode-gif-file.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/decode-gif-file.js",
+      "digest": "sha256:aacba23790230cf49424e7cea89d60d81498dfd1a932ed6e6558c7f911c5a8b9"
+    },
+    {
+      "name": "encode-animation-to-apng",
+      "description": "Portable ESM engine logic and tool execution handler for encode-animation-to-apng.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-apng.js",
+      "digest": "sha256:b543c87f0d05f13808334540274e05dcc0fa7441d9472ba4df8878671ff18f65"
+    },
+    {
+      "name": "encode-animation-to-gif",
+      "description": "Portable ESM engine logic and tool execution handler for encode-animation-to-gif.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-gif.js",
+      "digest": "sha256:450b1c9f67cc4372502a9d8fce038dbef826d34049e76e04262ab1bd708b4c2a"
+    },
+    {
+      "name": "encode-animation-to-sprite-sheet",
+      "description": "Portable ESM engine logic and tool execution handler for encode-animation-to-sprite-sheet.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-sprite-sheet.js",
+      "digest": "sha256:41a8ca6ad29f8e6e840fa9305ddaf4cc11f41695eb1fdcff7f8bd2a342f9b959"
+    },
+    {
+      "name": "encode-animation-to-svg",
+      "description": "Portable ESM engine logic and tool execution handler for encode-animation-to-svg.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-svg.js",
+      "digest": "sha256:cd407b0fe3335678071a828c7ab3ba4276e116c32940d3da94697d90b8b73270"
+    },
+    {
+      "name": "encode-animation-to-video",
+      "description": "Portable ESM engine logic and tool execution handler for encode-animation-to-video.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-video.js",
+      "digest": "sha256:277157b7ace3ccae842df2a28bd3fdb4f69f836bbc57c4f48d7b518157704326"
+    },
+    {
+      "name": "load-ffmpeg-instance",
+      "description": "Portable ESM engine logic and tool execution handler for load-ffmpeg-instance.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/load-ffmpeg-instance.js",
+      "digest": "sha256:4803e0e5fde1eba202c9471f25dcc537498d9f06a51635d85963e9feddb1c460"
+    },
+    {
+      "name": "quality-to-crf",
+      "description": "Portable ESM engine logic and tool execution handler for quality-to-crf.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/quality-to-crf.js",
+      "digest": "sha256:33b642098d2809fa0c6ce53ffccdf8b0a4abf95fb4df0c7a6f66e7ef624133fb"
+    },
+    {
+      "name": "resolve-output-dimensions",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-output-dimensions.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/resolve-output-dimensions.js",
+      "digest": "sha256:6bb1bd18d54eb51ea527f66bacb26a0f18dae5cb4e0052df769a356eb2ae1e0f"
+    },
+    {
+      "name": "to-exact-array-buffer",
+      "description": "Portable ESM engine logic and tool execution handler for to-exact-array-buffer.",
+      "url": "../../.agents/scripts/shadow-claw-draw-encoders/to-exact-array-buffer.js",
+      "digest": "sha256:089b4a198d79af48e01d9b38e2da16151176302eaf637091e91d5b038e6ac211"
+    },
+    {
+      "name": "scdraw",
+      "description": "Portable ESM engine logic and tool execution handler for scdraw.",
+      "url": "../../.agents/scripts/shadow-claw-draw-engine/scdraw.js",
+      "digest": "sha256:b193476e5c4950e44f87f48b78cbe18eeb3d45746532f99ae6b8b1988497e7ce"
     },
     {
       "name": "shadow-claw-draw-engine",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-engine.",
-      "url": "../../.agents/scripts/shadow-claw-draw-engine.js",
-      "digest": "sha256:2fc4e8c197fbae607f6bf9dba4498f47ea4bac9278862b19592ff3837014d9ca"
+      "url": "../../.agents/scripts/shadow-claw-draw-engine/shadow-claw-draw-engine.js",
+      "digest": "sha256:94f1a62a2dfe7e6e3dcca6a66eab67804575b7edec64ebdd43d9a8e94eeb14e2"
     },
     {
-      "name": "shadow-claw-draw-filters",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-filters.",
-      "url": "../../.agents/scripts/shadow-claw-draw-filters.js",
-      "digest": "sha256:162861b33a7229f4c466b8c2b905edb288f10dad1cbf702259136e345b5cc88d"
+      "name": "build-canvas-filter-string",
+      "description": "Portable ESM engine logic and tool execution handler for build-canvas-filter-string.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/build-canvas-filter-string.js",
+      "digest": "sha256:90bb06ff35051510e3088c8e1d89f3fae54d833d43cad04ce4aa52d13e9a5d95"
     },
     {
-      "name": "shadow-claw-draw-fs",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-fs.",
-      "url": "../../.agents/scripts/shadow-claw-draw-fs.js",
-      "digest": "sha256:b279a782a664c86995908f573f2a17d6660bc1ccab7be83cc879c3326c6b0e39"
+      "name": "clamp-crop-rect",
+      "description": "Portable ESM engine logic and tool execution handler for clamp-crop-rect.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/clamp-crop-rect.js",
+      "digest": "sha256:7910048828efa818bdc457841ffa5654f24e117addcc9547be23e88adcaeda3f"
     },
     {
-      "name": "shadow-claw-draw-gif-codec",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-gif-codec.",
-      "url": "../../.agents/scripts/shadow-claw-draw-gif-codec.js",
-      "digest": "sha256:8d22f3e11d2e4263c9de04787830a5ea15fba554dbddb4020e8f19ce1c9a11ee"
+      "name": "clone-filters",
+      "description": "Portable ESM engine logic and tool execution handler for clone-filters.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/clone-filters.js",
+      "digest": "sha256:c83d0de41386ab9eeee5dc7b759f9fed267d9d53d2f1c15db0a8ef74a8edd0b5"
     },
     {
-      "name": "shadow-claw-draw-gif-optimize",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-gif-optimize.",
-      "url": "../../.agents/scripts/shadow-claw-draw-gif-optimize.js",
-      "digest": "sha256:c933577ae14da68aa2798e1802103e3c4d01950db36b9f69c50bd90f7c243992"
+      "name": "compute-fitted-rect",
+      "description": "Portable ESM engine logic and tool execution handler for compute-fitted-rect.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/compute-fitted-rect.js",
+      "digest": "sha256:376bea5a3d33598b5673f4c659af4845767694e3152657861348f8db5ec5205c"
+    },
+    {
+      "name": "compute-shadow-padding",
+      "description": "Portable ESM engine logic and tool execution handler for compute-shadow-padding.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/compute-shadow-padding.js",
+      "digest": "sha256:291e297eb485538b6cb68d8d8844a6333540fdbae3b4fddfe7bf94aedd712284"
+    },
+    {
+      "name": "constants",
+      "description": "Portable ESM engine logic and tool execution handler for constants.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/constants.js",
+      "digest": "sha256:3da00d8331a991deb1a2b0221f6aaf9c4281c7bbfafa3cee53a8c2e8c02b75b8"
+    },
+    {
+      "name": "create-default-filters",
+      "description": "Portable ESM engine logic and tool execution handler for create-default-filters.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/create-default-filters.js",
+      "digest": "sha256:6a37dd93810fd331639c6ea94f0b6a57d92bf4f0f2cb7002ae090f48bbd696c5"
+    },
+    {
+      "name": "format-filter-value",
+      "description": "Portable ESM engine logic and tool execution handler for format-filter-value.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/format-filter-value.js",
+      "digest": "sha256:d1cb4d49118b88d55a280934780acbe7e1d9b5d572650e948637b6239d5ca29d"
+    },
+    {
+      "name": "get-filter-label",
+      "description": "Portable ESM engine logic and tool execution handler for get-filter-label.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/get-filter-label.js",
+      "digest": "sha256:4430574bf88befdd17da04c5e6d5f4fbe191bd74f1719f29de2893dbdffb310f"
+    },
+    {
+      "name": "reset-filters",
+      "description": "Portable ESM engine logic and tool execution handler for reset-filters.",
+      "url": "../../.agents/scripts/shadow-claw-draw-filters/reset-filters.js",
+      "digest": "sha256:619225b9ffd87607f9a19fa1da4edd282b7c801e2a387e637559ce821161c2ca"
+    },
+    {
+      "name": "classify-draw-file",
+      "description": "Portable ESM engine logic and tool execution handler for classify-draw-file.",
+      "url": "../../.agents/scripts/shadow-claw-draw-fs/classify-draw-file.js",
+      "digest": "sha256:02fe39057757633ab588bbfd8f9dbf3f81d02346ed9b52102636ce1ba2ba3aa4"
+    },
+    {
+      "name": "get-draw-file-icon",
+      "description": "Portable ESM engine logic and tool execution handler for get-draw-file-icon.",
+      "url": "../../.agents/scripts/shadow-claw-draw-fs/get-draw-file-icon.js",
+      "digest": "sha256:85b8461f8875435ed318b74ae4e5b6dcbbdb5b8eac50dc14fc87ee4ca97c03ac"
+    },
+    {
+      "name": "list-workspace-files",
+      "description": "Portable ESM engine logic and tool execution handler for list-workspace-files.",
+      "url": "../../.agents/scripts/shadow-claw-draw-fs/list-workspace-files.js",
+      "digest": "sha256:133a4e765039acb25a8fbb76f626082fe4c74b46733faef58be5e22a7fe8e08e"
+    },
+    {
+      "name": "read-workspace-file",
+      "description": "Portable ESM engine logic and tool execution handler for read-workspace-file.",
+      "url": "../../.agents/scripts/shadow-claw-draw-fs/read-workspace-file.js",
+      "digest": "sha256:ea3d33c3c12381f6fa86537ac668c9b3d99eba416de7dc3c887cc28a20fab725"
+    },
+    {
+      "name": "save-workspace-file",
+      "description": "Portable ESM engine logic and tool execution handler for save-workspace-file.",
+      "url": "../../.agents/scripts/shadow-claw-draw-fs/save-workspace-file.js",
+      "digest": "sha256:2dd381cbbf9c7ba146b9578c0b3f4f833ea6f3b78d74aaa413eb6e737dcd8a5f"
+    },
+    {
+      "name": "decode-gif",
+      "description": "Portable ESM engine logic and tool execution handler for decode-gif.",
+      "url": "../../.agents/scripts/shadow-claw-draw-gif-codec/decode-gif.js",
+      "digest": "sha256:c5c613e2ae231be614e02cf88720e697f2a16d18ba6d027f22636f4eada7bc5f"
+    },
+    {
+      "name": "encode-gif",
+      "description": "Portable ESM engine logic and tool execution handler for encode-gif.",
+      "url": "../../.agents/scripts/shadow-claw-draw-gif-codec/encode-gif.js",
+      "digest": "sha256:cd567b6e564240f64cc49a38584266f66493234864fb15b90e72c2ea4d3fbcf8"
+    },
+    {
+      "name": "optimize-animation-frames",
+      "description": "Portable ESM engine logic and tool execution handler for optimize-animation-frames.",
+      "url": "../../.agents/scripts/shadow-claw-draw-gif-optimize/optimize-animation-frames.js",
+      "digest": "sha256:37a0585e667445887d04180671eac8a7472ec4475791c254b0f902d433dcbc20"
+    },
+    {
+      "name": "unoptimize-animation-frames",
+      "description": "Portable ESM engine logic and tool execution handler for unoptimize-animation-frames.",
+      "url": "../../.agents/scripts/shadow-claw-draw-gif-optimize/unoptimize-animation-frames.js",
+      "digest": "sha256:b9bca04078e691053a90992b893a1001b8d6e93b87c5bfd9618687d36c66622a"
     },
     {
       "name": "shadow-claw-draw-gif-worker",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-gif-worker.",
       "url": "../../.agents/scripts/shadow-claw-draw-gif-worker.js",
-      "digest": "sha256:7c110362a6734ae8e5363a5cf1997d4618db4d95043d3347fa9ea7d99be229c9"
+      "digest": "sha256:f07cca95b6c4012549ba71352f2a9a78c6e9e935836fad558e256d3e13e5091b"
     },
     {
-      "name": "shadow-claw-draw-quantize",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-quantize.",
-      "url": "../../.agents/scripts/shadow-claw-draw-quantize.js",
-      "digest": "sha256:971cff1b3104ae24e85c5bf7e97decf2bf18c158ad3aa1ddb0a1f5248fc7c666"
+      "name": "build-palette",
+      "description": "Portable ESM engine logic and tool execution handler for build-palette.",
+      "url": "../../.agents/scripts/shadow-claw-draw-quantize/build-palette.js",
+      "digest": "sha256:b70f0bc0a46ad2df540d3c80016c287368835bbf9968c9644b932658b580052c"
     },
     {
-      "name": "shadow-claw-draw-schema",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-schema.",
-      "url": "../../.agents/scripts/shadow-claw-draw-schema.js",
-      "digest": "sha256:b4e2c71a4f25deb3c69184794ce4774ac54a869dc69ddb28d94b2a10240be376"
+      "name": "linear-to-srgb",
+      "description": "Portable ESM engine logic and tool execution handler for linear-to-srgb.",
+      "url": "../../.agents/scripts/shadow-claw-draw-quantize/linear-to-srgb.js",
+      "digest": "sha256:19f4c57fee7690029844ca8c6a1a4b3ef5b5bbb87326849b783cea334009c1df"
+    },
+    {
+      "name": "pack-color-key",
+      "description": "Portable ESM engine logic and tool execution handler for pack-color-key.",
+      "url": "../../.agents/scripts/shadow-claw-draw-quantize/pack-color-key.js",
+      "digest": "sha256:5a560efa390e47994a9f3194b7bc918ce9c2b91f60f81a206e1d2e4a277cf0b9"
+    },
+    {
+      "name": "quantize-frame-to-indexed",
+      "description": "Portable ESM engine logic and tool execution handler for quantize-frame-to-indexed.",
+      "url": "../../.agents/scripts/shadow-claw-draw-quantize/quantize-frame-to-indexed.js",
+      "digest": "sha256:ced56df5fd993758dac3df9df410e62cc7ea93358ead9516d38979b8a1155e55"
+    },
+    {
+      "name": "rgb-to-lab",
+      "description": "Portable ESM engine logic and tool execution handler for rgb-to-lab.",
+      "url": "../../.agents/scripts/shadow-claw-draw-quantize/rgb-to-lab.js",
+      "digest": "sha256:c08381d651dce469a77f43543ef54cb87b0ed41775be9b5e56f49beba74fdbf5"
+    },
+    {
+      "name": "srgb-to-linear",
+      "description": "Portable ESM engine logic and tool execution handler for srgb-to-linear.",
+      "url": "../../.agents/scripts/shadow-claw-draw-quantize/srgb-to-linear.js",
+      "digest": "sha256:3de7a26122a3849820eb4435f9b212c76a3f12bb62577c16394cc0561c90db65"
+    },
+    {
+      "name": "clamp",
+      "description": "Portable ESM engine logic and tool execution handler for clamp.",
+      "url": "../../.agents/scripts/shadow-claw-draw-schema/clamp.js",
+      "digest": "sha256:79136a9b76268ae7f14d856e2bb2a42a5cb442a0022d38b21e1b8a3ed803457c"
+    },
+    {
+      "name": "constants",
+      "description": "Portable ESM engine logic and tool execution handler for constants.",
+      "url": "../../.agents/scripts/shadow-claw-draw-schema/constants.js",
+      "digest": "sha256:cf8e79e1102459c4dc1a2efb48b68056def5fc8731a4d132113ded1cb7e24dc1"
+    },
+    {
+      "name": "create-uid",
+      "description": "Portable ESM engine logic and tool execution handler for create-uid.",
+      "url": "../../.agents/scripts/shadow-claw-draw-schema/create-uid.js",
+      "digest": "sha256:bc05e770684844aa518f6fdea21a4adf86daa9bda5fe6905d19ee23a00cf62fa"
+    },
+    {
+      "name": "deep-clone",
+      "description": "Portable ESM engine logic and tool execution handler for deep-clone.",
+      "url": "../../.agents/scripts/shadow-claw-draw-schema/deep-clone.js",
+      "digest": "sha256:cb1f42aded00adcb34e0570f1e188d0762dc123537afae0de7d6fb27e83c4a5e"
+    },
+    {
+      "name": "round-num",
+      "description": "Portable ESM engine logic and tool execution handler for round-num.",
+      "url": "../../.agents/scripts/shadow-claw-draw-schema/round-num.js",
+      "digest": "sha256:4dfdc5bdd0d6f04f685c2c1e95b8204ddcdd07ef61bf0ee2fa0d8b90d6cf6ddc"
     },
     {
       "name": "shadow-claw-draw-signals",
@@ -456,10 +1158,34 @@
       "digest": "sha256:d96571c600c24dd293b591914b674f29388c2932a74d70e07271da30e40fa004"
     },
     {
-      "name": "shadow-claw-draw-svg-codec",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-svg-codec.",
-      "url": "../../.agents/scripts/shadow-claw-draw-svg-codec.js",
-      "digest": "sha256:96eadde14684d0495debdcaa879f76f5f95618abe2a1606e0ab10c2f769cfeb9"
+      "name": "escape-xml",
+      "description": "Portable ESM engine logic and tool execution handler for escape-xml.",
+      "url": "../../.agents/scripts/shadow-claw-draw-svg-codec/escape-xml.js",
+      "digest": "sha256:5316c8ac5e028a4524515acc2ab8a77c76ffeb52734ced657be248ebaedf7961"
+    },
+    {
+      "name": "is-safe-href",
+      "description": "Portable ESM engine logic and tool execution handler for is-safe-href.",
+      "url": "../../.agents/scripts/shadow-claw-draw-svg-codec/is-safe-href.js",
+      "digest": "sha256:4c1f5ca9c1528c72d0494c7b27b620e5a94f68c3b87d61ac78413edf1dd3fba8"
+    },
+    {
+      "name": "parse-svg-to-vector-document",
+      "description": "Portable ESM engine logic and tool execution handler for parse-svg-to-vector-document.",
+      "url": "../../.agents/scripts/shadow-claw-draw-svg-codec/parse-svg-to-vector-document.js",
+      "digest": "sha256:e95869e319fe2e3d081a4e6a841bebc774eb4b406065e6e0026109e1562ed3b9"
+    },
+    {
+      "name": "serialize-vector-document-to-svg",
+      "description": "Portable ESM engine logic and tool execution handler for serialize-vector-document-to-svg.",
+      "url": "../../.agents/scripts/shadow-claw-draw-svg-codec/serialize-vector-document-to-svg.js",
+      "digest": "sha256:7826f90d0d8595f3451debb565c8aa34ed5bfb3c92d6b6be4a211d93543eef0b"
+    },
+    {
+      "name": "unescape-xml",
+      "description": "Portable ESM engine logic and tool execution handler for unescape-xml.",
+      "url": "../../.agents/scripts/shadow-claw-draw-svg-codec/unescape-xml.js",
+      "digest": "sha256:8a63887f7bfa628e8d66827e4fd06bc5495ac562d9878768991b39fc802114f6"
     },
     {
       "name": "shadow-claw-draw-tools-metadata",
@@ -468,22 +1194,190 @@
       "digest": "sha256:4ddfa6a22ede0d513bda2fe8e280d2929d73e61eefbeb8620d77e15b52cac410"
     },
     {
-      "name": "shadow-claw-draw-tween",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-tween.",
-      "url": "../../.agents/scripts/shadow-claw-draw-tween.js",
-      "digest": "sha256:565aea5f1b18e0ebc9fd030994e565b5e69c01015c8ca6b0707ab009aee29092"
+      "name": "align-cubic-paths",
+      "description": "Portable ESM engine logic and tool execution handler for align-cubic-paths.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/align-cubic-paths.js",
+      "digest": "sha256:468196998a66c6a1108b835be2df4491d9e9d80aec802fc48eec78fde0c177fd"
+    },
+    {
+      "name": "cubic-segments-to-nodes",
+      "description": "Portable ESM engine logic and tool execution handler for cubic-segments-to-nodes.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/cubic-segments-to-nodes.js",
+      "digest": "sha256:0e261ec526a2d38758a0b2a1d3300481c0feb91fe972f1696bd018561522b7b2"
+    },
+    {
+      "name": "evaluate-easing",
+      "description": "Portable ESM engine logic and tool execution handler for evaluate-easing.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/evaluate-easing.js",
+      "digest": "sha256:00725e1715e77ff6bd792f069a001f536b74687bd61333b490d6b95da53f1ac9"
+    },
+    {
+      "name": "interpolate-color",
+      "description": "Portable ESM engine logic and tool execution handler for interpolate-color.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/interpolate-color.js",
+      "digest": "sha256:6135ea30f215d5b081ffd07c13cd359b223f56b612e249c0cbb65e0d2fafb9f3"
+    },
+    {
+      "name": "interpolate-vector-documents",
+      "description": "Portable ESM engine logic and tool execution handler for interpolate-vector-documents.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/interpolate-vector-documents.js",
+      "digest": "sha256:f68671124ea7900a897d6ac45d9de79640711c4577e304bf7447f3037b8984db"
+    },
+    {
+      "name": "interpolate-vector-element",
+      "description": "Portable ESM engine logic and tool execution handler for interpolate-vector-element.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/interpolate-vector-element.js",
+      "digest": "sha256:2c09bca98f0727ae32d9e0b2391d9409004714b6f8e874df1eb11fb2b56194c6"
+    },
+    {
+      "name": "lerp",
+      "description": "Portable ESM engine logic and tool execution handler for lerp.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/lerp.js",
+      "digest": "sha256:e4dc2630f5a9069b83f46e17382875aced99c7806d6e225b8011c42268978d95"
+    },
+    {
+      "name": "nodes-to-cubic-segments",
+      "description": "Portable ESM engine logic and tool execution handler for nodes-to-cubic-segments.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/nodes-to-cubic-segments.js",
+      "digest": "sha256:ca0508eeb81f971394a18cf1d10795719002d7ca3ab37e3fa336dd8f9f3dab07"
+    },
+    {
+      "name": "sample-trajectory-path",
+      "description": "Portable ESM engine logic and tool execution handler for sample-trajectory-path.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/sample-trajectory-path.js",
+      "digest": "sha256:fcdb2cd71abed4edf5ab18070bc4767744cd9f5a9603a8efc19bd11aba920fc5"
+    },
+    {
+      "name": "subdivide-cubic-bezier",
+      "description": "Portable ESM engine logic and tool execution handler for subdivide-cubic-bezier.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/subdivide-cubic-bezier.js",
+      "digest": "sha256:01ffcd8883595f68ebbfc0d021557ec47a5762368f6f240d76b9a8ac3c9910ce"
+    },
+    {
+      "name": "subdivide-segments-to-count",
+      "description": "Portable ESM engine logic and tool execution handler for subdivide-segments-to-count.",
+      "url": "../../.agents/scripts/shadow-claw-draw-tween/subdivide-segments-to-count.js",
+      "digest": "sha256:e2941ebb24289ab2f65fb8508ec3ce8fb0842f2de89bfbe65bad22334ed66d79"
     },
     {
       "name": "shadow-claw-draw-url-file",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-url-file.",
       "url": "../../.agents/scripts/shadow-claw-draw-url-file.js",
-      "digest": "sha256:aeb2737610d1b7014eff09b9adf16a1df4fa3b9edcf5a46814bc09f42202e7da"
+      "digest": "sha256:afbd2bdddcf8bbb32dbd0578162cd621e6eaa71e0e223d3a642c031e785c85fc"
     },
     {
-      "name": "shadow-claw-draw-vector",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-vector.",
-      "url": "../../.agents/scripts/shadow-claw-draw-vector.js",
-      "digest": "sha256:0d611e068bd930625ea50ef87b77f53686bf878ce0bcfef41d99fd79ed08cb89"
+      "name": "apply-vector-command",
+      "description": "Portable ESM engine logic and tool execution handler for apply-vector-command.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/apply-vector-command.js",
+      "digest": "sha256:792af528c1fb14614f6420434ff994079a8769f8b74bcd56307bab2822db093e"
+    },
+    {
+      "name": "compute-element-bbox",
+      "description": "Portable ESM engine logic and tool execution handler for compute-element-bbox.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/compute-element-bbox.js",
+      "digest": "sha256:567bc8777fc9ad86496347d48ea455e281145f4e35cf78d6d125fe42c531e4e2"
+    },
+    {
+      "name": "compute-selection-bbox",
+      "description": "Portable ESM engine logic and tool execution handler for compute-selection-bbox.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/compute-selection-bbox.js",
+      "digest": "sha256:2098f2300db08893bc2be94c8b1a12f9cf39395192cd5e3318819787fbfa7f16"
+    },
+    {
+      "name": "create-regular-polygon-points",
+      "description": "Portable ESM engine logic and tool execution handler for create-regular-polygon-points.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/create-regular-polygon-points.js",
+      "digest": "sha256:dd2fb10f7924cbe90d0d6ec852e8bbe77f09c0d21a4e596231c5ec386f673d2a"
+    },
+    {
+      "name": "create-star-points",
+      "description": "Portable ESM engine logic and tool execution handler for create-star-points.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/create-star-points.js",
+      "digest": "sha256:52f60645005931ab2944624ccf71e95ef7fe8bf37172211cc20e7feee6d5d342"
+    },
+    {
+      "name": "create-vector-document",
+      "description": "Portable ESM engine logic and tool execution handler for create-vector-document.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/create-vector-document.js",
+      "digest": "sha256:63489e5f19630ad097d8ee7ee0f3301c11ae0b7da6edd68f3a77637fe8e0d471"
+    },
+    {
+      "name": "create-vector-layer",
+      "description": "Portable ESM engine logic and tool execution handler for create-vector-layer.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/create-vector-layer.js",
+      "digest": "sha256:21a7bb7e961c2c62c7a71960ca0fe90e75c39efb24ae69506d80ecdf41af91b3"
+    },
+    {
+      "name": "find-all-elements",
+      "description": "Portable ESM engine logic and tool execution handler for find-all-elements.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/find-all-elements.js",
+      "digest": "sha256:e8a19d8cb28bfd24b5f99693a8c50e29353d46e52bc9f709e2fccbe146912496"
+    },
+    {
+      "name": "format-svg-path-data",
+      "description": "Portable ESM engine logic and tool execution handler for format-svg-path-data.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/format-svg-path-data.js",
+      "digest": "sha256:36392515b63bfd3a2f67cd23caf6f0a02ce330db0e25f70915c9dbf096ea6d0d"
+    },
+    {
+      "name": "hit-test-point",
+      "description": "Portable ESM engine logic and tool execution handler for hit-test-point.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/hit-test-point.js",
+      "digest": "sha256:45bb05c8853587a18b26cba9543ae89ab8f3cd9c9d9da8d0e2fc0a79f18a50ec"
+    },
+    {
+      "name": "nodes-to-path-data",
+      "description": "Portable ESM engine logic and tool execution handler for nodes-to-path-data.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/nodes-to-path-data.js",
+      "digest": "sha256:533b606c7cda16f19aeda056a7fd44f073a5ae4c842778500bd926c12a99bd68"
+    },
+    {
+      "name": "normalize-vector-element",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-vector-element.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/normalize-vector-element.js",
+      "digest": "sha256:935d4ac35f266655e60548fe5051f46be683c1f6e3985db6c120b5c64a98a213"
+    },
+    {
+      "name": "parse-svg-path-data",
+      "description": "Portable ESM engine logic and tool execution handler for parse-svg-path-data.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/parse-svg-path-data.js",
+      "digest": "sha256:d370d3e0d757d9d670713bf17e45ec38282113e0e2411614712c7752103200e7"
+    },
+    {
+      "name": "path-data-to-nodes",
+      "description": "Portable ESM engine logic and tool execution handler for path-data-to-nodes.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/path-data-to-nodes.js",
+      "digest": "sha256:db9300ad6930c947d1e00f9e2d42db1f7a3ea3d805f622414306c2f1db62134c"
+    },
+    {
+      "name": "points-to-smooth-svg-path",
+      "description": "Portable ESM engine logic and tool execution handler for points-to-smooth-svg-path.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/points-to-smooth-svg-path.js",
+      "digest": "sha256:7a460efd0a7090f5fc26311db1f7d1c6fe4870feb30fdaf58941d7db282ded5d"
+    },
+    {
+      "name": "simplify-points",
+      "description": "Portable ESM engine logic and tool execution handler for simplify-points.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/simplify-points.js",
+      "digest": "sha256:7c05a95191b76da6f99af8b2eb69ff722e658b1c20b20698cc77b207b5c272ce"
+    },
+    {
+      "name": "snap-value",
+      "description": "Portable ESM engine logic and tool execution handler for snap-value.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/snap-value.js",
+      "digest": "sha256:1a2c3cd1fd95a757cc3169cae9cebbd53752431f84191c3363cb94c6282b01e8"
+    },
+    {
+      "name": "translate-element",
+      "description": "Portable ESM engine logic and tool execution handler for translate-element.",
+      "url": "../../.agents/scripts/shadow-claw-draw-vector/translate-element.js",
+      "digest": "sha256:09ab7dafca7cfede1fea504d5bed79668178a133d5924b864dac73461d6c851d"
+    },
+    {
+      "name": "types",
+      "description": "Portable ESM engine logic and tool execution handler for types.",
+      "url": "../../.agents/scripts/types.js",
+      "digest": "sha256:b0341966eb6e8904f5c120e6394d4d9ba5d4edbbc490666efa3785d044d27bc4"
     }
   ],
   "dependencies": {
@@ -527,43 +1421,192 @@
     ],
     "scripts": [
       "../../.agents/scripts/components/shadow-claw-draw-animation-stage.js",
-      "../../.agents/scripts/components/shadow-claw-draw-animation-workbench.js",
-      "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas.js",
-      "../../.agents/scripts/components/shadow-claw-draw-bitmap-workbench.js",
+      "../../.agents/scripts/components/shadow-claw-draw-animation-workbench/resolve-animation-responsive-layout.js",
+      "../../.agents/scripts/components/shadow-claw-draw-animation-workbench/shadow-claw-draw-animation-workbench.js",
+      "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/client-to-bitmap-point.js",
+      "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/compute-brush-cursor-radius.js",
+      "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/compute-fit-scale.js",
+      "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/is-point-inside-rect.js",
+      "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/shadow-claw-draw-bitmap-canvas.js",
+      "../../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/translate-selection-rect.js",
+      "../../.agents/scripts/components/shadow-claw-draw-bitmap-workbench/resolve-bitmap-responsive-layout.js",
+      "../../.agents/scripts/components/shadow-claw-draw-bitmap-workbench/shadow-claw-draw-bitmap-workbench.js",
       "../../.agents/scripts/components/shadow-claw-draw-capture-panel.js",
       "../../.agents/scripts/components/shadow-claw-draw-export-panel.js",
-      "../../.agents/scripts/components/shadow-claw-draw-filter-panel.js",
+      "../../.agents/scripts/components/shadow-claw-draw-filter-panel/get-filter-control-descriptors.js",
+      "../../.agents/scripts/components/shadow-claw-draw-filter-panel/shadow-claw-draw-filter-panel.js",
       "../../.agents/scripts/components/shadow-claw-draw-inspector.js",
       "../../.agents/scripts/components/shadow-claw-draw-layers-panel.js",
       "../../.agents/scripts/components/shadow-claw-draw-resize-handle.js",
       "../../.agents/scripts/components/shadow-claw-draw-status-bar.js",
-      "../../.agents/scripts/components/shadow-claw-draw-styles.js",
+      "../../.agents/scripts/components/shadow-claw-draw-styles/compute-workspace-grid-columns.js",
+      "../../.agents/scripts/components/shadow-claw-draw-styles/install-page-swipe-guard.js",
+      "../../.agents/scripts/components/shadow-claw-draw-styles/resolve-workbench-fullscreen-state.js",
+      "../../.agents/scripts/components/shadow-claw-draw-styles/setup-workbench-fullscreen.js",
+      "../../.agents/scripts/components/shadow-claw-draw-styles/shadow-claw-draw-styles.js",
       "../../.agents/scripts/components/shadow-claw-draw-timeline.js",
-      "../../.agents/scripts/components/shadow-claw-draw-toolbox.js",
-      "../../.agents/scripts/components/shadow-claw-draw-vector-canvas.js",
-      "../../.agents/scripts/components/shadow-claw-draw-vector-workbench.js",
-      "../../.agents/scripts/shadow-claw-draw-adapter.js",
-      "../../.agents/scripts/shadow-claw-draw-anim-svg.js",
-      "../../.agents/scripts/shadow-claw-draw-animation.js",
-      "../../.agents/scripts/shadow-claw-draw-apng-codec.js",
-      "../../.agents/scripts/shadow-claw-draw-bitmap.js",
-      "../../.agents/scripts/shadow-claw-draw-capture.js",
+      "../../.agents/scripts/components/shadow-claw-draw-toolbox/get-toolbox-items-for-mode.js",
+      "../../.agents/scripts/components/shadow-claw-draw-toolbox/shadow-claw-draw-toolbox.js",
+      "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/client-to-svg-point.js",
+      "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/compute-fit-scale.js",
+      "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/compute-keyboard-nudge.js",
+      "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/compute-marquee-selection.js",
+      "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/pen-constants.js",
+      "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/process-pen-pointer-down.js",
+      "../../.agents/scripts/components/shadow-claw-draw-vector-canvas/shadow-claw-draw-vector-canvas.js",
+      "../../.agents/scripts/components/shadow-claw-draw-vector-workbench/resolve-draw-responsive-layout.js",
+      "../../.agents/scripts/components/shadow-claw-draw-vector-workbench/shadow-claw-draw-vector-workbench.js",
+      "../../.agents/scripts/components/types.js",
+      "../../.agents/scripts/shadow-claw-draw-adapter/handle-tool-dispatch.js",
+      "../../.agents/scripts/shadow-claw-draw-adapter/register-native-web-mcp.js",
+      "../../.agents/scripts/shadow-claw-draw-adapter/restore-vector-studio-if-default-pages.js",
+      "../../.agents/scripts/shadow-claw-draw-adapter/shadow-claw-draw-adapter.js",
+      "../../.agents/scripts/shadow-claw-draw-anim-svg/compute-animated-svg-viewport.js",
+      "../../.agents/scripts/shadow-claw-draw-anim-svg/parse-animated-svg-to-animation-document.js",
+      "../../.agents/scripts/shadow-claw-draw-anim-svg/serialize-animated-vector-document-to-svg.js",
+      "../../.agents/scripts/shadow-claw-draw-animation/apply-animation-command.js",
+      "../../.agents/scripts/shadow-claw-draw-animation/clone-animation-document.js",
+      "../../.agents/scripts/shadow-claw-draw-animation/clone-frame-doc.js",
+      "../../.agents/scripts/shadow-claw-draw-animation/compute-playback-sequence.js",
+      "../../.agents/scripts/shadow-claw-draw-animation/compute-total-duration-ms.js",
+      "../../.agents/scripts/shadow-claw-draw-animation/create-animation-document.js",
+      "../../.agents/scripts/shadow-claw-draw-animation/create-animation-frame.js",
+      "../../.agents/scripts/shadow-claw-draw-animation/format-timecode.js",
+      "../../.agents/scripts/shadow-claw-draw-animation/get-effective-frame-range.js",
+      "../../.agents/scripts/shadow-claw-draw-apng-codec/concat-uint8-arrays.js",
+      "../../.agents/scripts/shadow-claw-draw-apng-codec/constants.js",
+      "../../.agents/scripts/shadow-claw-draw-apng-codec/crc32.js",
+      "../../.agents/scripts/shadow-claw-draw-apng-codec/decode-apng-to-png-frames.js",
+      "../../.agents/scripts/shadow-claw-draw-apng-codec/encode-apng-from-png-frames.js",
+      "../../.agents/scripts/shadow-claw-draw-apng-codec/make-chunk.js",
+      "../../.agents/scripts/shadow-claw-draw-apng-codec/parse-png-chunks.js",
+      "../../.agents/scripts/shadow-claw-draw-apng-codec/read-u32-be.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/apply-bitmap-command.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/apply-levels-and-desaturate.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/blend-pixel.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/clamp-selection-to-doc.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/clone-bitmap-document.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/composite-bitmap-layers.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/create-bitmap-document.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/create-bitmap-layer.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/create-filled-buffer.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/crop-layer-pixels.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/doc-to-layer-point.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/ensure-layer-covers-doc-rect.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/extract-selection-pixels.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/find-bitmap-layer.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/flip-pixels-horizontal.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/flip-pixels-vertical.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/flood-fill-pixels.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/is-doc-point-selected.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/normalize-selection-rect.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/parse-hex-color.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/pick-color-at.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/rgba-to-hex.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/rotate-pixels-90-ccw.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/rotate-pixels-90-cw.js",
+      "../../.agents/scripts/shadow-claw-draw-bitmap/stamp-stroke-dabs.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/build-audio-constraints.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/build-video-constraints.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/extract-frames-from-video-blob.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/get-media-devices.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/is-microphone-capture-supported.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/is-screen-capture-supported.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/is-webcam-capture-supported.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/list-audio-input-devices.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/record-media-stream.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/select-recorder-mime-type.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/start-microphone-capture.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/start-screen-capture.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/start-webcam-capture.js",
+      "../../.agents/scripts/shadow-claw-draw-capture/stop-media-stream.js",
       "../../.agents/scripts/shadow-claw-draw-element.js",
-      "../../.agents/scripts/shadow-claw-draw-encoders.js",
-      "../../.agents/scripts/shadow-claw-draw-engine.js",
-      "../../.agents/scripts/shadow-claw-draw-filters.js",
-      "../../.agents/scripts/shadow-claw-draw-fs.js",
-      "../../.agents/scripts/shadow-claw-draw-gif-codec.js",
-      "../../.agents/scripts/shadow-claw-draw-gif-optimize.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/canvas-to-png-uint8-array.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/cdn-urls.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/compute-video-bits-per-second.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/create-module-worker-blob-url.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/decode-apng-file.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/decode-gif-file.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-apng.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-gif.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-sprite-sheet.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-svg.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-video.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/load-ffmpeg-instance.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/quality-to-crf.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/resolve-output-dimensions.js",
+      "../../.agents/scripts/shadow-claw-draw-encoders/to-exact-array-buffer.js",
+      "../../.agents/scripts/shadow-claw-draw-engine/scdraw.js",
+      "../../.agents/scripts/shadow-claw-draw-engine/shadow-claw-draw-engine.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/build-canvas-filter-string.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/clamp-crop-rect.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/clone-filters.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/compute-fitted-rect.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/compute-shadow-padding.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/constants.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/create-default-filters.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/format-filter-value.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/get-filter-label.js",
+      "../../.agents/scripts/shadow-claw-draw-filters/reset-filters.js",
+      "../../.agents/scripts/shadow-claw-draw-fs/classify-draw-file.js",
+      "../../.agents/scripts/shadow-claw-draw-fs/get-draw-file-icon.js",
+      "../../.agents/scripts/shadow-claw-draw-fs/list-workspace-files.js",
+      "../../.agents/scripts/shadow-claw-draw-fs/read-workspace-file.js",
+      "../../.agents/scripts/shadow-claw-draw-fs/save-workspace-file.js",
+      "../../.agents/scripts/shadow-claw-draw-gif-codec/decode-gif.js",
+      "../../.agents/scripts/shadow-claw-draw-gif-codec/encode-gif.js",
+      "../../.agents/scripts/shadow-claw-draw-gif-optimize/optimize-animation-frames.js",
+      "../../.agents/scripts/shadow-claw-draw-gif-optimize/unoptimize-animation-frames.js",
       "../../.agents/scripts/shadow-claw-draw-gif-worker.js",
-      "../../.agents/scripts/shadow-claw-draw-quantize.js",
-      "../../.agents/scripts/shadow-claw-draw-schema.js",
+      "../../.agents/scripts/shadow-claw-draw-quantize/build-palette.js",
+      "../../.agents/scripts/shadow-claw-draw-quantize/linear-to-srgb.js",
+      "../../.agents/scripts/shadow-claw-draw-quantize/pack-color-key.js",
+      "../../.agents/scripts/shadow-claw-draw-quantize/quantize-frame-to-indexed.js",
+      "../../.agents/scripts/shadow-claw-draw-quantize/rgb-to-lab.js",
+      "../../.agents/scripts/shadow-claw-draw-quantize/srgb-to-linear.js",
+      "../../.agents/scripts/shadow-claw-draw-schema/clamp.js",
+      "../../.agents/scripts/shadow-claw-draw-schema/constants.js",
+      "../../.agents/scripts/shadow-claw-draw-schema/create-uid.js",
+      "../../.agents/scripts/shadow-claw-draw-schema/deep-clone.js",
+      "../../.agents/scripts/shadow-claw-draw-schema/round-num.js",
       "../../.agents/scripts/shadow-claw-draw-signals.js",
-      "../../.agents/scripts/shadow-claw-draw-svg-codec.js",
+      "../../.agents/scripts/shadow-claw-draw-svg-codec/escape-xml.js",
+      "../../.agents/scripts/shadow-claw-draw-svg-codec/is-safe-href.js",
+      "../../.agents/scripts/shadow-claw-draw-svg-codec/parse-svg-to-vector-document.js",
+      "../../.agents/scripts/shadow-claw-draw-svg-codec/serialize-vector-document-to-svg.js",
+      "../../.agents/scripts/shadow-claw-draw-svg-codec/unescape-xml.js",
       "../../.agents/scripts/shadow-claw-draw-tools-metadata.js",
-      "../../.agents/scripts/shadow-claw-draw-tween.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/align-cubic-paths.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/cubic-segments-to-nodes.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/evaluate-easing.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/interpolate-color.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/interpolate-vector-documents.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/interpolate-vector-element.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/lerp.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/nodes-to-cubic-segments.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/sample-trajectory-path.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/subdivide-cubic-bezier.js",
+      "../../.agents/scripts/shadow-claw-draw-tween/subdivide-segments-to-count.js",
       "../../.agents/scripts/shadow-claw-draw-url-file.js",
-      "../../.agents/scripts/shadow-claw-draw-vector.js"
+      "../../.agents/scripts/shadow-claw-draw-vector/apply-vector-command.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/compute-element-bbox.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/compute-selection-bbox.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/create-regular-polygon-points.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/create-star-points.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/create-vector-document.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/create-vector-layer.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/find-all-elements.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/format-svg-path-data.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/hit-test-point.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/nodes-to-path-data.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/normalize-vector-element.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/parse-svg-path-data.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/path-data-to-nodes.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/points-to-smooth-svg-path.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/simplify-points.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/snap-value.js",
+      "../../.agents/scripts/shadow-claw-draw-vector/translate-element.js",
+      "../../.agents/scripts/types.js"
     ]
   }
 }

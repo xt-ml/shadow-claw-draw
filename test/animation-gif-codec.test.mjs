@@ -1,9 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  encodeGif,
-  decodeGif,
-} from "../.agents/scripts/shadow-claw-draw-gif-codec.js";
+import { encodeGif } from "../.agents/scripts/shadow-claw-draw-gif-codec/encode-gif.js";
+import { decodeGif } from "../.agents/scripts/shadow-claw-draw-gif-codec/decode-gif.js";
 
 function makeFrame(w, h, r, g, b, a = 255) {
   const out = new Uint8ClampedArray(w * h * 4);

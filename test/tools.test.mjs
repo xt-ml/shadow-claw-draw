@@ -4,11 +4,9 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TOOLS } from "../bin/tool-manifest.mjs";
-import {
-  handleToolDispatch,
-  registerNativeWebMcp,
-} from "../.agents/scripts/shadow-claw-draw-adapter.js";
-import { resetMockFsStorage } from "../.agents/scripts/shadow-claw-draw-fs.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-draw-adapter/handle-tool-dispatch.js";
+import { registerNativeWebMcp } from "../.agents/scripts/shadow-claw-draw-adapter/register-native-web-mcp.js";
+import { resetMockWorkspaceFsStorage as resetMockFsStorage } from "shadow-claw/utils/workspace-fs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -485,7 +483,7 @@ test("Adapter: Animation Studio tools execute end-to-end (new, frame CRUD, tween
 
 test("Adapter: restoreVectorStudioIfDefaultPages replaces default ShadowClaw Pages fallback with Vector Studio workbench", async () => {
   const { restoreVectorStudioIfDefaultPages } =
-    await import("../.agents/scripts/shadow-claw-draw-adapter.js");
+    await import("../.agents/scripts/shadow-claw-draw-adapter/restore-vector-studio-if-default-pages.js");
 
   const origDocument = globalThis.document;
   const createdElements = [];

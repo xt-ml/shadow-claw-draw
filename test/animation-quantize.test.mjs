@@ -1,12 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  rgbToLab,
-  srgbToLinear,
-  linearToSrgb,
-  buildPalette,
-  quantizeFrameToIndexed,
-} from "../.agents/scripts/shadow-claw-draw-quantize.js";
+import { rgbToLab } from "../.agents/scripts/shadow-claw-draw-quantize/rgb-to-lab.js";
+import { srgbToLinear } from "../.agents/scripts/shadow-claw-draw-quantize/srgb-to-linear.js";
+import { linearToSrgb } from "../.agents/scripts/shadow-claw-draw-quantize/linear-to-srgb.js";
+import { buildPalette } from "../.agents/scripts/shadow-claw-draw-quantize/build-palette.js";
+import { quantizeFrameToIndexed } from "../.agents/scripts/shadow-claw-draw-quantize/quantize-frame-to-indexed.js";
 
 function makeSolidRgba(w, h, r, g, b, a = 255) {
   const out = new Uint8ClampedArray(w * h * 4);

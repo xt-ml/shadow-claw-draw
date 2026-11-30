@@ -6,37 +6,55 @@
  * and drag-and-drop media importer (.gif, .apng, .png, .svg, .webm, .mp4).
  */
 
-import { SHARED_STYLES } from "./shadow-claw-draw-styles.js";
-import { scdraw } from "../shadow-claw-draw-engine.js";
+/** @import { AnimationDocument, AnimationMode, CanvasLike } from "../types.js" */
+
+import { SHARED_STYLES } from "./shadow-claw-draw-styles/shadow-claw-draw-styles.js";
+import { scdraw } from "../shadow-claw-draw-engine/scdraw.js";
 import { effect } from "../shadow-claw-draw-signals.js";
-import { computePlaybackSequence } from "../shadow-claw-draw-animation.js";
-import { decodeGifFile, decodeApngFile } from "../shadow-claw-draw-encoders.js";
-import { parseAnimatedSvgToAnimationDocument } from "../shadow-claw-draw-anim-svg.js";
-import { extractFramesFromVideoBlob } from "../shadow-claw-draw-capture.js";
-import "./shadow-claw-draw-vector-canvas.js";
-import "./shadow-claw-draw-bitmap-canvas.js";
+import { computePlaybackSequence } from "../shadow-claw-draw-animation/compute-playback-sequence.js";
+import { decodeGifFile } from "../shadow-claw-draw-encoders/decode-gif-file.js";
+import { decodeApngFile } from "../shadow-claw-draw-encoders/decode-apng-file.js";
+import { parseAnimatedSvgToAnimationDocument } from "../shadow-claw-draw-anim-svg/parse-animated-svg-to-animation-document.js";
+import { extractFramesFromVideoBlob } from "../shadow-claw-draw-capture/extract-frames-from-video-blob.js";
+import "./shadow-claw-draw-vector-canvas/shadow-claw-draw-vector-canvas.js";
+import "./shadow-claw-draw-bitmap-canvas/shadow-claw-draw-bitmap-canvas.js";
 
 import {
   BaseElement,
   defineElement,
 } from "shadow-claw/components/shadow-claw-element";
 
+/**
+ * Animation stage custom element (`<shadow-claw-draw-animation-stage>`).
+ */
 export class ShadowClawDrawAnimationStage extends BaseElement {
   constructor() {
     super();
     if (this.attachShadow) {
       this.attachShadow({ mode: "open" });
     }
+    /** @type {(() => void) | null} */
     this._dispose = null;
+    /** @type {number | null} */
     this._rafId = null;
+    /** @type {AnimationMode | null} */
     this._lastMode = null;
+    /** @type {number} */
     this._playSeqIdx = 0;
+    /** @type {number} */
     this._playAccMs = 0;
+    /** @type {number} */
     this._lastTs = 0;
+    /** @type {number} */
     this._loopsDone = 0;
+    /** @type {number} */
     this._onionJobId = 0;
   }
 
+  /**
+   * Renders the stage, attaches drop listeners, and subscribes to animation signals.
+   * @returns {void}
+   */
   connectedCallback() {
     this.render();
     this._attachListeners();
@@ -56,6 +74,10 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
     });
   }
 
+  /**
+   * Stops playback animation frames and cleans up subscriptions on detach.
+   * @returns {void}
+   */
   disconnectedCallback() {
     this._stopRaf();
     if (this._dispose) {
@@ -64,6 +86,11 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
     }
   }
 
+  /**
+   * Toggles visibility between Vector and Bitmap stage canvases for the animation mode.
+   * @param {AnimationMode} mode
+   * @returns {void}
+   */
   _syncCanvasMode(mode) {
     if (this._lastMode === mode) return;
     this._lastMode = mode;
@@ -73,15 +100,29 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
     if (bmp) bmp.hidden = mode !== "bitmap";
   }
 
+  /**
+   * Clears any rendered onion-skin ghost frames.
+   * @returns {void}
+   */
   _clearOnionSkin() {
-    const onion = this.shadowRoot?.getElementById("scdraw-stage-onion");
+    const onion = /** @type {HTMLCanvasElement | null} */ (
+      this.shadowRoot?.getElementById("scdraw-stage-onion")
+    );
     if (!onion) return;
     const ctx = onion.getContext?.("2d");
     if (ctx) ctx.clearRect(0, 0, onion.width, onion.height);
   }
 
+  /**
+   * Renders tinted previous/next onion-skin ghost frames behind or above the active frame.
+   * @param {AnimationDocument} anim
+   * @param {number} activeIdx
+   * @returns {Promise<void>}
+   */
   async _renderOnionSkin(anim, activeIdx) {
-    const onion = this.shadowRoot?.getElementById("scdraw-stage-onion");
+    const onion = /** @type {HTMLCanvasElement | null} */ (
+      this.shadowRoot?.getElementById("scdraw-stage-onion")
+    );
     if (!onion) return;
     const cfg = anim.onionSkin;
     if (!cfg?.enabled || (anim.frames?.length || 0) <= 1) {
@@ -96,14 +137,27 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
     if (!ctx) return;
     ctx.clearRect(0, 0, onion.width, onion.height);
 
+    /**
+     * Composites a single ghost frame onto the onion-skin canvas if this job is still current.
+     * @param {number} frameIdx
+     * @param {number} opacity
+     * @returns {Promise<void>}
+     */
     const drawGhost = async (frameIdx, opacity) => {
       if (frameIdx < 0 || frameIdx >= anim.frames.length) return;
       try {
+        /** @type {CanvasLike} */
         const frameCanvas = await scdraw.renderAnimationFrameToCanvas(frameIdx);
         if (jobId !== this._onionJobId) return;
         ctx.save();
         ctx.globalAlpha = opacity;
-        ctx.drawImage(frameCanvas, 0, 0, onion.width, onion.height);
+        ctx.drawImage(
+          /** @type {CanvasImageSource} */ (frameCanvas),
+          0,
+          0,
+          onion.width,
+          onion.height,
+        );
         ctx.restore();
       } catch (_) {}
     };
@@ -116,6 +170,10 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
     }
   }
 
+  /**
+   * Cancels the active `requestAnimationFrame` playback loop.
+   * @returns {void}
+   */
   _stopRaf() {
     if (this._rafId !== null && typeof cancelAnimationFrame === "function") {
       cancelAnimationFrame(this._rafId);
@@ -123,6 +181,12 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
     }
   }
 
+  /**
+   * Starts or stops the rAF timeline playback loop based on reactive playback state.
+   * @param {boolean} isPlaying
+   * @param {AnimationDocument} anim
+   * @returns {void}
+   */
   _syncPlayback(isPlaying, anim) {
     if (!isPlaying) {
       this._stopRaf();
@@ -141,6 +205,11 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
     this._lastTs = 0;
     this._loopsDone = 0;
 
+    /**
+     * Advances playback accumulator and selects frames on each animation frame.
+     * @param {number} ts
+     * @returns {void}
+     */
     const tick = (ts) => {
       if (!scdraw.isPlaying.get()) {
         this._stopRaf();
@@ -182,6 +251,11 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
     this._rafId = requestAnimationFrame(tick);
   }
 
+  /**
+   * Imports an animated SVG, GIF, APNG/PNG, audio file, or video clip into the timeline.
+   * @param {File | null | undefined} file
+   * @returns {Promise<void>}
+   */
   async importMediaFile(file) {
     if (!file) return;
     const name = String(file.name || "").toLowerCase();
@@ -231,9 +305,14 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
         c.width = decoded.width;
         c.height = decoded.height;
         const ctx = c.getContext("2d");
+        if (!ctx) {
+          throw new Error("Failed to acquire 2D context while decoding APNG.");
+        }
         for (const fr of decoded.frames) {
           const bmp = await createImageBitmap(
-            new Blob([fr.png], { type: "image/png" }),
+            new Blob([/** @type {Uint8Array<ArrayBuffer>} */ (fr.png)], {
+              type: "image/png",
+            }),
           );
           ctx.clearRect(0, 0, c.width, c.height);
           ctx.drawImage(bmp, 0, 0, c.width, c.height);
@@ -295,10 +374,16 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
         }
       }
     } catch (err) {
-      scdraw.statusMessage.set(`Import failed: ${err?.message || String(err)}`);
+      scdraw.statusMessage.set(
+        `Import failed: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
   }
 
+  /**
+   * Attaches drag-and-drop media import listeners to the stage container.
+   * @returns {void}
+   */
   _attachListeners() {
     const host = this.shadowRoot?.getElementById("scdraw-stage-host");
     if (!host) return;
@@ -317,6 +402,10 @@ export class ShadowClawDrawAnimationStage extends BaseElement {
     });
   }
 
+  /**
+   * Renders the stage template hosting the vector/bitmap canvases and onion-skin layer.
+   * @returns {void}
+   */
   render() {
     if (!this.shadowRoot) return;
     this.shadowRoot.innerHTML = `

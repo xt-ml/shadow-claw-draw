@@ -1,15 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  DrawEngine,
-  scdraw,
-} from "../.agents/scripts/shadow-claw-draw-engine.js";
-import { MAX_HISTORY } from "../.agents/scripts/shadow-claw-draw-schema.js";
+import { DrawEngine } from "../.agents/scripts/shadow-claw-draw-engine/shadow-claw-draw-engine.js";
+import { scdraw } from "../.agents/scripts/shadow-claw-draw-engine/scdraw.js";
+import { MAX_HISTORY } from "../.agents/scripts/shadow-claw-draw-schema/constants.js";
 
 test("DrawEngine: exports global singleton on globalThis.__scdraw with reactive signals", () => {
   assert.ok(scdraw instanceof DrawEngine);
   assert.equal(globalThis.__scdraw, scdraw);
-  assert.equal(scdraw.activeVectorTool.get(), "select");
+  assert.equal(scdraw.activeVectorTool.get(), "pencil");
   assert.equal(scdraw.zoom.get(), 1);
   assert.deepEqual(scdraw.pan.get(), { x: 0, y: 0 });
   assert.equal(scdraw.gridEnabled.get(), true);

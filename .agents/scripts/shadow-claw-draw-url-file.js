@@ -1,14 +1,35 @@
+/**
+ * .agents/scripts/shadow-claw-draw-url-file.js
+ */
+
+/** @import { ShadowClawDialog } from "shadow-claw/components/shadow-claw-dialog" */
+/** @import { DrawGlobalThis, UrlFileOpenOptions, UrlFilePayload } from "./types.js" */
+
+/**
+ * Host workbench element shape tracked during `#file=` URL confirmation.
+ * @typedef {HTMLElement & { _checkingFileUrlParam?: boolean }} UrlFileWorkbenchLike
+ */
+
 import "shadow-claw/components/shadow-claw-dialog";
 import { clearUrlParam } from "shadow-claw/utils/url-file-param";
-import { scdraw } from "./shadow-claw-draw-engine.js";
-import { parseAnimatedSvgToAnimationDocument } from "./shadow-claw-draw-anim-svg.js";
+import { scdraw } from "./shadow-claw-draw-engine/scdraw.js";
+import { parseAnimatedSvgToAnimationDocument } from "./shadow-claw-draw-anim-svg/parse-animated-svg-to-animation-document.js";
 
+/**
+ * Creates or returns the reusable `<shadow-claw-dialog>` element inside `shadowRoot`.
+ * @param {ShadowRoot | null | undefined} shadowRoot
+ * @returns {ShadowClawDialog | null}
+ */
 function getOrCreateConfirmDialog(shadowRoot) {
   if (!shadowRoot) return null;
-  let dialogWrapper = shadowRoot.getElementById("scdraw-url-file-dialog");
+  let dialogWrapper = /** @type {ShadowClawDialog | null} */ (
+    shadowRoot.getElementById("scdraw-url-file-dialog")
+  );
   if (dialogWrapper) return dialogWrapper;
 
-  dialogWrapper = document.createElement("shadow-claw-dialog");
+  dialogWrapper = /** @type {ShadowClawDialog} */ (
+    document.createElement("shadow-claw-dialog")
+  );
   dialogWrapper.id = "scdraw-url-file-dialog";
   dialogWrapper.setAttribute("dialog-class", "scdraw-dialog");
   dialogWrapper.setAttribute("dialog-aria-labelledby", "scdraw-url-file-title");
@@ -26,6 +47,12 @@ function getOrCreateConfirmDialog(shadowRoot) {
   return dialogWrapper;
 }
 
+/**
+ * Displays a confirmation modal before replacing the current document from a URL payload.
+ * @param {UrlFileWorkbenchLike | null | undefined} workbench
+ * @param {{ title: string, message: string, confirmText?: string, cancelText?: string }} dialogOpts
+ * @returns {Promise<boolean>}
+ */
 async function confirmLoadFromUrlDialog(
   workbench,
   { title, message, confirmText = "Load File", cancelText = "Cancel" },
@@ -58,10 +85,12 @@ async function confirmLoadFromUrlDialog(
     return false;
   }
 
-  const titleEl = shadowRoot.getElementById("scdraw-url-file-title");
-  const msgEl = shadowRoot.getElementById("scdraw-url-file-message");
-  const cancelBtn = shadowRoot.getElementById("scdraw-url-file-cancel");
-  const confirmBtn = shadowRoot.getElementById("scdraw-url-file-confirm");
+  const titleEl = shadowRoot?.getElementById("scdraw-url-file-title") || null;
+  const msgEl = shadowRoot?.getElementById("scdraw-url-file-message") || null;
+  const cancelBtn =
+    shadowRoot?.getElementById("scdraw-url-file-cancel") || null;
+  const confirmBtn =
+    shadowRoot?.getElementById("scdraw-url-file-confirm") || null;
 
   if (titleEl) titleEl.textContent = title;
   if (msgEl) msgEl.textContent = message;
@@ -75,6 +104,7 @@ async function confirmLoadFromUrlDialog(
       confirmBtn?.removeEventListener("click", handleConfirmClick);
       cancelBtn?.removeEventListener("click", handleCancelClick);
     };
+    /** @param {boolean} isConfirmed */
     const finish = (isConfirmed) => {
       if (settled) return;
       settled = true;
@@ -85,6 +115,7 @@ async function confirmLoadFromUrlDialog(
     const handleClose = () => {
       finish(nativeDialog.returnValue === "confirm");
     };
+    /** @param {string} val */
     const closeWith = (val) => {
       nativeDialog.returnValue = val;
       if (typeof dialogWrapper.close === "function") {
@@ -94,10 +125,12 @@ async function confirmLoadFromUrlDialog(
       }
       finish(val === "confirm");
     };
+    /** @param {Event} [e] */
     const handleConfirmClick = (e) => {
       e?.preventDefault?.();
       closeWith("confirm");
     };
+    /** @param {Event} [e] */
     const handleCancelClick = (e) => {
       e?.preventDefault?.();
       closeWith("cancel");
@@ -121,6 +154,10 @@ async function confirmLoadFromUrlDialog(
 /**
  * Prompts the user before loading a decoded `#file=` URL payload into ShadowClaw Draw,
  * preventing accidental replacement of the active document.
+ * @param {UrlFileWorkbenchLike | null | undefined} workbench
+ * @param {UrlFilePayload | null | undefined} payload
+ * @param {UrlFileOpenOptions} [options]
+ * @returns {Promise<boolean>}
  */
 export async function openDrawFileFromUrl(
   workbench,
@@ -131,8 +168,10 @@ export async function openDrawFileFromUrl(
   if (workbench?._checkingFileUrlParam) return false;
   if (workbench) workbench._checkingFileUrlParam = true;
 
+  const globals = /** @type {DrawGlobalThis} */ (globalThis);
+
   try {
-    if (globalThis.__scdrawHandledUrlFile === payload.content) {
+    if (globals.__scdrawHandledUrlFile === payload.content) {
       clearUrlParam("file");
       clearUrlParam("name");
       return false;
@@ -147,7 +186,7 @@ export async function openDrawFileFromUrl(
     });
 
     if (confirmed) {
-      globalThis.__scdrawHandledUrlFile = payload.content;
+      globals.__scdrawHandledUrlFile = payload.content;
       const isAnimationStudio = studioLabel === "Animation Studio";
       const isSvgContent =
         String(payload.name || "")
@@ -172,22 +211,22 @@ export async function openDrawFileFromUrl(
           });
           scdraw.statusMessage.set(`Loaded ${payload.name || "SVG"}`);
         } catch (err) {
-          scdraw.statusMessage.set(
-            `Failed to load animated SVG: ${err?.message || err}`,
-          );
+          const msg = err instanceof Error ? err.message : String(err);
+          scdraw.statusMessage.set(`Failed to load animated SVG: ${msg}`);
         }
       } else {
-        scdraw.loadFromText(payload.name, payload.content);
+        scdraw.loadFromText(payload.name || "", payload.content);
       }
       clearUrlParam("file");
       clearUrlParam("name");
       return true;
     } else if (workbench?.isConnected !== false) {
-      globalThis.__scdrawHandledUrlFile = payload.content;
+      globals.__scdrawHandledUrlFile = payload.content;
     }
     return false;
   } catch (err) {
-    scdraw.statusMessage.set(`Failed to load URL file: ${err?.message || err}`);
+    const msg = err instanceof Error ? err.message : String(err);
+    scdraw.statusMessage.set(`Failed to load URL file: ${msg}`);
     return false;
   } finally {
     if (workbench) workbench._checkingFileUrlParam = false;

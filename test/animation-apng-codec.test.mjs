@@ -1,10 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  crc32,
-  encodeApngFromPngFrames,
-  decodeApngToPngFrames,
-} from "../.agents/scripts/shadow-claw-draw-apng-codec.js";
+import { crc32 } from "../.agents/scripts/shadow-claw-draw-apng-codec/crc32.js";
+import { encodeApngFromPngFrames } from "../.agents/scripts/shadow-claw-draw-apng-codec/encode-apng-from-png-frames.js";
+import { decodeApngToPngFrames } from "../.agents/scripts/shadow-claw-draw-apng-codec/decode-apng-to-png-frames.js";
 
 /**
  * Build a minimal valid RGBA PNG Uint8Array in pure JS using uncompressed DEFLATE blocks

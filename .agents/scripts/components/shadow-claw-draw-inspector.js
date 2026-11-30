@@ -5,29 +5,38 @@
  * and Live SVG XML Inspector (<shadow-claw-draw-inspector>).
  */
 
-import { SHARED_STYLES } from "./shadow-claw-draw-styles.js";
-import { scdraw } from "../shadow-claw-draw-engine.js";
+/** @import { VectorElement } from "../types.js" */
+
+import { SHARED_STYLES } from "./shadow-claw-draw-styles/shadow-claw-draw-styles.js";
+import { scdraw } from "../shadow-claw-draw-engine/scdraw.js";
 import { effect } from "../shadow-claw-draw-signals.js";
-import {
-  findAllElements,
-  computeElementBBox,
-} from "../shadow-claw-draw-vector.js";
+import { findAllElements } from "../shadow-claw-draw-vector/find-all-elements.js";
+import { computeElementBBox } from "../shadow-claw-draw-vector/compute-element-bbox.js";
 
 import {
   BaseElement,
   defineElement,
 } from "shadow-claw/components/shadow-claw-element";
 
+/**
+ * Vector element properties, alignment, grouping, and SVG XML inspector (`<shadow-claw-draw-inspector>`).
+ */
 export class ShadowClawDrawInspector extends BaseElement {
   constructor() {
     super();
     if (this.attachShadow) {
       this.attachShadow({ mode: "open" });
     }
+    /** @type {(() => void) | null} */
     this._dispose = null;
+    /** @type {boolean} */
     this._xmlMode = false;
   }
 
+  /**
+   * Renders the inspector and subscribes to Vector Studio signals on DOM connect.
+   * @returns {void}
+   */
   connectedCallback() {
     this.render();
     this._dispose = effect(() => {
@@ -38,6 +47,10 @@ export class ShadowClawDrawInspector extends BaseElement {
     });
   }
 
+  /**
+   * Disposes reactive signal listeners on detach.
+   * @returns {void}
+   */
   disconnectedCallback() {
     if (this._dispose) {
       this._dispose();
@@ -45,23 +58,38 @@ export class ShadowClawDrawInspector extends BaseElement {
     }
   }
 
+  /**
+   * Resolves currently selected vector elements in drawing order.
+   * @returns {VectorElement[]}
+   */
   _getSelectedElements() {
     const doc = scdraw.vectorDoc.get();
     const selSet = new Set(scdraw.selectedIds.get());
     return findAllElements(doc).filter((el) => selSet.has(el.id));
   }
 
+  /**
+   * Dispatches an `update_element` patch for every selected vector element.
+   * @param {Record<string, any>} patch
+   * @returns {void}
+   */
   _updateSelected(patch) {
     const ids = scdraw.selectedIds.get();
     for (const id of ids) {
       try {
         scdraw.dispatchVectorCommand({ type: "update_element", id, patch });
       } catch (err) {
-        scdraw.statusMessage.set(err.message);
+        scdraw.statusMessage.set(
+          err instanceof Error ? err.message : String(err),
+        );
       }
     }
   }
 
+  /**
+   * Rebuilds the inspector form body for artboard properties, selected element(s), or XML source.
+   * @returns {void}
+   */
   _syncInspector() {
     const body = this.shadowRoot?.getElementById("scdraw-inspector-body");
     if (!body) return;
@@ -76,11 +104,16 @@ export class ShadowClawDrawInspector extends BaseElement {
         </div>
       `;
       body.querySelector("#scdraw-xml-apply")?.addEventListener("click", () => {
-        const xmlText = body.querySelector("#scdraw-xml-editor")?.value || "";
+        const xmlEditor = /** @type {HTMLTextAreaElement | null} */ (
+          body.querySelector("#scdraw-xml-editor")
+        );
+        const xmlText = xmlEditor?.value || "";
         try {
           scdraw.importSvg(xmlText);
         } catch (err) {
-          scdraw.statusMessage.set(`SVG parse error: ${err.message}`);
+          scdraw.statusMessage.set(
+            `SVG parse error: ${err instanceof Error ? err.message : String(err)}`,
+          );
         }
       });
       return;
@@ -106,21 +139,27 @@ export class ShadowClawDrawInspector extends BaseElement {
         </div>
       `;
       body.querySelector("#scdraw-art-w")?.addEventListener("change", (e) => {
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (!target) return;
         scdraw.dispatchVectorCommand({
           type: "set_canvas",
-          width: Number(e.target.value),
+          width: Number(target.value),
         });
       });
       body.querySelector("#scdraw-art-h")?.addEventListener("change", (e) => {
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (!target) return;
         scdraw.dispatchVectorCommand({
           type: "set_canvas",
-          height: Number(e.target.value),
+          height: Number(target.value),
         });
       });
       body.querySelector("#scdraw-art-bg")?.addEventListener("input", (e) => {
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (!target) return;
         scdraw.dispatchVectorCommand({
           type: "set_canvas",
-          background: e.target.value,
+          background: target.value,
         });
       });
       return;
@@ -200,7 +239,8 @@ export class ShadowClawDrawInspector extends BaseElement {
     `;
 
     body.querySelector("#scdraw-prop-fill")?.addEventListener("input", (e) => {
-      this._updateSelected({ fill: e.target.value });
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (target) this._updateSelected({ fill: target.value });
     });
     body.querySelector("#scdraw-prop-nofill")?.addEventListener("click", () => {
       this._updateSelected({
@@ -210,7 +250,8 @@ export class ShadowClawDrawInspector extends BaseElement {
     body
       .querySelector("#scdraw-prop-stroke")
       ?.addEventListener("input", (e) => {
-        this._updateSelected({ stroke: e.target.value });
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (target) this._updateSelected({ stroke: target.value });
       });
     body
       .querySelector("#scdraw-prop-nostroke")
@@ -220,24 +261,32 @@ export class ShadowClawDrawInspector extends BaseElement {
         });
       });
     body.querySelector("#scdraw-prop-sw")?.addEventListener("change", (e) => {
-      this._updateSelected({ strokeWidth: Number(e.target.value) });
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (target) this._updateSelected({ strokeWidth: Number(target.value) });
     });
     body.querySelector("#scdraw-prop-op")?.addEventListener("input", (e) => {
-      this._updateSelected({ opacity: Number(e.target.value) });
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (target) this._updateSelected({ opacity: Number(target.value) });
     });
     body.querySelector("#scdraw-prop-rot")?.addEventListener("change", (e) => {
-      this._updateSelected({ transform: { rotate: Number(e.target.value) } });
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (target) {
+        this._updateSelected({ transform: { rotate: Number(target.value) } });
+      }
     });
     body.querySelector("#scdraw-prop-text")?.addEventListener("input", (e) => {
-      this._updateSelected({ text: e.target.value });
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (target) this._updateSelected({ text: target.value });
     });
     body
       .querySelector("#scdraw-prop-fsize")
       ?.addEventListener("change", (e) => {
-        this._updateSelected({ fontSize: Number(e.target.value) });
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (target) this._updateSelected({ fontSize: Number(target.value) });
       });
 
-    for (const btn of body.querySelectorAll("[data-align]")) {
+    for (const node of body.querySelectorAll("[data-align]")) {
+      const btn = /** @type {HTMLElement} */ (node);
       btn.addEventListener("click", () => {
         const ids = scdraw.selectedIds.get();
         scdraw.dispatchVectorCommand({
@@ -248,7 +297,8 @@ export class ShadowClawDrawInspector extends BaseElement {
         });
       });
     }
-    for (const btn of body.querySelectorAll("[data-dist]")) {
+    for (const node of body.querySelectorAll("[data-dist]")) {
+      const btn = /** @type {HTMLElement} */ (node);
       btn.addEventListener("click", () => {
         scdraw.dispatchVectorCommand({
           type: "distribute_elements",
@@ -257,7 +307,8 @@ export class ShadowClawDrawInspector extends BaseElement {
         });
       });
     }
-    for (const btn of body.querySelectorAll("[data-z]")) {
+    for (const node of body.querySelectorAll("[data-z]")) {
+      const btn = /** @type {HTMLElement} */ (node);
       btn.addEventListener("click", () => {
         scdraw.dispatchVectorCommand({
           type: "reorder_z",
@@ -295,6 +346,11 @@ export class ShadowClawDrawInspector extends BaseElement {
     });
   }
 
+  /**
+   * Switches between the visual property inspector and live SVG XML source editor.
+   * @param {boolean} flag
+   * @returns {void}
+   */
   setXmlMode(flag) {
     this._xmlMode = Boolean(flag);
     const btn = this.shadowRoot?.getElementById("scdraw-toggle-xml");
@@ -302,6 +358,10 @@ export class ShadowClawDrawInspector extends BaseElement {
     this._syncInspector();
   }
 
+  /**
+   * Renders the inspector chrome and toggles XML mode handler.
+   * @returns {void}
+   */
   render() {
     if (!this.shadowRoot) return;
     this.shadowRoot.innerHTML = `

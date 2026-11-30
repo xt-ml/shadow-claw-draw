@@ -4,18 +4,18 @@ import {
   DEFAULT_GROUP_ID,
   sanitizeGroupId,
   unsanitizeGroupId,
-  sanitizeFilename,
-  classifyDrawFile,
+  sanitizeWorkspaceFilename as sanitizeFilename,
   formatFileSize,
-  getDrawFileIcon,
   listConversations,
-  listWorkspaceFiles,
-  saveWorkspaceFile,
-  readWorkspaceFile,
   deleteWorkspaceFile,
-  setMockFsStorage,
-  resetMockFsStorage,
-} from "../.agents/scripts/shadow-claw-draw-fs.js";
+  setMockWorkspaceFsStorage as setMockFsStorage,
+  resetMockWorkspaceFsStorage as resetMockFsStorage,
+} from "shadow-claw/utils/workspace-fs";
+import { classifyDrawFile } from "../.agents/scripts/shadow-claw-draw-fs/classify-draw-file.js";
+import { getDrawFileIcon } from "../.agents/scripts/shadow-claw-draw-fs/get-draw-file-icon.js";
+import { listWorkspaceFiles } from "../.agents/scripts/shadow-claw-draw-fs/list-workspace-files.js";
+import { saveWorkspaceFile } from "../.agents/scripts/shadow-claw-draw-fs/save-workspace-file.js";
+import { readWorkspaceFile } from "../.agents/scripts/shadow-claw-draw-fs/read-workspace-file.js";
 
 test("shadow-claw-draw-fs: sanitizeGroupId, unsanitizeGroupId, and sanitizeFilename block traversal", () => {
   assert.equal(sanitizeGroupId("br:main"), "br-main");

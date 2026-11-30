@@ -7,33 +7,49 @@
  * OPFS save, download, and GIFWorks-ported Web Share API.
  */
 
-import { SHARED_STYLES } from "./shadow-claw-draw-styles.js";
-import { scdraw } from "../shadow-claw-draw-engine.js";
+/** @import {
+ *   AnimationDocument,
+ *   EncodeAnimationResult,
+ *   ExportProgressState,
+ *   NormalizedAnimationAudioTrack,
+ * } from "../types.js" */
+
+import { SHARED_STYLES } from "./shadow-claw-draw-styles/shadow-claw-draw-styles.js";
+import { scdraw } from "../shadow-claw-draw-engine/scdraw.js";
 import { effect } from "../shadow-claw-draw-signals.js";
-import { formatFileSize } from "../shadow-claw-draw-fs.js";
-import {
-  resolveOutputDimensions,
-  qualityToCrf,
-  computeVideoBitsPerSecond,
-} from "../shadow-claw-draw-encoders.js";
+import { formatFileSize } from "shadow-claw/utils/workspace-fs";
+import { resolveOutputDimensions } from "../shadow-claw-draw-encoders/resolve-output-dimensions.js";
+import { qualityToCrf } from "../shadow-claw-draw-encoders/quality-to-crf.js";
+import { computeVideoBitsPerSecond } from "../shadow-claw-draw-encoders/compute-video-bits-per-second.js";
 
 import {
   BaseElement,
   defineElement,
 } from "shadow-claw/components/shadow-claw-element";
 
+/**
+ * Animation export settings, preview, OPFS save, and Web Share panel (`<shadow-claw-draw-export-panel>`).
+ */
 export class ShadowClawDrawExportPanel extends BaseElement {
   constructor() {
     super();
     if (this.attachShadow) {
       this.attachShadow({ mode: "open" });
     }
+    /** @type {(() => void) | null} */
     this._dispose = null;
+    /** @type {({ ok: true, format: string } & EncodeAnimationResult) | null} */
     this._lastExport = null;
+    /** @type {string | null} */
     this._previewUrl = null;
+    /** @type {string} */
     this._lastSolidBg = "#ffffff";
   }
 
+  /**
+   * Renders the panel, binds export settings handlers, and subscribes to DrawEngine signals.
+   * @returns {void}
+   */
   connectedCallback() {
     this.render();
     this._attachListeners();
@@ -45,6 +61,10 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     });
   }
 
+  /**
+   * Disposes reactive subscriptions and revokes preview Object URLs on detach.
+   * @returns {void}
+   */
   disconnectedCallback() {
     if (this._dispose) {
       this._dispose();
@@ -58,13 +78,22 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     }
   }
 
+  /**
+   * Synchronizes format controls, background inputs, dimension preview, and progress bar.
+   * @param {AnimationDocument | null | undefined} anim
+   * @param {ExportProgressState | null | undefined} prog
+   * @param {NormalizedAnimationAudioTrack | null | undefined} audio
+   * @returns {void}
+   */
   _syncUI(anim, prog, audio) {
     const root = this.shadowRoot;
     if (!root || !anim) return;
     const es = anim.exportSettings || {};
     const fmt = es.format || "gif";
 
-    const fmtSel = root.getElementById("scdraw-exp-format");
+    const fmtSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-exp-format")
+    );
     if (fmtSel) fmtSel.value = fmt;
 
     const bg = anim.background || "#ffffff";
@@ -72,8 +101,12 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     if (!isTrans && /^#[0-9a-f]{6}$/i.test(bg)) {
       this._lastSolidBg = bg;
     }
-    const bgTransChk = root.getElementById("scdraw-exp-bg-transparent");
-    const bgColorIn = root.getElementById("scdraw-exp-bg-color");
+    const bgTransChk = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-bg-transparent")
+    );
+    const bgColorIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-bg-color")
+    );
     if (bgTransChk) bgTransChk.checked = isTrans;
     if (bgColorIn) {
       bgColorIn.disabled = isTrans;
@@ -85,10 +118,16 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     }
 
     const resSec = root.getElementById("scdraw-exp-sec-resolution");
-    const resSel = root.getElementById("scdraw-exp-resolution");
+    const resSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-exp-resolution")
+    );
     const customDims = root.getElementById("scdraw-exp-custom-dims");
-    const outWIn = root.getElementById("scdraw-exp-out-w");
-    const outHIn = root.getElementById("scdraw-exp-out-h");
+    const outWIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-out-w")
+    );
+    const outHIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-out-h")
+    );
     const dimOut = root.getElementById("scdraw-exp-dim-out");
     const preset = es.resolutionPreset || "source";
     if (resSec) resSec.hidden = fmt === "svg";
@@ -116,7 +155,9 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     }
 
     const qualitySec = root.getElementById("scdraw-exp-sec-quality");
-    const qualityIn = root.getElementById("scdraw-exp-quality");
+    const qualityIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-quality")
+    );
     const qualityVal = root.getElementById("scdraw-exp-quality-val");
     const q = es.quality ?? 85;
     const showQuality =
@@ -147,10 +188,16 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     const videoSec = root.getElementById("scdraw-exp-sec-video");
     const isVideoFmt = fmt === "webm" || fmt === "mp4";
     if (videoSec) videoSec.hidden = !isVideoFmt;
-    const incAudioChk = root.getElementById("scdraw-exp-include-audio");
-    const audioBrSel = root.getElementById("scdraw-exp-audio-bitrate");
+    const incAudioChk = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-include-audio")
+    );
+    const audioBrSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-exp-audio-bitrate")
+    );
     const audioStatus = root.getElementById("scdraw-exp-audio-status");
-    const audioClearBtn = root.getElementById("scdraw-exp-audio-clear");
+    const audioClearBtn = /** @type {HTMLButtonElement | null} */ (
+      root.getElementById("scdraw-exp-audio-clear")
+    );
     if (incAudioChk) incAudioChk.checked = es.includeAudio !== false;
     if (audioBrSel) {
       audioBrSel.value = String(es.audioBitrateKbps ?? 128);
@@ -173,12 +220,24 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     if (svgSec) svgSec.hidden = fmt !== "svg";
     if (sheetSec) sheetSec.hidden = fmt !== "spritesheet";
 
-    const engSel = root.getElementById("scdraw-exp-gif-engine");
-    const ditherSel = root.getElementById("scdraw-exp-dither");
-    const colorsIn = root.getElementById("scdraw-exp-colors");
-    const optChk = root.getElementById("scdraw-exp-delta");
-    const lossyIn = root.getElementById("scdraw-exp-lossy");
-    const resizeIn = root.getElementById("scdraw-exp-resize");
+    const engSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-exp-gif-engine")
+    );
+    const ditherSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-exp-dither")
+    );
+    const colorsIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-colors")
+    );
+    const optChk = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-delta")
+    );
+    const lossyIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-lossy")
+    );
+    const resizeIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-resize")
+    );
     if (engSel) engSel.value = es.gifEngine || "native";
     if (ditherSel) ditherSel.value = es.dither || "bayer";
     if (colorsIn) colorsIn.value = String(es.colors ?? 200);
@@ -186,12 +245,18 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     if (lossyIn) lossyIn.value = String(es.gifsicleLossy ?? 0);
     if (resizeIn) resizeIn.value = String(es.resizeMax ?? 0);
 
-    const svgEng = root.getElementById("scdraw-exp-svg-engine");
-    const svgInterp = root.getElementById("scdraw-exp-svg-interp");
+    const svgEng = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-exp-svg-engine")
+    );
+    const svgInterp = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-exp-svg-interp")
+    );
     if (svgEng) svgEng.value = es.svgEngine || "smil";
     if (svgInterp) svgInterp.checked = es.svgInterpolate !== false;
 
-    const bar = root.getElementById("scdraw-exp-progress");
+    const bar = /** @type {HTMLProgressElement | null} */ (
+      root.getElementById("scdraw-exp-progress")
+    );
     const stageLbl = root.getElementById("scdraw-exp-stage");
     if (bar) {
       const pct = Math.round((prog?.ratio || 0) * 100);
@@ -213,6 +278,10 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     }
   }
 
+  /**
+   * Renders the animation into the configured export format and displays an inline preview.
+   * @returns {Promise<void>}
+   */
   async _runPress() {
     const root = this.shadowRoot;
     const anim = scdraw.animationDoc.get();
@@ -226,11 +295,18 @@ export class ShadowClawDrawExportPanel extends BaseElement {
           URL.revokeObjectURL(this._previewUrl);
         } catch (_) {}
       }
-      const blob = new Blob([res.bytes], { type: res.mimeType });
+      const blob = new Blob(
+        [/** @type {Uint8Array<ArrayBuffer>} */ (res.bytes)],
+        { type: res.mimeType },
+      );
       this._previewUrl = URL.createObjectURL(blob);
 
-      const preview = root?.getElementById("scdraw-exp-preview");
-      const videoPreview = root?.getElementById("scdraw-exp-video-preview");
+      const preview = /** @type {HTMLImageElement | null} */ (
+        root?.getElementById("scdraw-exp-preview")
+      );
+      const videoPreview = /** @type {HTMLVideoElement | null} */ (
+        root?.getElementById("scdraw-exp-video-preview")
+      );
       const isVideo = res.extension === "webm" || res.extension === "mp4";
       if (preview) {
         preview.hidden = isVideo;
@@ -253,8 +329,12 @@ export class ShadowClawDrawExportPanel extends BaseElement {
         const audioTag = res.hasAudio ? " + audio" : "";
         sizeOut.textContent = `${formatFileSize(res.bytes.byteLength)} (${res.engineUsed}${audioTag})`;
       }
-      const dlBtn = root?.getElementById("scdraw-exp-download");
-      const saveBtn = root?.getElementById("scdraw-exp-opfs");
+      const dlBtn = /** @type {HTMLButtonElement | null} */ (
+        root?.getElementById("scdraw-exp-download")
+      );
+      const saveBtn = /** @type {HTMLButtonElement | null} */ (
+        root?.getElementById("scdraw-exp-opfs")
+      );
       const shareBtn = root?.getElementById("scdraw-exp-share");
       if (dlBtn) dlBtn.disabled = false;
       if (saveBtn) saveBtn.disabled = false;
@@ -265,26 +345,41 @@ export class ShadowClawDrawExportPanel extends BaseElement {
         );
       }
     } catch (err) {
-      scdraw.statusMessage.set(`Export failed: ${err?.message || String(err)}`);
+      scdraw.statusMessage.set(
+        `Export failed: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
   }
 
+  /**
+   * Attaches change/click listeners for export settings, rendering, download, OPFS save, and sharing.
+   * @returns {void}
+   */
   _attachListeners() {
     const root = this.shadowRoot;
     if (!root) return;
 
-    const patchExport = (patch) =>
+    /**
+     * Dispatches a partial update to `animationDoc.exportSettings`.
+     * @param {Record<string, any>} patch
+     * @returns {void}
+     */
+    const patchExport = (patch) => {
       scdraw.dispatchAnimationCommand({ type: "set_export_settings", patch });
+    };
 
     root
       .getElementById("scdraw-exp-format")
       ?.addEventListener("change", (e) => {
-        patchExport({ format: e.target.value });
+        const target = /** @type {HTMLSelectElement | null} */ (e.target);
+        if (target) patchExport({ format: target.value });
       });
     root
       .getElementById("scdraw-exp-bg-transparent")
       ?.addEventListener("change", (e) => {
-        const background = e.target.checked
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (!target) return;
+        const background = target.checked
           ? "transparent"
           : this._lastSolidBg || "#ffffff";
         scdraw.dispatchAnimationCommand({
@@ -295,39 +390,50 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     root
       .getElementById("scdraw-exp-bg-color")
       ?.addEventListener("input", (e) => {
-        this._lastSolidBg = e.target.value;
-        const bgTransChk = root.getElementById("scdraw-exp-bg-transparent");
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (!target) return;
+        this._lastSolidBg = target.value;
+        const bgTransChk = /** @type {HTMLInputElement | null} */ (
+          root.getElementById("scdraw-exp-bg-transparent")
+        );
         if (bgTransChk) bgTransChk.checked = false;
         scdraw.dispatchAnimationCommand({
           type: "set_background",
-          background: e.target.value,
+          background: target.value,
         });
       });
     root
       .getElementById("scdraw-exp-resolution")
       ?.addEventListener("change", (e) => {
-        patchExport({ resolutionPreset: e.target.value });
+        const target = /** @type {HTMLSelectElement | null} */ (e.target);
+        if (target) patchExport({ resolutionPreset: target.value });
       });
     root.getElementById("scdraw-exp-out-w")?.addEventListener("change", (e) => {
-      patchExport({ outputWidth: Number(e.target.value) || 0 });
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (target) patchExport({ outputWidth: Number(target.value) || 0 });
     });
     root.getElementById("scdraw-exp-out-h")?.addEventListener("change", (e) => {
-      patchExport({ outputHeight: Number(e.target.value) || 0 });
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (target) patchExport({ outputHeight: Number(target.value) || 0 });
     });
     root
       .getElementById("scdraw-exp-quality")
       ?.addEventListener("input", (e) => {
-        patchExport({ quality: Number(e.target.value) || 85 });
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (target) patchExport({ quality: Number(target.value) || 85 });
       });
     root
       .getElementById("scdraw-exp-include-audio")
       ?.addEventListener("change", (e) => {
-        patchExport({ includeAudio: e.target.checked });
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (target) patchExport({ includeAudio: target.checked });
       });
     root
       .getElementById("scdraw-exp-audio-bitrate")
       ?.addEventListener("change", (e) => {
-        patchExport({ audioBitrateKbps: Number(e.target.value) || 128 });
+        const target = /** @type {HTMLSelectElement | null} */ (e.target);
+        if (target)
+          patchExport({ audioBitrateKbps: Number(target.value) || 128 });
       });
     root
       .getElementById("scdraw-exp-audio-load")
@@ -337,8 +443,9 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     root
       .getElementById("scdraw-exp-audio-file")
       ?.addEventListener("change", async (e) => {
-        const file = e.target?.files?.[0];
-        if (!file) return;
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        const file = target?.files?.[0];
+        if (!file || !target) return;
         try {
           const bytes = new Uint8Array(await file.arrayBuffer());
           scdraw.setAnimationAudio({
@@ -349,10 +456,10 @@ export class ShadowClawDrawExportPanel extends BaseElement {
           });
         } catch (err) {
           scdraw.statusMessage.set(
-            `Audio load failed: ${err?.message || String(err)}`,
+            `Audio load failed: ${err instanceof Error ? err.message : String(err)}`,
           );
         } finally {
-          e.target.value = "";
+          target.value = "";
         }
       });
     root
@@ -363,43 +470,52 @@ export class ShadowClawDrawExportPanel extends BaseElement {
     root
       .getElementById("scdraw-exp-gif-engine")
       ?.addEventListener("change", (e) => {
-        patchExport({ gifEngine: e.target.value });
+        const target = /** @type {HTMLSelectElement | null} */ (e.target);
+        if (target) patchExport({ gifEngine: target.value });
       });
     root
       .getElementById("scdraw-exp-dither")
       ?.addEventListener("change", (e) => {
-        patchExport({ dither: e.target.value });
+        const target = /** @type {HTMLSelectElement | null} */ (e.target);
+        if (target) patchExport({ dither: target.value });
       });
     root
       .getElementById("scdraw-exp-colors")
       ?.addEventListener("change", (e) => {
-        patchExport({ colors: Number(e.target.value) || 200 });
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (target) patchExport({ colors: Number(target.value) || 200 });
       });
     root.getElementById("scdraw-exp-delta")?.addEventListener("change", (e) => {
-      patchExport({ optimizeDelta: e.target.checked });
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (target) patchExport({ optimizeDelta: target.checked });
     });
     root.getElementById("scdraw-exp-lossy")?.addEventListener("change", (e) => {
-      patchExport({ gifsicleLossy: Number(e.target.value) || 0 });
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (target) patchExport({ gifsicleLossy: Number(target.value) || 0 });
     });
     root
       .getElementById("scdraw-exp-resize")
       ?.addEventListener("change", (e) => {
-        patchExport({ resizeMax: Number(e.target.value) || 0 });
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (target) patchExport({ resizeMax: Number(target.value) || 0 });
       });
     root
       .getElementById("scdraw-exp-svg-engine")
       ?.addEventListener("change", (e) => {
-        patchExport({ svgEngine: e.target.value });
+        const target = /** @type {HTMLSelectElement | null} */ (e.target);
+        if (target) patchExport({ svgEngine: target.value });
       });
     root
       .getElementById("scdraw-exp-svg-interp")
       ?.addEventListener("change", (e) => {
-        patchExport({ svgInterpolate: e.target.checked });
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (target) patchExport({ svgInterpolate: target.checked });
       });
     root
       .getElementById("scdraw-exp-sheet-cols")
       ?.addEventListener("change", (e) => {
-        patchExport({ spriteColumns: Number(e.target.value) || 0 });
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (target) patchExport({ spriteColumns: Number(target.value) || 0 });
       });
 
     root.getElementById("scdraw-exp-press")?.addEventListener("click", () => {
@@ -426,7 +542,7 @@ export class ShadowClawDrawExportPanel extends BaseElement {
           });
         } catch (err) {
           scdraw.statusMessage.set(
-            `Save failed: ${err?.message || String(err)}`,
+            `Save failed: ${err instanceof Error ? err.message : String(err)}`,
           );
         }
       });
@@ -436,7 +552,7 @@ export class ShadowClawDrawExportPanel extends BaseElement {
       ?.addEventListener("click", async () => {
         if (!this._lastExport) return;
         const file = new File(
-          [this._lastExport.bytes],
+          [/** @type {Uint8Array<ArrayBuffer>} */ (this._lastExport.bytes)],
           `animation.${this._lastExport.extension}`,
           { type: this._lastExport.mimeType },
         );
@@ -447,12 +563,18 @@ export class ShadowClawDrawExportPanel extends BaseElement {
               title: scdraw.animationDoc.get().name || "ShadowClaw Animation",
             });
           } catch (err) {
-            scdraw.statusMessage.set(`Share canceled: ${err.message}`);
+            scdraw.statusMessage.set(
+              `Share canceled: ${err instanceof Error ? err.message : String(err)}`,
+            );
           }
         }
       });
   }
 
+  /**
+   * Renders the animation export panel shadow DOM template.
+   * @returns {void}
+   */
   render() {
     if (!this.shadowRoot) return;
     this.shadowRoot.innerHTML = `

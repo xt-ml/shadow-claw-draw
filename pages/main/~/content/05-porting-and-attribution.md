@@ -1,7 +1,7 @@
 ---
 title: "Porting & Upstream Attribution"
 created: "2026-11-22T15:00:00Z"
-updated: "2026-11-23T12:40:00Z"
+updated: "2026-11-29T18:35:00Z"
 slug: "porting-and-attribution"
 ---
 
@@ -29,7 +29,7 @@ slug: "porting-and-attribution"
   - **Ported Features**: Complete 10-group Canvas filter pipeline (12 numeric sliders plus Drop Shadow color: `blur`, `brightness`, `contrast`, `saturation`, `grayscale`, `hueRotate`, `invert`, `opacity`, `sepia`, `shadowX`, `shadowY`, `shadowBlur`, `shadowColor`), shadow-aware aspect-fitted drawing (`computeShadowPadding`, `computeFittedRect`), selection crop clamping (`clampCropRect`), horizontal/vertical flips, 90° rotation, and reset — ported into plain Web Components, Pointer Events, native HTML controls, and TC39 Signals.
 - **ShadowClaw DAW (`shadow-claw-daw`)**
   - **License**: AGPL-3.0
-  - **Reused Patterns**: Namespace isolation checks (`bin/check-namespace.mjs`), declarative tool manifest generator (`bin/generate-tools.mjs`), OPFS workspace storage (`shadow-claw-draw-fs.js`), accessible `<shadow-claw-draw-resize-handle>`, **Full Screen workbench mode** (`resolveWorkbenchFullscreenState` / `setupWorkbenchFullscreen` with Fullscreen API + fixed `100dvw × 100dvh` overlay fallback), mobile-first `@container` CSS Grid + `@supports` fallbacks, and WebMCP `BroadcastChannel` IPC bridge.
+  - **Reused Patterns**: Namespace isolation checks (`bin/check-namespace.mjs`), declarative tool manifest generator (`bin/generate-tools.mjs`), OPFS workspace storage (`.agents/scripts/shadow-claw-draw-fs/`), accessible `<shadow-claw-draw-resize-handle>`, **Full Screen workbench mode** (`resolveWorkbenchFullscreenState` / `setupWorkbenchFullscreen` with Fullscreen API + fixed `100dvw × 100dvh` overlay fallback), mobile-first `@container` CSS Grid + `@supports` fallbacks, shared JSDoc `types.js` + strict TypeScript 7 verification conventions, and WebMCP `BroadcastChannel` IPC bridge.
 - **Reactive Primitives**
   - **`signal-polyfill`**: Vendored under `.agents/scripts/vendor/signal-polyfill.js` from `signal-polyfill@0.2.2` (MIT License, Copyright Google LLC).
 

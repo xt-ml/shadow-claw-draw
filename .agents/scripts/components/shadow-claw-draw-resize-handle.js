@@ -6,22 +6,27 @@
  * preserving the `scdraw-resize` / `scdraw-resize-end` custom event contract.
  */
 
+/** @import { ResizeHandleCustomEventDetail } from "./types.js" */
+
 import { defineElement } from "shadow-claw/components/shadow-claw-element";
-import {
-  ShadowClawResizeHandle,
-  clampSize,
-  computeKeyboardResize,
-  getResizeHandleAriaAttributes,
-} from "shadow-claw/components/shadow-claw-resize-handle";
+import { ShadowClawResizeHandle } from "shadow-claw/components/shadow-claw-resize-handle";
 
-export {
-  clampSize,
-  computeKeyboardResize,
-  getResizeHandleAriaAttributes as getAriaAttributes,
-};
-
+/**
+ * Accessible split-pane resize handle custom element (`<shadow-claw-draw-resize-handle>`).
+ */
 export class ShadowClawDrawResizeHandle extends ShadowClawResizeHandle {
+  /**
+   * Lifecycle hook initializing default resize step and forwarding `shadow-claw-resize` events.
+   * @returns {void}
+   */
   connectedCallback() {
+    if (
+      typeof this.getAttribute !== "function" ||
+      typeof this.addEventListener !== "function"
+    ) {
+      return;
+    }
+
     if (
       typeof this.hasAttribute === "function" &&
       !this.hasAttribute("step") &&
@@ -33,21 +38,27 @@ export class ShadowClawDrawResizeHandle extends ShadowClawResizeHandle {
     super.connectedCallback();
 
     if (typeof this.addEventListener === "function") {
+      /** @param {Event} e */
       const onResize = (e) => {
+        const detail =
+          /** @type {CustomEvent<ResizeHandleCustomEventDetail>} */ (e).detail;
         this.dispatchEvent(
           new CustomEvent("scdraw-resize", {
             bubbles: true,
             composed: true,
-            detail: e.detail,
+            detail,
           }),
         );
       };
+      /** @param {Event} e */
       const onResizeEnd = (e) => {
+        const detail =
+          /** @type {CustomEvent<ResizeHandleCustomEventDetail>} */ (e).detail;
         this.dispatchEvent(
           new CustomEvent("scdraw-resize-end", {
             bubbles: true,
             composed: true,
-            detail: e.detail,
+            detail,
           }),
         );
       };

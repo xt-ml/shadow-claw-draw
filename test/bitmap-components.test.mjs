@@ -1,26 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  ShadowClawDrawFilterPanel,
-  getFilterControlDescriptors,
-} from "../.agents/scripts/components/shadow-claw-draw-filter-panel.js";
-import {
-  ShadowClawDrawBitmapCanvas,
-  clientToBitmapPoint,
-  computeBrushCursorRadius,
-  computeFitScale,
-  isPointInsideRect,
-  translateSelectionRect,
-} from "../.agents/scripts/components/shadow-claw-draw-bitmap-canvas.js";
-import {
-  ShadowClawDrawBitmapWorkbench,
-  computeWorkspaceGridColumns,
-  resolveBitmapResponsiveLayout,
-  resolveWorkbenchFullscreenState,
-  setupWorkbenchFullscreen,
-} from "../.agents/scripts/components/shadow-claw-draw-bitmap-workbench.js";
+import { ShadowClawDrawFilterPanel } from "../.agents/scripts/components/shadow-claw-draw-filter-panel/shadow-claw-draw-filter-panel.js";
+import { getFilterControlDescriptors } from "../.agents/scripts/components/shadow-claw-draw-filter-panel/get-filter-control-descriptors.js";
+import { ShadowClawDrawBitmapCanvas } from "../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/shadow-claw-draw-bitmap-canvas.js";
+import { clientToBitmapPoint } from "../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/client-to-bitmap-point.js";
+import { computeBrushCursorRadius } from "../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/compute-brush-cursor-radius.js";
+import { computeFitScale } from "../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/compute-fit-scale.js";
+import { isPointInsideRect } from "../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/is-point-inside-rect.js";
+import { translateSelectionRect } from "../.agents/scripts/components/shadow-claw-draw-bitmap-canvas/translate-selection-rect.js";
+import { ShadowClawDrawBitmapWorkbench } from "../.agents/scripts/components/shadow-claw-draw-bitmap-workbench/shadow-claw-draw-bitmap-workbench.js";
+import { resolveBitmapResponsiveLayout } from "../.agents/scripts/components/shadow-claw-draw-bitmap-workbench/resolve-bitmap-responsive-layout.js";
+import { computeWorkspaceGridColumns } from "../.agents/scripts/components/shadow-claw-draw-styles/compute-workspace-grid-columns.js";
+import { resolveWorkbenchFullscreenState } from "../.agents/scripts/components/shadow-claw-draw-styles/resolve-workbench-fullscreen-state.js";
+import { setupWorkbenchFullscreen } from "../.agents/scripts/components/shadow-claw-draw-styles/setup-workbench-fullscreen.js";
 import * as barrel from "../.agents/scripts/shadow-claw-draw-element.js";
-import { createDefaultFilters } from "../.agents/scripts/shadow-claw-draw-filters.js";
+import { createDefaultFilters } from "../.agents/scripts/shadow-claw-draw-filters/create-default-filters.js";
 
 test("Pass 2 Barrel & Classes: export cleanly in Node.js", () => {
   assert.ok(ShadowClawDrawFilterPanel);

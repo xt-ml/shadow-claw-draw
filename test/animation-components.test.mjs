@@ -10,8 +10,8 @@ import {
   ShadowClawDrawExportPanel,
   ShadowClawDrawCapturePanel,
   ShadowClawDrawAnimationWorkbench,
-  resolveAnimationResponsiveLayout,
 } from "../.agents/scripts/shadow-claw-draw-element.js";
+import { resolveAnimationResponsiveLayout } from "../.agents/scripts/components/shadow-claw-draw-animation-workbench/resolve-animation-responsive-layout.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -69,7 +69,7 @@ test("Animation UI Components: ARIA, container queries, coarse touch targets, sw
     ".agents/scripts/components/shadow-claw-draw-animation-stage.js",
     ".agents/scripts/components/shadow-claw-draw-export-panel.js",
     ".agents/scripts/components/shadow-claw-draw-capture-panel.js",
-    ".agents/scripts/components/shadow-claw-draw-animation-workbench.js",
+    ".agents/scripts/components/shadow-claw-draw-animation-workbench/shadow-claw-draw-animation-workbench.js",
   ];
 
   for (const rel of files) {
@@ -94,7 +94,7 @@ test("Animation UI Components: ARIA, container queries, coarse touch targets, sw
   const wbSrc = readFileSync(
     resolve(
       ROOT,
-      ".agents/scripts/components/shadow-claw-draw-animation-workbench.js",
+      ".agents/scripts/components/shadow-claw-draw-animation-workbench/shadow-claw-draw-animation-workbench.js",
     ),
     "utf8",
   );

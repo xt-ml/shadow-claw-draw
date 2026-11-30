@@ -1,18 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createVectorDocument,
-  applyVectorCommand,
-  snapValue,
-  createRegularPolygonPoints,
-  createStarPoints,
-  simplifyPoints,
-  pointsToSmoothSvgPath,
-  nodesToPathData,
-  pathDataToNodes,
-  computeElementBBox,
-  computeSelectionBBox,
-} from "../.agents/scripts/shadow-claw-draw-vector.js";
+import { createVectorDocument } from "../.agents/scripts/shadow-claw-draw-vector/create-vector-document.js";
+import { applyVectorCommand } from "../.agents/scripts/shadow-claw-draw-vector/apply-vector-command.js";
+import { snapValue } from "../.agents/scripts/shadow-claw-draw-vector/snap-value.js";
+import { createRegularPolygonPoints } from "../.agents/scripts/shadow-claw-draw-vector/create-regular-polygon-points.js";
+import { createStarPoints } from "../.agents/scripts/shadow-claw-draw-vector/create-star-points.js";
+import { simplifyPoints } from "../.agents/scripts/shadow-claw-draw-vector/simplify-points.js";
+import { pointsToSmoothSvgPath } from "../.agents/scripts/shadow-claw-draw-vector/points-to-smooth-svg-path.js";
+import { nodesToPathData } from "../.agents/scripts/shadow-claw-draw-vector/nodes-to-path-data.js";
+import { pathDataToNodes } from "../.agents/scripts/shadow-claw-draw-vector/path-data-to-nodes.js";
+import { computeElementBBox } from "../.agents/scripts/shadow-claw-draw-vector/compute-element-bbox.js";
+import { computeSelectionBBox } from "../.agents/scripts/shadow-claw-draw-vector/compute-selection-bbox.js";
 
 test("Vector Model: createVectorDocument builds schema v1 with default Layer 1", () => {
   const doc = createVectorDocument({

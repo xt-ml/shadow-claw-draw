@@ -1,15 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createVectorDocument,
-  applyVectorCommand,
-} from "../.agents/scripts/shadow-claw-draw-vector.js";
-import {
-  serializeVectorDocumentToSvg,
-  parseSvgToVectorDocument,
-  parseSvgPathData,
-  formatSvgPathData,
-} from "../.agents/scripts/shadow-claw-draw-svg-codec.js";
+import { createVectorDocument } from "../.agents/scripts/shadow-claw-draw-vector/create-vector-document.js";
+import { applyVectorCommand } from "../.agents/scripts/shadow-claw-draw-vector/apply-vector-command.js";
+import { parseSvgPathData } from "../.agents/scripts/shadow-claw-draw-vector/parse-svg-path-data.js";
+import { formatSvgPathData } from "../.agents/scripts/shadow-claw-draw-vector/format-svg-path-data.js";
+import { serializeVectorDocumentToSvg } from "../.agents/scripts/shadow-claw-draw-svg-codec/serialize-vector-document-to-svg.js";
+import { parseSvgToVectorDocument } from "../.agents/scripts/shadow-claw-draw-svg-codec/parse-svg-to-vector-document.js";
 
 test("SVG Codec: parseSvgPathData & formatSvgPathData handle M/L/H/V/C/Q/Z (abs and rel)", () => {
   const cmds = parseSvgPathData(

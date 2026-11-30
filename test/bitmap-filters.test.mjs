@@ -3,15 +3,15 @@ import assert from "node:assert/strict";
 import {
   DEFAULT_SHADOW_COLOR,
   FILTER_KEYS,
-  createDefaultFilters,
-  getFilterLabel,
-  formatFilterValue,
-  buildCanvasFilterString,
-  computeShadowPadding,
-  computeFittedRect,
-  clampCropRect,
-  resetFilters,
-} from "../.agents/scripts/shadow-claw-draw-filters.js";
+} from "../.agents/scripts/shadow-claw-draw-filters/constants.js";
+import { createDefaultFilters } from "../.agents/scripts/shadow-claw-draw-filters/create-default-filters.js";
+import { getFilterLabel } from "../.agents/scripts/shadow-claw-draw-filters/get-filter-label.js";
+import { formatFilterValue } from "../.agents/scripts/shadow-claw-draw-filters/format-filter-value.js";
+import { buildCanvasFilterString } from "../.agents/scripts/shadow-claw-draw-filters/build-canvas-filter-string.js";
+import { computeShadowPadding } from "../.agents/scripts/shadow-claw-draw-filters/compute-shadow-padding.js";
+import { computeFittedRect } from "../.agents/scripts/shadow-claw-draw-filters/compute-fitted-rect.js";
+import { clampCropRect } from "../.agents/scripts/shadow-claw-draw-filters/clamp-crop-rect.js";
+import { resetFilters } from "../.agents/scripts/shadow-claw-draw-filters/reset-filters.js";
 
 test("Filters: createDefaultFilters matches x-canvas-image-manipulation bounds and defaults", () => {
   const f = createDefaultFilters();

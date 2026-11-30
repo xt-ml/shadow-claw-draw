@@ -1,28 +1,26 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createBitmapDocument,
-  parseHexColor,
-  rgbaToHex,
-  blendPixel,
-  compositeBitmapLayers,
-  stampStrokeDabs,
-  floodFillPixels,
-  cropLayerPixels,
-  flipPixelsHorizontal,
-  flipPixelsVertical,
-  rotatePixels90CW,
-  rotatePixels90CCW,
-  pickColorAt,
-  normalizeSelectionRect,
-  applyLevelsAndDesaturate,
-  applyBitmapCommand,
-  docToLayerPoint,
-  ensureLayerCoversDocRect,
-  isDocPointSelected,
-  clampSelectionToDoc,
-  extractSelectionPixels,
-} from "../.agents/scripts/shadow-claw-draw-bitmap.js";
+import { createBitmapDocument } from "../.agents/scripts/shadow-claw-draw-bitmap/create-bitmap-document.js";
+import { parseHexColor } from "../.agents/scripts/shadow-claw-draw-bitmap/parse-hex-color.js";
+import { rgbaToHex } from "../.agents/scripts/shadow-claw-draw-bitmap/rgba-to-hex.js";
+import { blendPixel } from "../.agents/scripts/shadow-claw-draw-bitmap/blend-pixel.js";
+import { compositeBitmapLayers } from "../.agents/scripts/shadow-claw-draw-bitmap/composite-bitmap-layers.js";
+import { stampStrokeDabs } from "../.agents/scripts/shadow-claw-draw-bitmap/stamp-stroke-dabs.js";
+import { floodFillPixels } from "../.agents/scripts/shadow-claw-draw-bitmap/flood-fill-pixels.js";
+import { cropLayerPixels } from "../.agents/scripts/shadow-claw-draw-bitmap/crop-layer-pixels.js";
+import { flipPixelsHorizontal } from "../.agents/scripts/shadow-claw-draw-bitmap/flip-pixels-horizontal.js";
+import { flipPixelsVertical } from "../.agents/scripts/shadow-claw-draw-bitmap/flip-pixels-vertical.js";
+import { rotatePixels90CW } from "../.agents/scripts/shadow-claw-draw-bitmap/rotate-pixels-90-cw.js";
+import { rotatePixels90CCW } from "../.agents/scripts/shadow-claw-draw-bitmap/rotate-pixels-90-ccw.js";
+import { pickColorAt } from "../.agents/scripts/shadow-claw-draw-bitmap/pick-color-at.js";
+import { normalizeSelectionRect } from "../.agents/scripts/shadow-claw-draw-bitmap/normalize-selection-rect.js";
+import { applyLevelsAndDesaturate } from "../.agents/scripts/shadow-claw-draw-bitmap/apply-levels-and-desaturate.js";
+import { applyBitmapCommand } from "../.agents/scripts/shadow-claw-draw-bitmap/apply-bitmap-command.js";
+import { docToLayerPoint } from "../.agents/scripts/shadow-claw-draw-bitmap/doc-to-layer-point.js";
+import { ensureLayerCoversDocRect } from "../.agents/scripts/shadow-claw-draw-bitmap/ensure-layer-covers-doc-rect.js";
+import { isDocPointSelected } from "../.agents/scripts/shadow-claw-draw-bitmap/is-doc-point-selected.js";
+import { clampSelectionToDoc } from "../.agents/scripts/shadow-claw-draw-bitmap/clamp-selection-to-doc.js";
+import { extractSelectionPixels } from "../.agents/scripts/shadow-claw-draw-bitmap/extract-selection-pixels.js";
 
 test("Bitmap Ops: createBitmapDocument, color parsing, and locked layer guard", () => {
   const doc = createBitmapDocument({

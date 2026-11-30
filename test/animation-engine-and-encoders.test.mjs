@@ -1,39 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { resolveObjectURL } from "node:buffer";
-import { DrawEngine } from "../.agents/scripts/shadow-claw-draw-engine.js";
-import {
-  classifyDrawFile,
-  resetMockFsStorage,
-} from "../.agents/scripts/shadow-claw-draw-fs.js";
-import {
-  CDN_URLS,
-  toExactArrayBuffer,
-  createModuleWorkerBlobUrl,
-  loadFfmpegInstance,
-  resolveOutputDimensions,
-  qualityToCrf,
-  computeVideoBitsPerSecond,
-  encodeAnimationToGif,
-  encodeAnimationToVideo,
-  encodeAnimationToSvg,
-  encodeAnimationToSpriteSheet,
-  encodeAnimationToApng,
-  decodeGifFile,
-} from "../.agents/scripts/shadow-claw-draw-encoders.js";
-import {
-  isScreenCaptureSupported,
-  isMicrophoneCaptureSupported,
-  buildAudioConstraints,
-  buildVideoConstraints,
-  selectRecorderMimeType,
-  startScreenCapture,
-  startWebcamCapture,
-  startMicrophoneCapture,
-  stopMediaStream,
-  listAudioInputDevices,
-} from "../.agents/scripts/shadow-claw-draw-capture.js";
-import { decodeGif } from "../.agents/scripts/shadow-claw-draw-gif-codec.js";
+import { DrawEngine } from "../.agents/scripts/shadow-claw-draw-engine/shadow-claw-draw-engine.js";
+import { resetMockWorkspaceFsStorage as resetMockFsStorage } from "shadow-claw/utils/workspace-fs";
+import { classifyDrawFile } from "../.agents/scripts/shadow-claw-draw-fs/classify-draw-file.js";
+import { CDN_URLS } from "../.agents/scripts/shadow-claw-draw-encoders/cdn-urls.js";
+import { toExactArrayBuffer } from "../.agents/scripts/shadow-claw-draw-encoders/to-exact-array-buffer.js";
+import { createModuleWorkerBlobUrl } from "../.agents/scripts/shadow-claw-draw-encoders/create-module-worker-blob-url.js";
+import { loadFfmpegInstance } from "../.agents/scripts/shadow-claw-draw-encoders/load-ffmpeg-instance.js";
+import { resolveOutputDimensions } from "../.agents/scripts/shadow-claw-draw-encoders/resolve-output-dimensions.js";
+import { qualityToCrf } from "../.agents/scripts/shadow-claw-draw-encoders/quality-to-crf.js";
+import { computeVideoBitsPerSecond } from "../.agents/scripts/shadow-claw-draw-encoders/compute-video-bits-per-second.js";
+import { encodeAnimationToGif } from "../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-gif.js";
+import { encodeAnimationToVideo } from "../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-video.js";
+import { encodeAnimationToSvg } from "../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-svg.js";
+import { encodeAnimationToSpriteSheet } from "../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-sprite-sheet.js";
+import { encodeAnimationToApng } from "../.agents/scripts/shadow-claw-draw-encoders/encode-animation-to-apng.js";
+import { decodeGifFile } from "../.agents/scripts/shadow-claw-draw-encoders/decode-gif-file.js";
+import { isScreenCaptureSupported } from "../.agents/scripts/shadow-claw-draw-capture/is-screen-capture-supported.js";
+import { isMicrophoneCaptureSupported } from "../.agents/scripts/shadow-claw-draw-capture/is-microphone-capture-supported.js";
+import { buildAudioConstraints } from "../.agents/scripts/shadow-claw-draw-capture/build-audio-constraints.js";
+import { buildVideoConstraints } from "../.agents/scripts/shadow-claw-draw-capture/build-video-constraints.js";
+import { selectRecorderMimeType } from "../.agents/scripts/shadow-claw-draw-capture/select-recorder-mime-type.js";
+import { startScreenCapture } from "../.agents/scripts/shadow-claw-draw-capture/start-screen-capture.js";
+import { startWebcamCapture } from "../.agents/scripts/shadow-claw-draw-capture/start-webcam-capture.js";
+import { startMicrophoneCapture } from "../.agents/scripts/shadow-claw-draw-capture/start-microphone-capture.js";
+import { stopMediaStream } from "../.agents/scripts/shadow-claw-draw-capture/stop-media-stream.js";
+import { listAudioInputDevices } from "../.agents/scripts/shadow-claw-draw-capture/list-audio-input-devices.js";
+import { decodeGif } from "../.agents/scripts/shadow-claw-draw-gif-codec/decode-gif.js";
 import { FakeCanvasElement } from "./helpers/fake-canvas-context.mjs";
 
 const createFakeCanvasFactory = () => (w, h) => {

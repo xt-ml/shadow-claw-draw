@@ -1,7 +1,7 @@
 ---
 title: "Animation Studio Tools & Export"
 created: "2026-11-23T12:00:00Z"
-updated: "2026-11-23T12:40:00Z"
+updated: "2026-11-29T18:35:00Z"
 slug: "animation-studio-tools"
 ---
 
@@ -31,12 +31,12 @@ slug: "animation-studio-tools"
 ### Export Formats & Engines
 
 - **GIF (`.gif`) — Offline Native GIMP Engine (Default)**:
-  - **Quantization (`shadow-claw-draw-quantize.js`)**: Perceptual CIE L\*a\*b\* box-cut palette (`2–256` colors, default `200`) with transparent index reservation.
+  - **Quantization (`shadow-claw-draw-quantize/`)**: Perceptual CIE L\*a\*b\* box-cut palette (`2–256` colors, default `200`) with transparent index reservation.
   - **Dithering**: `bayer` (deterministic 8×8 positional dither — minimizes static-region shimmer), `floyd-steinberg`, `floyd-steinberg-low-bleed`, or `none`.
-  - **Delta Optimization (`shadow-claw-draw-gif-optimize.js`)**: Crops changed bounding boxes with `combine` disposal and automatically promotes preceding frames to `replace` on opaque-to-transparent transitions.
+  - **Delta Optimization (`shadow-claw-draw-gif-optimize/`)**: Crops changed bounding boxes with `combine` disposal and automatically promotes preceding frames to `replace` on opaque-to-transparent transitions.
   - **Optional CDN Accelerators**: Choose `gifski` (`gifski-wasm@2.2.0`) for cross-frame temporal dithering or set **Gifsicle Lossy** (`> 0`, `gifsicle-wasm-browser@1.5.19`) for lossy `--lossy` + `--resize-touch` post-compression.
-- **APNG (`.apng`)**: Pure-JS lossless 32-bit RGBA (`acTL` / `fcTL` / `IDAT` / `fdAT`) muxer & demuxer (`shadow-claw-draw-apng-codec.js`).
-- **Animated SVG (`.svg`)**: SMIL (`<animate>`, `<animateTransform>`) or CSS `@keyframes` output with round-trip metadata (`shadow-claw-draw-anim-svg.js`).
+- **APNG (`.apng`)**: Pure-JS lossless 32-bit RGBA (`acTL` / `fcTL` / `IDAT` / `fdAT`) muxer & demuxer (`shadow-claw-draw-apng-codec/`).
+- **Animated SVG (`.svg`)**: SMIL (`<animate>`, `<animateTransform>`) or CSS `@keyframes` output with round-trip metadata (`shadow-claw-draw-anim-svg/`).
 - **WebM / MP4 & PNG Sprite Sheet**: Native `MediaRecorder` WebM (offline, with optional Web Audio muxing), optional `@ffmpeg/ffmpeg` MP4 transcoding (`libx264` + `aac` audio muxing), and PNG Sprite Sheet + JSON atlas packing.
 - **Output Resolution & Quality**: Choose `source`, `360p`, `480p`, `720p`, `1080p`, `square-512`, `square-1080`, or `custom` (`outputWidth` × `outputHeight`), tune `quality` (`1–100`, mapped to FFmpeg CRF and WebM target bitrate), toggle `Include Audio Track`, and set `Audio Bitrate` (`64–320 kbps`).
 
@@ -45,7 +45,7 @@ slug: "animation-studio-tools"
 ### Topbar, Full Screen Mode & Mobile Layout
 
 - **Primary Actions**: `Vector` | `Bitmap` | `Animation` switcher, `Play` / `Pause`, `Undo`, `Redo`, `Save` (writes `animation.scdraw-anim.json` to OPFS), **Full Screen** (`#scdraw-anim-fullscreen`), and panel toggles (`Tools`, `Timeline`, `Layers`, `Export`).
-- **Secondary Bar (`More ▾` on mobile/tablet, always open at `>= 1024px`)**: `Mode` (`Vector Anim` / `Bitmap Anim`), `New`, `Import Media`, and `Rasterize → Bitmap` (visible in Vector Anim mode).
+- **Secondary Bar (`More ▾` on mobile/tablet, always open at `>= 1024px`)**: `Mode` (`Vector Anim` / `Bitmap Anim`), `New`, `Import Media`, `Rasterize → Bitmap` (visible in Vector Anim mode), and stage **W** / **H** (`16–4096 px`) + **Resize Stage**.
 - **Mobile Layout (`< 640px`)**: Switches between `Stage | Timeline | Layers | Export` tabs (with `Export` / `Capture` sub-tabs in the right pane) above `<shadow-claw-draw-status-bar>`.
 
 ---

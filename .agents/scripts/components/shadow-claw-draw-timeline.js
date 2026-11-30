@@ -7,32 +7,48 @@
  * onion-skin controls, transport bar, and dual-handle [In...Out] trim range.
  */
 
-import { SHARED_STYLES } from "./shadow-claw-draw-styles.js";
-import { scdraw } from "../shadow-claw-draw-engine.js";
+/** @import {
+ *   AnimationDocument,
+ *   AnimationFrame,
+ *   AnimationMode,
+ *   BitmapDocument,
+ *   VectorDocument,
+ * } from "../types.js" */
+
+import { SHARED_STYLES } from "./shadow-claw-draw-styles/shadow-claw-draw-styles.js";
+import { scdraw } from "../shadow-claw-draw-engine/scdraw.js";
 import { effect } from "../shadow-claw-draw-signals.js";
-import {
-  computeTotalDurationMs,
-  formatTimecode,
-} from "../shadow-claw-draw-animation.js";
-import { compositeBitmapLayers } from "../shadow-claw-draw-bitmap.js";
-import { serializeVectorDocumentToSvg } from "../shadow-claw-draw-svg-codec.js";
+import { computeTotalDurationMs } from "../shadow-claw-draw-animation/compute-total-duration-ms.js";
+import { formatTimecode } from "../shadow-claw-draw-animation/format-timecode.js";
+import { compositeBitmapLayers } from "../shadow-claw-draw-bitmap/composite-bitmap-layers.js";
+import { serializeVectorDocumentToSvg } from "../shadow-claw-draw-svg-codec/serialize-vector-document-to-svg.js";
 
 import {
   BaseElement,
   defineElement,
 } from "shadow-claw/components/shadow-claw-element";
 
+/**
+ * Interactive animation timeline strip and trim-range component (`<shadow-claw-draw-timeline>`).
+ */
 export class ShadowClawDrawTimeline extends BaseElement {
   constructor() {
     super();
     if (this.attachShadow) {
       this.attachShadow({ mode: "open" });
     }
+    /** @type {(() => void) | null} */
     this._dispose = null;
+    /** @type {Map<string, string>} */
     this._thumbUrls = new Map();
+    /** @type {number | null} */
     this._dragFromIdx = null;
   }
 
+  /**
+   * Renders the timeline controls and binds reactive Animation Studio state.
+   * @returns {void}
+   */
   connectedCallback() {
     this.render();
     this._attachListeners();
@@ -45,6 +61,10 @@ export class ShadowClawDrawTimeline extends BaseElement {
     });
   }
 
+  /**
+   * Disposes reactive subscriptions and revokes cached frame thumbnail Object URLs.
+   * @returns {void}
+   */
   disconnectedCallback() {
     if (this._dispose) {
       this._dispose();
@@ -58,11 +78,21 @@ export class ShadowClawDrawTimeline extends BaseElement {
     this._thumbUrls.clear();
   }
 
-  _buildFrameThumbElement(frame, idx, mode, width, height) {
+  /**
+   * Builds a preview thumbnail element (`<canvas>` or `<img>`) for a timeline frame card.
+   * @param {AnimationFrame} frame
+   * @param {number} _idx
+   * @param {AnimationMode} mode
+   * @param {number} width
+   * @param {number} height
+   * @returns {HTMLDivElement}
+   */
+  _buildFrameThumbElement(frame, _idx, mode, width, height) {
     const thumbWrap = document.createElement("div");
     thumbWrap.className = "scdraw-timeline__thumb";
 
     if (mode === "bitmap" && frame.doc) {
+      const bDoc = /** @type {BitmapDocument} */ (frame.doc);
       const canvas = document.createElement("canvas");
       canvas.width = 64;
       canvas.height = Math.max(
@@ -72,20 +102,29 @@ export class ShadowClawDrawTimeline extends BaseElement {
       const ctx = canvas.getContext?.("2d");
       if (ctx) {
         const tmp = document.createElement("canvas");
-        tmp.width = frame.doc.width || width;
-        tmp.height = frame.doc.height || height;
+        tmp.width = bDoc.width || width;
+        tmp.height = bDoc.height || height;
         const tctx = tmp.getContext?.("2d");
         if (tctx && typeof ImageData !== "undefined") {
-          const px = compositeBitmapLayers(frame.doc);
-          tctx.putImageData(new ImageData(px, tmp.width, tmp.height), 0, 0);
+          const px = compositeBitmapLayers(bDoc);
+          tctx.putImageData(
+            new ImageData(
+              /** @type {Uint8ClampedArray<ArrayBuffer>} */ (px),
+              tmp.width,
+              tmp.height,
+            ),
+            0,
+            0,
+          );
           ctx.drawImage(tmp, 0, 0, canvas.width, canvas.height);
         }
       }
       thumbWrap.appendChild(canvas);
     } else if (frame.doc) {
-      const svg = serializeVectorDocumentToSvg(frame.doc, {
-        includeBackgroundRect: true,
-      });
+      const svg = serializeVectorDocumentToSvg(
+        /** @type {VectorDocument} */ (frame.doc),
+        { includeBackgroundRect: true },
+      );
       const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
       const prevUrl = this._thumbUrls.get(frame.id);
       if (prevUrl) {
@@ -105,6 +144,13 @@ export class ShadowClawDrawTimeline extends BaseElement {
     return thumbWrap;
   }
 
+  /**
+   * Synchronizes transport buttons, timecode counter, trim range inputs, and frame strip cards.
+   * @param {AnimationDocument | null | undefined} anim
+   * @param {number} activeIdx
+   * @param {boolean} isPlaying
+   * @returns {void}
+   */
   _syncUI(anim, activeIdx, isPlaying) {
     const root = this.shadowRoot;
     if (!root || !anim) return;
@@ -123,7 +169,9 @@ export class ShadowClawDrawTimeline extends BaseElement {
     // Use shadow root's activeElement so focus check works inside Shadow DOM
     const shadowActive = root.activeElement;
 
-    const fpsInput = root.getElementById("scdraw-tl-fps");
+    const fpsInput = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-tl-fps")
+    );
     if (fpsInput && shadowActive !== fpsInput) {
       fpsInput.value = String(anim.fps || 12);
     }
@@ -146,8 +194,8 @@ export class ShadowClawDrawTimeline extends BaseElement {
     if (isPlaying) {
       const list = root.getElementById("scdraw-tl-strip");
       if (list) {
-        const maxIdx = Math.max(0, frames.length - 1);
-        list.querySelectorAll(".scdraw-timeline__card").forEach((card) => {
+        list.querySelectorAll(".scdraw-timeline__card").forEach((node) => {
+          const card = /** @type {HTMLElement} */ (node);
           const idx = Number(card.dataset.index);
           const isActive = idx === activeIdx;
           card.classList.toggle("scdraw-timeline__card--active", isActive);
@@ -158,11 +206,19 @@ export class ShadowClawDrawTimeline extends BaseElement {
       return;
     }
 
-    const speedSel = root.getElementById("scdraw-tl-speed");
-    if (speedSel) speedSel.value = String(anim.speedMultiplier || 1);
+    const speedSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-tl-speed")
+    );
+    if (speedSel) {
+      speedSel.value = String(anim.speedMultiplier || 1);
+    }
 
-    const loopSel = root.getElementById("scdraw-tl-loop-mode");
-    if (loopSel) loopSel.value = anim.loopMode || "loop";
+    const loopSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-tl-loop-mode")
+    );
+    if (loopSel) {
+      loopSel.value = anim.loopMode || "loop";
+    }
 
     const onionBtn = root.getElementById("scdraw-tl-onion");
     if (onionBtn) {
@@ -170,7 +226,9 @@ export class ShadowClawDrawTimeline extends BaseElement {
       onionBtn.setAttribute("aria-pressed", String(on));
     }
 
-    const tweenBtn = root.getElementById("scdraw-tl-tween");
+    const tweenBtn = /** @type {HTMLButtonElement | null} */ (
+      root.getElementById("scdraw-tl-tween")
+    );
     if (tweenBtn) {
       tweenBtn.hidden = anim.mode !== "vector";
       tweenBtn.disabled = frames.length < 2;
@@ -181,14 +239,24 @@ export class ShadowClawDrawTimeline extends BaseElement {
     if (optBtn) optBtn.hidden = anim.mode !== "bitmap";
     if (unoptBtn) unoptBtn.hidden = anim.mode !== "bitmap";
 
-    const delBtn = root.getElementById("scdraw-tl-del-frame");
-    if (delBtn) delBtn.disabled = frames.length <= 1;
+    const delBtn = /** @type {HTMLButtonElement | null} */ (
+      root.getElementById("scdraw-tl-del-frame")
+    );
+    if (delBtn) {
+      delBtn.disabled = frames.length <= 1;
+    }
 
     // Trim range controls (GIFWorks port)
     const maxIdx = Math.max(0, frames.length - 1);
-    const trimStartIn = root.getElementById("scdraw-tl-trim-start");
-    const trimEndIn = root.getElementById("scdraw-tl-trim-end");
-    const trimBtn = root.getElementById("scdraw-tl-trim-apply");
+    const trimStartIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-tl-trim-start")
+    );
+    const trimEndIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-tl-trim-end")
+    );
+    const trimBtn = /** @type {HTMLButtonElement | null} */ (
+      root.getElementById("scdraw-tl-trim-apply")
+    );
     const trimBadge = root.getElementById("scdraw-tl-trim-badge");
     if (trimStartIn && trimEndIn) {
       trimStartIn.max = String(maxIdx);
@@ -200,7 +268,9 @@ export class ShadowClawDrawTimeline extends BaseElement {
     }
     const isTrimActionable =
       maxIdx > 0 && (anim.trimStart > 0 || anim.trimEnd < maxIdx);
-    if (trimBtn) trimBtn.disabled = !isTrimActionable;
+    if (trimBtn) {
+      trimBtn.disabled = !isTrimActionable;
+    }
     if (trimBadge) {
       trimBadge.textContent = `In #${(anim.trimStart ?? 0) + 1} – Out #${(anim.trimEnd ?? maxIdx) + 1}`;
     }
@@ -248,10 +318,12 @@ export class ShadowClawDrawTimeline extends BaseElement {
       );
       delayInput.addEventListener("click", (e) => e.stopPropagation());
       delayInput.addEventListener("change", (e) => {
+        const target = /** @type {HTMLInputElement | null} */ (e.target);
+        if (!target) return;
         scdraw.dispatchAnimationCommand({
           type: "update_frame",
           frameIndex: idx,
-          delayMs: Number(e.target.value) || 83,
+          delayMs: Number(target.value) || 83,
         });
       });
       head.appendChild(delayInput);
@@ -328,6 +400,10 @@ export class ShadowClawDrawTimeline extends BaseElement {
     });
   }
 
+  /**
+   * Binds playback transport, frame editing, timing, and trim range listeners.
+   * @returns {void}
+   */
   _attachListeners() {
     const root = this.shadowRoot;
     if (!root) return;
@@ -361,24 +437,30 @@ export class ShadowClawDrawTimeline extends BaseElement {
     });
 
     root.getElementById("scdraw-tl-fps")?.addEventListener("change", (e) => {
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (!target) return;
       scdraw.dispatchAnimationCommand({
         type: "set_timing",
-        fps: Number(e.target.value) || 12,
+        fps: Number(target.value) || 12,
         applyFpsToAllFrames: true,
       });
     });
     root.getElementById("scdraw-tl-speed")?.addEventListener("change", (e) => {
+      const target = /** @type {HTMLSelectElement | null} */ (e.target);
+      if (!target) return;
       scdraw.dispatchAnimationCommand({
         type: "set_timing",
-        speedMultiplier: Number(e.target.value) || 1,
+        speedMultiplier: Number(target.value) || 1,
       });
     });
     root
       .getElementById("scdraw-tl-loop-mode")
       ?.addEventListener("change", (e) => {
+        const target = /** @type {HTMLSelectElement | null} */ (e.target);
+        if (!target) return;
         scdraw.dispatchAnimationCommand({
           type: "set_timing",
-          loopMode: e.target.value,
+          loopMode: target.value,
         });
       });
     root.getElementById("scdraw-tl-onion")?.addEventListener("click", () => {
@@ -431,7 +513,9 @@ export class ShadowClawDrawTimeline extends BaseElement {
           "Inserted 4 Inkscape-interpolated tween frames",
         );
       } catch (err) {
-        scdraw.statusMessage.set(err.message);
+        scdraw.statusMessage.set(
+          err instanceof Error ? err.message : String(err),
+        );
       }
     });
     root.getElementById("scdraw-tl-reverse")?.addEventListener("click", () => {
@@ -441,7 +525,9 @@ export class ShadowClawDrawTimeline extends BaseElement {
       try {
         scdraw.optimizeBitmapAnimationFrames();
       } catch (err) {
-        scdraw.statusMessage.set(err.message);
+        scdraw.statusMessage.set(
+          err instanceof Error ? err.message : String(err),
+        );
       }
     });
     root
@@ -450,14 +536,22 @@ export class ShadowClawDrawTimeline extends BaseElement {
         try {
           scdraw.unoptimizeBitmapAnimationFrames();
         } catch (err) {
-          scdraw.statusMessage.set(err.message);
+          scdraw.statusMessage.set(
+            err instanceof Error ? err.message : String(err),
+          );
         }
       });
 
-    const trimStartIn = root.getElementById("scdraw-tl-trim-start");
-    const trimEndIn = root.getElementById("scdraw-tl-trim-end");
+    const trimStartIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-tl-trim-start")
+    );
+    const trimEndIn = /** @type {HTMLInputElement | null} */ (
+      root.getElementById("scdraw-tl-trim-end")
+    );
     trimStartIn?.addEventListener("input", (e) => {
-      const start = Number(e.target.value) || 0;
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (!target) return;
+      const start = Number(target.value) || 0;
       const end = Math.max(start, Number(trimEndIn?.value) || 0);
       scdraw.dispatchAnimationCommand({
         type: "set_trim_range",
@@ -466,7 +560,9 @@ export class ShadowClawDrawTimeline extends BaseElement {
       });
     });
     trimEndIn?.addEventListener("input", (e) => {
-      const end = Number(e.target.value) || 0;
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      if (!target) return;
+      const end = Number(target.value) || 0;
       const start = Math.min(end, Number(trimStartIn?.value) || 0);
       scdraw.dispatchAnimationCommand({
         type: "set_trim_range",
@@ -482,6 +578,10 @@ export class ShadowClawDrawTimeline extends BaseElement {
       });
   }
 
+  /**
+   * Renders the timeline container, transport bar, strip container, and trim controls.
+   * @returns {void}
+   */
   render() {
     if (!this.shadowRoot) return;
     this.shadowRoot.innerHTML = `

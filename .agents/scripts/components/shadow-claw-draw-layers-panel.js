@@ -6,9 +6,17 @@
  * visibility/lock toggles, opacity slider, and GIMP-inspired blend modes.
  */
 
-import { SHARED_STYLES } from "./shadow-claw-draw-styles.js";
-import { BLEND_MODES } from "../shadow-claw-draw-schema.js";
-import { scdraw } from "../shadow-claw-draw-engine.js";
+/** @import {
+ *   BitmapCommand,
+ *   BitmapDocument,
+ *   VectorCommand,
+ *   VectorDocument,
+ *   VectorLayer,
+ * } from "../types.js" */
+
+import { SHARED_STYLES } from "./shadow-claw-draw-styles/shadow-claw-draw-styles.js";
+import { BLEND_MODES } from "../shadow-claw-draw-schema/constants.js";
+import { scdraw } from "../shadow-claw-draw-engine/scdraw.js";
 import { effect } from "../shadow-claw-draw-signals.js";
 
 import {
@@ -16,7 +24,14 @@ import {
   defineElement,
 } from "shadow-claw/components/shadow-claw-element";
 
+/**
+ * Layer stack manager web component (`<shadow-claw-draw-layers-panel>`).
+ */
 export class ShadowClawDrawLayersPanel extends BaseElement {
+  /**
+   * Observed element attributes.
+   * @returns {string[]}
+   */
   static get observedAttributes() {
     return ["mode"];
   }
@@ -26,13 +41,22 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
     if (this.attachShadow) {
       this.attachShadow({ mode: "open" });
     }
+    /** @type {(() => void) | null} */
     this._dispose = null;
   }
 
+  /**
+   * Active studio mode (`"vector"` or `"bitmap"`).
+   * @returns {"vector" | "bitmap"}
+   */
   get mode() {
     return this.getAttribute("mode") === "bitmap" ? "bitmap" : "vector";
   }
 
+  /**
+   * Renders the panel and binds layer reactivity on connect.
+   * @returns {void}
+   */
   connectedCallback() {
     this.render();
     this._dispose = effect(() => {
@@ -47,6 +71,10 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
     });
   }
 
+  /**
+   * Disposes reactive signal listeners on detach.
+   * @returns {void}
+   */
   disconnectedCallback() {
     if (this._dispose) {
       this._dispose();
@@ -54,10 +82,18 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
     }
   }
 
+  /**
+   * Re-renders when observed attributes change.
+   * @returns {void}
+   */
   attributeChangedCallback() {
     this.render();
   }
 
+  /**
+   * Returns the current document and active layer id for the component's mode.
+   * @returns {{ doc: VectorDocument | BitmapDocument, activeId: string }}
+   */
   _getDocAndActive() {
     if (this.mode === "bitmap" && scdraw.bitmapDoc) {
       return {
@@ -71,18 +107,29 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
     };
   }
 
+  /**
+   * Dispatches a vector or bitmap layer command based on component mode.
+   * @param {VectorCommand | BitmapCommand} cmd
+   * @returns {void}
+   */
   _dispatchLayer(cmd) {
     try {
       if (this.mode === "bitmap" && scdraw.dispatchBitmapCommand) {
-        scdraw.dispatchBitmapCommand(cmd);
+        scdraw.dispatchBitmapCommand(/** @type {BitmapCommand} */ (cmd));
       } else {
-        scdraw.dispatchVectorCommand(cmd);
+        scdraw.dispatchVectorCommand(/** @type {VectorCommand} */ (cmd));
       }
     } catch (err) {
-      scdraw.statusMessage.set(err.message);
+      scdraw.statusMessage.set(
+        err instanceof Error ? err.message : String(err),
+      );
     }
   }
 
+  /**
+   * Renders the layer rows and active layer blend/opacity properties.
+   * @returns {void}
+   */
   _renderList() {
     const bodyEl = this.shadowRoot?.getElementById("scdraw-layers-body");
     const listEl = this.shadowRoot?.getElementById("scdraw-layers-list");
@@ -96,10 +143,20 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
     const activeLayer = layers.find((l) => l.id === activeId) || layers[0];
     const displayLayers = [...layers].reverse();
 
+    /**
+     * Renders the visibility eye SVG icon.
+     * @param {boolean} vis
+     * @returns {string}
+     */
     const eyeSvg = (vis) =>
       vis
         ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8s-2.5 4.5-6.5 4.5S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>'
         : '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M4.5 4.7C2.6 6 1.5 8 1.5 8s2.5 4.5 6.5 4.5c1.3 0 2.5-.4 3.5-1"/></svg>';
+    /**
+     * Renders the layer lock SVG icon.
+     * @param {boolean} locked
+     * @returns {string}
+     */
     const lockSvg = (locked) =>
       locked
         ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="7" width="9" height="6.5" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>'
@@ -109,7 +166,10 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
     listEl.innerHTML = displayLayers
       .map((l) => {
         const isSel = l.id === activeLayer?.id;
-        const count = Array.isArray(l.items) ? l.items.length : null;
+        const count =
+          "items" in l && Array.isArray(/** @type {VectorLayer} */ (l).items)
+            ? /** @type {VectorLayer} */ (l).items.length
+            : null;
         return `
         <div
           class="scdraw-layers__item ${isSel ? "scdraw-layers__item--selected" : ""}"
@@ -163,24 +223,32 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
       controlsEl
         .querySelector("#scdraw-layer-blend")
         ?.addEventListener("change", (e) => {
+          const target = /** @type {HTMLSelectElement | null} */ (e.target);
+          if (!target) return;
           this._dispatchLayer({
             type: "update_layer",
             layerId: activeLayer.id,
-            patch: { blendMode: e.target.value },
+            patch: { blendMode: target.value },
           });
         });
       controlsEl
         .querySelector("#scdraw-layer-opacity")
         ?.addEventListener("input", (e) => {
+          const target = /** @type {HTMLInputElement | null} */ (e.target);
+          if (!target) return;
           this._dispatchLayer({
             type: "update_layer",
             layerId: activeLayer.id,
-            patch: { opacity: Number(e.target.value) / 100 },
+            patch: { opacity: Number(target.value) / 100 },
           });
         });
     }
   }
 
+  /**
+   * Renders the layer panel chrome and attaches delegation event handlers.
+   * @returns {void}
+   */
   render() {
     if (!this.shadowRoot) return;
     this.shadowRoot.innerHTML = `
@@ -310,6 +378,11 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
           this._dispatchLayer({ type: "remove_layer", layerId: activeId });
       });
 
+    /**
+     * Moves the active layer up or down in the stack.
+     * @param {number} delta
+     * @returns {void}
+     */
     const moveStep = (delta) => {
       const { doc, activeId } = this._getDocAndActive();
       const idx = (doc?.layers || []).findIndex((l) => l.id === activeId);
@@ -330,7 +403,11 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
 
     const listEl = this.shadowRoot.getElementById("scdraw-layers-list");
     listEl?.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-action]");
+      const target = /** @type {Element | null} */ (e.target);
+      if (!target || typeof target.closest !== "function") return;
+      const btn = /** @type {HTMLElement | null} */ (
+        target.closest("button[data-action]")
+      );
       if (btn) {
         const layerId = btn.dataset.layerId;
         const { doc } = this._getDocAndActive();
@@ -351,9 +428,11 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
         }
         return;
       }
-      const item = e.target.closest(".scdraw-layers__item");
+      const item = /** @type {HTMLElement | null} */ (
+        target.closest(".scdraw-layers__item")
+      );
       if (item) {
-        const lid = item.dataset.layerId;
+        const lid = item.dataset.layerId || "";
         if (this.mode === "bitmap" && scdraw.activeBitmapLayerId) {
           scdraw.activeBitmapLayerId.set(lid);
         } else {
@@ -363,11 +442,15 @@ export class ShadowClawDrawLayersPanel extends BaseElement {
     });
 
     listEl?.addEventListener("keydown", (e) => {
-      const item = e.target.closest(".scdraw-layers__item");
+      const target = /** @type {Element | null} */ (e.target);
+      if (!target || typeof target.closest !== "function") return;
+      const item = /** @type {HTMLElement | null} */ (
+        target.closest(".scdraw-layers__item")
+      );
       if (!item) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        const lid = item.dataset.layerId;
+        const lid = item.dataset.layerId || "";
         if (this.mode === "bitmap" && scdraw.activeBitmapLayerId) {
           scdraw.activeBitmapLayerId.set(lid);
         } else {

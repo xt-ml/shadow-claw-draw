@@ -1,18 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  evaluateEasing,
-  interpolateColor,
-  subdivideCubicBezier,
-  alignCubicPaths,
-  sampleTrajectoryPath,
-  interpolateVectorElement,
-  interpolateVectorDocuments,
-} from "../.agents/scripts/shadow-claw-draw-tween.js";
-import {
-  createVectorDocument,
-  normalizeVectorElement,
-} from "../.agents/scripts/shadow-claw-draw-vector.js";
+import { evaluateEasing } from "../.agents/scripts/shadow-claw-draw-tween/evaluate-easing.js";
+import { interpolateColor } from "../.agents/scripts/shadow-claw-draw-tween/interpolate-color.js";
+import { subdivideCubicBezier } from "../.agents/scripts/shadow-claw-draw-tween/subdivide-cubic-bezier.js";
+import { alignCubicPaths } from "../.agents/scripts/shadow-claw-draw-tween/align-cubic-paths.js";
+import { sampleTrajectoryPath } from "../.agents/scripts/shadow-claw-draw-tween/sample-trajectory-path.js";
+import { interpolateVectorElement } from "../.agents/scripts/shadow-claw-draw-tween/interpolate-vector-element.js";
+import { interpolateVectorDocuments } from "../.agents/scripts/shadow-claw-draw-tween/interpolate-vector-documents.js";
+import { createVectorDocument } from "../.agents/scripts/shadow-claw-draw-vector/create-vector-document.js";
+import { normalizeVectorElement } from "../.agents/scripts/shadow-claw-draw-vector/normalize-vector-element.js";
 
 test("Tween: evaluateEasing honors endpoints and monotonicity", () => {
   for (const easing of [

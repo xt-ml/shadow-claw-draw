@@ -6,29 +6,53 @@
  * binding Draw engine signals for active tool, cursor coordinates, zoom %, and selection.
  */
 
+/** @import {
+ *   BitmapClipboard,
+ *   BitmapSelection,
+ *   BitmapToolId,
+ *   Point2D,
+ *   VectorToolId,
+ * } from "../types.js" */
+
 import "shadow-claw/components/shadow-claw-status-bar";
 import {
   ShadowClawElement,
   defineElement,
 } from "shadow-claw/components/shadow-claw-element";
-import { SHARED_STYLES } from "./shadow-claw-draw-styles.js";
-import { scdraw } from "../shadow-claw-draw-engine.js";
+import { SHARED_STYLES } from "./shadow-claw-draw-styles/shadow-claw-draw-styles.js";
+import { scdraw } from "../shadow-claw-draw-engine/scdraw.js";
 import { effect } from "../shadow-claw-draw-signals.js";
 
+/**
+ * Accessible live status strip component (`<shadow-claw-draw-status-bar>`).
+ */
 export class ShadowClawDrawStatusBar extends ShadowClawElement {
+  /**
+   * Observed element attributes.
+   * @returns {string[]}
+   */
   static get observedAttributes() {
     return ["mode"];
   }
 
   constructor() {
     super();
+    /** @type {(() => void) | null} */
     this._dispose = null;
   }
 
+  /**
+   * Active studio display mode (`"vector"` or `"bitmap"`).
+   * @returns {"vector" | "bitmap"}
+   */
   get mode() {
     return this.getAttribute("mode") === "bitmap" ? "bitmap" : "vector";
   }
 
+  /**
+   * Subscribes to DrawEngine reactive signals when attached to the DOM.
+   * @returns {void}
+   */
   connectedCallback() {
     this.disposeCleanups();
     this.render();
@@ -55,6 +79,10 @@ export class ShadowClawDrawStatusBar extends ShadowClawElement {
     });
   }
 
+  /**
+   * Disposes reactive signal subscriptions when detached.
+   * @returns {void}
+   */
   disconnectedCallback() {
     if (this._dispose) {
       this._dispose();
@@ -63,6 +91,19 @@ export class ShadowClawDrawStatusBar extends ShadowClawElement {
     super.disconnectedCallback();
   }
 
+  /**
+   * Synchronizes metrics badges and live status bar attributes.
+   * @param {"vector" | "bitmap"} mode
+   * @param {VectorToolId | BitmapToolId} tool
+   * @param {Point2D} coords
+   * @param {number} zoom
+   * @param {string[]} sel
+   * @param {BitmapSelection | null | undefined} bmpSel
+   * @param {BitmapClipboard | null | undefined} bmpClip
+   * @param {string} msg
+   * @param {boolean} dirty
+   * @returns {void}
+   */
   _update(mode, tool, coords, zoom, sel, bmpSel, bmpClip, msg, dirty) {
     if (!this.shadowRoot) return;
     const sb = this.shadowRoot.getElementById("scdraw-sb");
@@ -84,6 +125,7 @@ export class ShadowClawDrawStatusBar extends ShadowClawElement {
       if (mode === "vector") {
         selEl.textContent = `Sel: ${sel.length}`;
       } else {
+        /** @type {string[]} */
         const parts = [];
         if (bmpSel && bmpSel.width > 0 && bmpSel.height > 0) {
           parts.push(
@@ -98,6 +140,10 @@ export class ShadowClawDrawStatusBar extends ShadowClawElement {
     }
   }
 
+  /**
+   * Renders the shadow DOM template for the status bar.
+   * @returns {void}
+   */
   render() {
     if (!this.shadowRoot) return;
     this.shadowRoot.innerHTML = `

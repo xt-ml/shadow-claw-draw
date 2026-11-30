@@ -1,14 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  serializeAnimatedVectorDocumentToSvg,
-  parseAnimatedSvgToAnimationDocument,
-} from "../.agents/scripts/shadow-claw-draw-anim-svg.js";
-import {
-  createAnimationDocument,
-  applyAnimationCommand,
-} from "../.agents/scripts/shadow-claw-draw-animation.js";
-import { normalizeVectorElement } from "../.agents/scripts/shadow-claw-draw-vector.js";
+import { serializeAnimatedVectorDocumentToSvg } from "../.agents/scripts/shadow-claw-draw-anim-svg/serialize-animated-vector-document-to-svg.js";
+import { parseAnimatedSvgToAnimationDocument } from "../.agents/scripts/shadow-claw-draw-anim-svg/parse-animated-svg-to-animation-document.js";
+import { createAnimationDocument } from "../.agents/scripts/shadow-claw-draw-animation/create-animation-document.js";
+import { applyAnimationCommand } from "../.agents/scripts/shadow-claw-draw-animation/apply-animation-command.js";
+import { normalizeVectorElement } from "../.agents/scripts/shadow-claw-draw-vector/normalize-vector-element.js";
 
 test("Animated SVG Codec: serializes SMIL animated SVG with display switching and round-trips", () => {
   let anim = createAnimationDocument({

@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "paths": {
+      "shadow-claw/components/shadow-claw-dialog": [
+        "./node_modules/shadow-claw/dist/lib/components/shadow-claw-dialog/shadow-claw-dialog.d.ts"
+      ],
+      "shadow-claw/components/shadow-claw-resize-handle": [
+        "./node_modules/shadow-claw/dist/lib/components/common/shadow-claw-resize-handle/shadow-claw-resize-handle.d.ts"
+      ],
+      "shadow-claw/components/shadow-claw-status-bar": [
+        "./node_modules/shadow-claw/dist/lib/components/common/shadow-claw-status-bar/shadow-claw-status-bar.d.ts"
+      ]
+    }
+  },
+  "include": [".agents/scripts/**/*.js"],
+  "exclude": ["node_modules", "dist"]
+}

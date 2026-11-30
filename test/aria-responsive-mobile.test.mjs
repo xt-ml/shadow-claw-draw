@@ -13,7 +13,7 @@ async function readComp(name) {
 
 test("Shared Styles & Resize Handle: focus-visible, BEM, ARIA separator, overflow guards, coarse touch targets", async () => {
   const [stylesSrc, handleSrc] = await Promise.all([
-    readComp("shadow-claw-draw-styles.js"),
+    readComp("shadow-claw-draw-styles/shadow-claw-draw-styles.js"),
     readComp("shadow-claw-draw-resize-handle.js"),
   ]);
 
@@ -36,12 +36,11 @@ test("Shared Styles & Resize Handle: focus-visible, BEM, ARIA separator, overflo
 
   assert.match(handleSrc, /shadow-claw\/components\/shadow-claw-resize-handle/);
   assert.match(handleSrc, /ShadowClawResizeHandle/);
-  assert.match(handleSrc, /getResizeHandleAriaAttributes/);
 });
 
 test("Toolbox & StatusBar: readable SVG + text labels, horizontal mobile scroll strip, ARIA toolbar, aria-live polite", async () => {
   const [toolboxSrc, statusSrc] = await Promise.all([
-    readComp("shadow-claw-draw-toolbox.js"),
+    readComp("shadow-claw-draw-toolbox/shadow-claw-draw-toolbox.js"),
     readComp("shadow-claw-draw-status-bar.js"),
   ]);
 
@@ -108,8 +107,12 @@ test("Layers & Inspector: ARIA listbox, min-width: 0 slider grid, readable butto
 
 test("Vector Canvas & Workbench: fit-to-viewport scaling, safe margin:auto centering, compact mobile header, >=144px toolbox dock", async () => {
   const [canvasSrc, wbSrc] = await Promise.all([
-    readComp("shadow-claw-draw-vector-canvas.js"),
-    readComp("shadow-claw-draw-vector-workbench.js"),
+    readComp(
+      "shadow-claw-draw-vector-canvas/shadow-claw-draw-vector-canvas.js",
+    ),
+    readComp(
+      "shadow-claw-draw-vector-workbench/shadow-claw-draw-vector-workbench.js",
+    ),
   ]);
 
   assert.match(canvasSrc, /touch-action:\s*none/);
@@ -181,9 +184,13 @@ test("Vector Canvas & Workbench: fit-to-viewport scaling, safe margin:auto cente
 
 test("Bitmap UI (<shadow-claw-draw-filter-panel>, <shadow-claw-draw-bitmap-canvas>, <shadow-claw-draw-bitmap-workbench>): ARIA, fit scale, mobile drawer, >=144px toolbox dock", async () => {
   const [filterSrc, bmpCanvasSrc, bmpWbSrc] = await Promise.all([
-    readComp("shadow-claw-draw-filter-panel.js"),
-    readComp("shadow-claw-draw-bitmap-canvas.js"),
-    readComp("shadow-claw-draw-bitmap-workbench.js"),
+    readComp("shadow-claw-draw-filter-panel/shadow-claw-draw-filter-panel.js"),
+    readComp(
+      "shadow-claw-draw-bitmap-canvas/shadow-claw-draw-bitmap-canvas.js",
+    ),
+    readComp(
+      "shadow-claw-draw-bitmap-workbench/shadow-claw-draw-bitmap-workbench.js",
+    ),
   ]);
 
   assert.match(filterSrc, /<input[^>]+type=["']range["']/);
@@ -311,7 +318,9 @@ test("Bitmap UI (<shadow-claw-draw-filter-panel>, <shadow-claw-draw-bitmap-canva
   );
   assert.match(themeCss, /shadow-claw-draw-animation-workbench/);
 
-  const animWbSrc = await readComp("shadow-claw-draw-animation-workbench.js");
+  const animWbSrc = await readComp(
+    "shadow-claw-draw-animation-workbench/shadow-claw-draw-animation-workbench.js",
+  );
   assert.match(
     animWbSrc,
     /@container\s+shadow-claw-draw-animation-workbench\s*\(\s*min-width:\s*640px\s*\)/,
@@ -326,7 +335,7 @@ test("Bitmap UI (<shadow-claw-draw-filter-panel>, <shadow-claw-draw-bitmap-canva
 });
 
 test("Component root wrapper CSS classes stay aligned with .scdraw-* BEM selectors", async () => {
-  const entries = await fs.readdir(COMPONENTS_DIR);
+  const entries = await fs.readdir(COMPONENTS_DIR, { recursive: true });
   for (const name of entries.filter((f) => f.endsWith(".js"))) {
     const src = await readComp(name);
     assert.doesNotMatch(

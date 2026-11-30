@@ -1,7 +1,7 @@
 ---
 title: "Bitmap Studio Tools & Pixel Painting"
 created: "2026-11-22T16:30:00Z"
-updated: "2026-11-23T12:40:00Z"
+updated: "2026-11-29T18:35:00Z"
 slug: "bitmap-studio-tools"
 ---
 
@@ -35,8 +35,9 @@ All **8 Bitmap Tools** reside in `<shadow-claw-draw-toolbox mode="bitmap">`, pai
   - **Hard**: `0.05–1.00` radial falloff (`0.8` default)
   - **Op**: `0.05–1.00` stroke opacity (`1.0` default)
   - Pointer `pressure` scales stroke opacity when using a pressure-capable stylus.
-- **Image Import & Export**:
+- **Image Import, Canvas Resize & Export**:
   - Click **Open Image** or drag-and-drop any image file onto the stage to load into Bitmap Studio (`MAX_CANVAS_SIZE = 4096`).
+  - Adjust **W** / **H** (`16–4096 px`) and click **Resize Canvas** in the secondary bar (`More ▾` on narrow screens) to resize document bounds non-destructively.
   - **Save** stores PNGs in OPFS (`drawing.png` default), and **Export PNG** downloads a flattened PNG.
 - **History**: Separate bitmap Undo/Redo stack (`MAX_HISTORY = 100`) that preserves your active `bitmapClipboard` buffer across undo/redo.
 

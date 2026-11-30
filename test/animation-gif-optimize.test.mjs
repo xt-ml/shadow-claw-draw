@@ -1,9 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  optimizeAnimationFrames,
-  unoptimizeAnimationFrames,
-} from "../.agents/scripts/shadow-claw-draw-gif-optimize.js";
+import { optimizeAnimationFrames } from "../.agents/scripts/shadow-claw-draw-gif-optimize/optimize-animation-frames.js";
+import { unoptimizeAnimationFrames } from "../.agents/scripts/shadow-claw-draw-gif-optimize/unoptimize-animation-frames.js";
 
 function makeCanvasRgba(w, h, r = 0, g = 0, b = 0, a = 255) {
   const px = new Uint8ClampedArray(w * h * 4);

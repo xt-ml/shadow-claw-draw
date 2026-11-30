@@ -1,38 +1,32 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { ShadowClawDrawResizeHandle } from "../.agents/scripts/components/shadow-claw-draw-resize-handle.js";
 import {
-  ShadowClawDrawResizeHandle,
   clampSize,
   computeKeyboardResize,
-  getAriaAttributes,
-} from "../.agents/scripts/components/shadow-claw-draw-resize-handle.js";
-import {
-  ShadowClawDrawToolbox,
-  getToolboxItemsForMode,
-} from "../.agents/scripts/components/shadow-claw-draw-toolbox.js";
+  getResizeHandleAriaAttributes as getAriaAttributes,
+} from "shadow-claw/components/shadow-claw-resize-handle";
+import { ShadowClawDrawToolbox } from "../.agents/scripts/components/shadow-claw-draw-toolbox/shadow-claw-draw-toolbox.js";
+import { getToolboxItemsForMode } from "../.agents/scripts/components/shadow-claw-draw-toolbox/get-toolbox-items-for-mode.js";
 import { ShadowClawDrawLayersPanel } from "../.agents/scripts/components/shadow-claw-draw-layers-panel.js";
 import { ShadowClawDrawInspector } from "../.agents/scripts/components/shadow-claw-draw-inspector.js";
 import { ShadowClawDrawStatusBar } from "../.agents/scripts/components/shadow-claw-draw-status-bar.js";
+import { ShadowClawDrawVectorCanvas } from "../.agents/scripts/components/shadow-claw-draw-vector-canvas/shadow-claw-draw-vector-canvas.js";
 import {
-  ShadowClawDrawVectorCanvas,
   PEN_DOUBLE_TAP_DIST_PX,
   PEN_DOUBLE_TAP_MS,
-  clientToSvgPoint,
-  computeMarqueeSelection,
-  computeKeyboardNudge,
-  computeFitScale,
-  processPenPointerDown,
-} from "../.agents/scripts/components/shadow-claw-draw-vector-canvas.js";
-import {
-  ShadowClawDrawVectorWorkbench,
-  computeWorkspaceGridColumns,
-  resolveDrawResponsiveLayout,
-} from "../.agents/scripts/components/shadow-claw-draw-vector-workbench.js";
-import {
-  installPageSwipeGuard,
-  resolveWorkbenchFullscreenState,
-  setupWorkbenchFullscreen,
-} from "../.agents/scripts/components/shadow-claw-draw-styles.js";
+} from "../.agents/scripts/components/shadow-claw-draw-vector-canvas/pen-constants.js";
+import { clientToSvgPoint } from "../.agents/scripts/components/shadow-claw-draw-vector-canvas/client-to-svg-point.js";
+import { computeMarqueeSelection } from "../.agents/scripts/components/shadow-claw-draw-vector-canvas/compute-marquee-selection.js";
+import { computeKeyboardNudge } from "../.agents/scripts/components/shadow-claw-draw-vector-canvas/compute-keyboard-nudge.js";
+import { computeFitScale } from "../.agents/scripts/components/shadow-claw-draw-vector-canvas/compute-fit-scale.js";
+import { processPenPointerDown } from "../.agents/scripts/components/shadow-claw-draw-vector-canvas/process-pen-pointer-down.js";
+import { ShadowClawDrawVectorWorkbench } from "../.agents/scripts/components/shadow-claw-draw-vector-workbench/shadow-claw-draw-vector-workbench.js";
+import { resolveDrawResponsiveLayout } from "../.agents/scripts/components/shadow-claw-draw-vector-workbench/resolve-draw-responsive-layout.js";
+import { computeWorkspaceGridColumns } from "../.agents/scripts/components/shadow-claw-draw-styles/compute-workspace-grid-columns.js";
+import { installPageSwipeGuard } from "../.agents/scripts/components/shadow-claw-draw-styles/install-page-swipe-guard.js";
+import { resolveWorkbenchFullscreenState } from "../.agents/scripts/components/shadow-claw-draw-styles/resolve-workbench-fullscreen-state.js";
+import { setupWorkbenchFullscreen } from "../.agents/scripts/components/shadow-claw-draw-styles/setup-workbench-fullscreen.js";
 import * as barrel from "../.agents/scripts/shadow-claw-draw-element.js";
 
 test("Pass 1 Barrel & Classes: export cleanly in Node.js", () => {

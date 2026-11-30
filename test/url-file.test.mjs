@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDrawFileFromUrl } from "../.agents/scripts/shadow-claw-draw-url-file.js";
-import { scdraw } from "../.agents/scripts/shadow-claw-draw-engine.js";
+import { scdraw } from "../.agents/scripts/shadow-claw-draw-engine/scdraw.js";
 
 test("openDrawFileFromUrl prompts before loading and loads SVG on confirm", async () => {
   globalThis.__scdrawHandledUrlFile = null;
@@ -105,11 +105,13 @@ test("openDrawFileFromUrl imports animated SVG into Animation Studio frames when
 
   try {
     const { serializeAnimatedVectorDocumentToSvg } =
-      await import("../.agents/scripts/shadow-claw-draw-anim-svg.js");
-    const { createAnimationDocument, applyAnimationCommand } =
-      await import("../.agents/scripts/shadow-claw-draw-animation.js");
+      await import("../.agents/scripts/shadow-claw-draw-anim-svg/serialize-animated-vector-document-to-svg.js");
+    const { createAnimationDocument } =
+      await import("../.agents/scripts/shadow-claw-draw-animation/create-animation-document.js");
+    const { applyAnimationCommand } =
+      await import("../.agents/scripts/shadow-claw-draw-animation/apply-animation-command.js");
     const { normalizeVectorElement } =
-      await import("../.agents/scripts/shadow-claw-draw-vector.js");
+      await import("../.agents/scripts/shadow-claw-draw-vector/normalize-vector-element.js");
 
     let sampleAnim = createAnimationDocument({
       mode: "vector",

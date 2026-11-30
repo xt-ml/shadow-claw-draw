@@ -8,44 +8,65 @@
  * - Extract recorded clip or imported video directly into Bitmap Animation frames
  */
 
-import { SHARED_STYLES } from "./shadow-claw-draw-styles.js";
-import { scdraw } from "../shadow-claw-draw-engine.js";
+/** @import {
+ *   CaptureRecordController,
+ *   ManagedMediaStream,
+ *   MediaStreamLike,
+ *   NormalizedAnimationAudioTrack,
+ * } from "../types.js" */
+
+import { SHARED_STYLES } from "./shadow-claw-draw-styles/shadow-claw-draw-styles.js";
+import { scdraw } from "../shadow-claw-draw-engine/scdraw.js";
 import { effect } from "../shadow-claw-draw-signals.js";
-import { formatFileSize } from "../shadow-claw-draw-fs.js";
-import {
-  isScreenCaptureSupported,
-  isMicrophoneCaptureSupported,
-  listAudioInputDevices,
-  startScreenCapture,
-  startWebcamCapture,
-  startMicrophoneCapture,
-  stopMediaStream,
-  recordMediaStream,
-  extractFramesFromVideoBlob,
-} from "../shadow-claw-draw-capture.js";
+import { formatFileSize } from "shadow-claw/utils/workspace-fs";
+import { isScreenCaptureSupported } from "../shadow-claw-draw-capture/is-screen-capture-supported.js";
+import { isMicrophoneCaptureSupported } from "../shadow-claw-draw-capture/is-microphone-capture-supported.js";
+import { listAudioInputDevices } from "../shadow-claw-draw-capture/list-audio-input-devices.js";
+import { startScreenCapture } from "../shadow-claw-draw-capture/start-screen-capture.js";
+import { startWebcamCapture } from "../shadow-claw-draw-capture/start-webcam-capture.js";
+import { startMicrophoneCapture } from "../shadow-claw-draw-capture/start-microphone-capture.js";
+import { stopMediaStream } from "../shadow-claw-draw-capture/stop-media-stream.js";
+import { recordMediaStream } from "../shadow-claw-draw-capture/record-media-stream.js";
+import { extractFramesFromVideoBlob } from "../shadow-claw-draw-capture/extract-frames-from-video-blob.js";
 
 import {
   BaseElement,
   defineElement,
 } from "shadow-claw/components/shadow-claw-element";
 
+/**
+ * Screen, webcam, microphone, and media-clip capture panel (`<shadow-claw-draw-capture-panel>`).
+ */
 export class ShadowClawDrawCapturePanel extends BaseElement {
   constructor() {
     super();
     if (this.attachShadow) {
       this.attachShadow({ mode: "open" });
     }
+    /** @type {(() => void) | null} */
     this._dispose = null;
+    /** @type {ManagedMediaStream | MediaStream | MediaStreamLike | null} */
     this._stream = null;
+    /** @type {CaptureRecordController | null} */
     this._recHandle = null;
+    /** @type {Blob | null} */
     this._recordedBlob = null;
+    /** @type {boolean} */
     this._recordedHasAudio = false;
+    /** @type {boolean} */
     this._recordedHasVideo = false;
+    /** @type {string} */
     this._recordedName = "";
+    /** @type {string | null} */
     this._videoUrl = null;
+    /** @type {string | null} */
     this._audioPreviewUrl = null;
   }
 
+  /**
+   * Renders the panel, binds capture handlers, enumerates audio inputs, and subscribes to audio state.
+   * @returns {void}
+   */
   connectedCallback() {
     this.render();
     this._attachListeners();
@@ -56,6 +77,10 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
     });
   }
 
+  /**
+   * Cancels recordings, stops active media streams, and revokes Object URLs on detach.
+   * @returns {void}
+   */
   disconnectedCallback() {
     if (this._dispose) {
       this._dispose();
@@ -70,6 +95,10 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
     }
   }
 
+  /**
+   * Cancels active recording handles and releases active streams/URLs.
+   * @returns {void}
+   */
   _cleanupStream() {
     this._recHandle?.cancel?.();
     this._recHandle = null;
@@ -85,14 +114,25 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
     }
   }
 
+  /**
+   * Updates the capture status badge and global DrawEngine status line.
+   * @param {string} msg
+   * @returns {void}
+   */
   _setStatus(msg) {
     const el = this.shadowRoot?.getElementById("scdraw-cap-status");
     if (el) el.textContent = msg;
     scdraw.statusMessage.set(msg);
   }
 
+  /**
+   * Refreshes the microphone device dropdown from `listAudioInputDevices()`.
+   * @returns {Promise<void>}
+   */
   async _refreshAudioDevices() {
-    const sel = this.shadowRoot?.getElementById("scdraw-cap-mic-device");
+    const sel = /** @type {HTMLSelectElement | null} */ (
+      this.shadowRoot?.getElementById("scdraw-cap-mic-device")
+    );
     if (!sel) return;
     const prev = sel.value;
     const devices = await listAudioInputDevices();
@@ -112,12 +152,21 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
     }
   }
 
+  /**
+   * Synchronizes attached animation audio track preview UI.
+   * @param {NormalizedAnimationAudioTrack | null | undefined} audio
+   * @returns {void}
+   */
   _syncAudioUI(audio) {
     const root = this.shadowRoot;
     if (!root) return;
     const infoEl = root.getElementById("scdraw-cap-audio-info");
-    const audioPreview = root.getElementById("scdraw-cap-audio-preview");
-    const clearBtn = root.getElementById("scdraw-cap-audio-clear");
+    const audioPreview = /** @type {HTMLAudioElement | null} */ (
+      root.getElementById("scdraw-cap-audio-preview")
+    );
+    const clearBtn = /** @type {HTMLButtonElement | null} */ (
+      root.getElementById("scdraw-cap-audio-clear")
+    );
 
     if (this._audioPreviewUrl) {
       try {
@@ -131,9 +180,12 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
         infoEl.textContent = `${audio.name} (${formatFileSize(audio.bytes.byteLength)})`;
       }
       if (audioPreview) {
-        const blob = new Blob([audio.bytes], {
-          type: audio.mimeType || "audio/webm",
-        });
+        const blob = new Blob(
+          [/** @type {Uint8Array<ArrayBuffer>} */ (audio.bytes)],
+          {
+            type: audio.mimeType || "audio/webm",
+          },
+        );
         this._audioPreviewUrl = URL.createObjectURL(blob);
         audioPreview.src = this._audioPreviewUrl;
         audioPreview.hidden = false;
@@ -149,6 +201,10 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
     }
   }
 
+  /**
+   * Binds capture source, recording transport, frame extraction, and audio attachment handlers.
+   * @returns {void}
+   */
   _attachListeners() {
     const root = this.shadowRoot;
     if (!root) return;
@@ -158,18 +214,40 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
     const micBtn = root.getElementById("scdraw-cap-mic");
     if (micBtn) micBtn.hidden = !isMicrophoneCaptureSupported();
 
-    const videoEl = root.getElementById("scdraw-cap-video");
-    const recBtn = root.getElementById("scdraw-cap-record");
-    const stopBtn = root.getElementById("scdraw-cap-stop");
-    const pipBtn = root.getElementById("scdraw-cap-pip");
-    const extractBtn = root.getElementById("scdraw-cap-extract");
-    const audioModeSel = root.getElementById("scdraw-cap-audio-mode");
-    const micDeviceSel = root.getElementById("scdraw-cap-mic-device");
-    const resSel = root.getElementById("scdraw-cap-res");
+    const videoEl = /** @type {HTMLVideoElement | null} */ (
+      root.getElementById("scdraw-cap-video")
+    );
+    const recBtn = /** @type {HTMLButtonElement | null} */ (
+      root.getElementById("scdraw-cap-record")
+    );
+    const stopBtn = /** @type {HTMLButtonElement | null} */ (
+      root.getElementById("scdraw-cap-stop")
+    );
+    const pipBtn = /** @type {HTMLButtonElement | null} */ (
+      root.getElementById("scdraw-cap-pip")
+    );
+    const extractBtn = /** @type {HTMLButtonElement | null} */ (
+      root.getElementById("scdraw-cap-extract")
+    );
+    const audioModeSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-cap-audio-mode")
+    );
+    const micDeviceSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-cap-mic-device")
+    );
+    const resSel = /** @type {HTMLSelectElement | null} */ (
+      root.getElementById("scdraw-cap-res")
+    );
     const audioLoadBtn = root.getElementById("scdraw-cap-audio-load");
     const audioFileIn = root.getElementById("scdraw-cap-audio-file");
     const audioClearBtn = root.getElementById("scdraw-cap-audio-clear");
 
+    /**
+     * Binds an acquired `MediaStream` to the video preview element and recording controls.
+     * @param {ManagedMediaStream | MediaStream | MediaStreamLike} stream
+     * @param {{ audioOnly?: boolean }} [options]
+     * @returns {void}
+     */
     const bindStream = (stream, { audioOnly = false } = {}) => {
       this._cleanupStream();
       this._stream = stream;
@@ -180,7 +258,7 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
         if (hasVideo) {
           videoEl.muted = true;
           videoEl.controls = false;
-          videoEl.srcObject = stream;
+          videoEl.srcObject = /** @type {MediaProvider} */ (stream);
           videoEl.hidden = false;
           videoEl.play?.().catch(() => {});
         } else {
@@ -200,6 +278,15 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
       );
     };
 
+    /**
+     * Collects selected capture resolution and audio routing preferences.
+     * @returns {{
+     *   includeSystemAudio: boolean,
+     *   includeMicrophone: boolean,
+     *   audioDeviceId: string,
+     *   resolutionPreset: string,
+     * }}
+     */
     const getCaptureOptions = () => {
       const audioMode = audioModeSel?.value || "none";
       const audioDeviceId = micDeviceSel?.value || "";
@@ -217,7 +304,7 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
         bindStream(await startScreenCapture(getCaptureOptions()));
       } catch (err) {
         this._setStatus(
-          `Screen capture failed: ${err?.message || String(err)}`,
+          `Screen capture failed: ${err instanceof Error ? err.message : String(err)}`,
         );
       }
     });
@@ -228,7 +315,9 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
         try {
           bindStream(await startWebcamCapture(getCaptureOptions()));
         } catch (err) {
-          this._setStatus(`Webcam failed: ${err?.message || String(err)}`);
+          this._setStatus(
+            `Webcam failed: ${err instanceof Error ? err.message : String(err)}`,
+          );
         }
       });
 
@@ -239,21 +328,28 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
           audioOnly: true,
         });
       } catch (err) {
-        this._setStatus(`Microphone failed: ${err?.message || String(err)}`);
+        this._setStatus(
+          `Microphone failed: ${err instanceof Error ? err.message : String(err)}`,
+        );
       }
     });
 
     recBtn?.addEventListener("click", async () => {
-      if (!this._stream) return;
-      const startDelaySec =
-        Number(root.getElementById("scdraw-cap-delay")?.value) || 0;
-      const timerSec =
-        Number(root.getElementById("scdraw-cap-timer")?.value) || 0;
+      const activeStream = this._stream;
+      if (!activeStream) return;
+      const delayIn = /** @type {HTMLInputElement | null} */ (
+        root.getElementById("scdraw-cap-delay")
+      );
+      const timerIn = /** @type {HTMLInputElement | null} */ (
+        root.getElementById("scdraw-cap-timer")
+      );
+      const startDelaySec = Number(delayIn?.value) || 0;
+      const timerSec = Number(timerIn?.value) || 0;
       if (recBtn) recBtn.disabled = true;
       if (stopBtn) stopBtn.disabled = false;
       if (extractBtn) extractBtn.disabled = true;
 
-      this._recHandle = recordMediaStream(this._stream, {
+      this._recHandle = recordMediaStream(activeStream, {
         startDelaySec,
         timerSec,
         onCountdown: (_sec, label) => {
@@ -269,7 +365,7 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
 
       try {
         const res = await this._recHandle.promise;
-        stopMediaStream(this._stream);
+        stopMediaStream(activeStream);
         this._stream = null;
         if (stopBtn) stopBtn.disabled = true;
         if (res.blob) {
@@ -311,7 +407,9 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
           );
         }
       } catch (err) {
-        this._setStatus(`Recording error: ${err?.message || String(err)}`);
+        this._setStatus(
+          `Recording error: ${err instanceof Error ? err.message : String(err)}`,
+        );
       }
     });
 
@@ -321,17 +419,26 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
 
     pipBtn?.addEventListener("click", async () => {
       try {
-        await videoEl?.requestPictureInPicture?.();
+        if (videoEl) {
+          await videoEl.requestPictureInPicture?.();
+        }
       } catch (err) {
-        this._setStatus(`PiP unavailable: ${err?.message || String(err)}`);
+        this._setStatus(
+          `PiP unavailable: ${err instanceof Error ? err.message : String(err)}`,
+        );
       }
     });
 
     extractBtn?.addEventListener("click", async () => {
       if (!this._recordedBlob || !this._recordedHasVideo) return;
-      const fps = Number(root.getElementById("scdraw-cap-fps")?.value) || 12;
-      const maxWidth =
-        Number(root.getElementById("scdraw-cap-maxw")?.value) || 512;
+      const fpsEl = /** @type {HTMLInputElement | null} */ (
+        root.getElementById("scdraw-cap-fps")
+      );
+      const maxWEl = /** @type {HTMLInputElement | null} */ (
+        root.getElementById("scdraw-cap-maxw")
+      );
+      const fps = Number(fpsEl?.value) || 12;
+      const maxWidth = Number(maxWEl?.value) || 512;
       this._setStatus("Extracting frames...");
       try {
         const res = await extractFramesFromVideoBlob(this._recordedBlob, {
@@ -360,7 +467,9 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
             : `Extracted ${res.frames.length} frames`,
         );
       } catch (err) {
-        this._setStatus(`Extract failed: ${err?.message || String(err)}`);
+        this._setStatus(
+          `Extract failed: ${err instanceof Error ? err.message : String(err)}`,
+        );
       }
     });
 
@@ -369,8 +478,9 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
     });
 
     audioFileIn?.addEventListener("change", async (e) => {
-      const file = e.target?.files?.[0];
-      if (!file) return;
+      const target = /** @type {HTMLInputElement | null} */ (e.target);
+      const file = target?.files?.[0];
+      if (!file || !target) return;
       try {
         const bytes = new Uint8Array(await file.arrayBuffer());
         scdraw.setAnimationAudio({
@@ -380,9 +490,11 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
           source: "file",
         });
       } catch (err) {
-        this._setStatus(`Audio load failed: ${err?.message || String(err)}`);
+        this._setStatus(
+          `Audio load failed: ${err instanceof Error ? err.message : String(err)}`,
+        );
       } finally {
-        e.target.value = "";
+        target.value = "";
       }
     });
 
@@ -391,6 +503,10 @@ export class ShadowClawDrawCapturePanel extends BaseElement {
     });
   }
 
+  /**
+   * Renders the screen/webcam capture panel shadow DOM template.
+   * @returns {void}
+   */
   render() {
     if (!this.shadowRoot) return;
     this.shadowRoot.innerHTML = `
