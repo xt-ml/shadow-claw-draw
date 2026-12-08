@@ -22,7 +22,31 @@ test("DOM: ShadowClawDrawBitmapWorkbench toolbar, brush, resize canvas, selectio
     dom.triggerResize(800, 700);
     dom.triggerResize(1280, 800);
 
-    sr.getElementById("scdraw-bmp-more-toggle")?.click();
+    const bmpMoreBtn = sr.getElementById("scdraw-bitmap-more-toggle");
+    const bmpSecondaryBar = sr.getElementById("scdraw-bitmap-secondary-bar");
+    assert.ok(bmpMoreBtn, "Bitmap More button exists");
+    assert.ok(bmpSecondaryBar, "Bitmap secondary bar exists");
+    assert.equal(bmpMoreBtn.hidden, false);
+    assert.equal(
+      bmpMoreBtn.getAttribute("aria-controls"),
+      "scdraw-bitmap-secondary-bar",
+    );
+    bmpMoreBtn.click();
+    assert.equal(bmpMoreBtn.getAttribute("aria-expanded"), "true");
+    assert.equal(
+      bmpSecondaryBar.classList.contains(
+        "scdraw-bitmap-wb__secondary-bar--open",
+      ),
+      true,
+    );
+    bmpMoreBtn.click();
+    assert.equal(bmpMoreBtn.getAttribute("aria-expanded"), "false");
+    assert.equal(
+      bmpSecondaryBar.classList.contains(
+        "scdraw-bitmap-wb__secondary-bar--open",
+      ),
+      false,
+    );
     sr.getElementById("scdraw-bmp-new")?.click();
     sr.getElementById("scdraw-bmp-zoom-in")?.click();
     sr.getElementById("scdraw-bmp-zoom-out")?.click();

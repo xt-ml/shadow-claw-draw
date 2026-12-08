@@ -16,6 +16,7 @@ import { openDrawFileFromUrl } from "../../shadow-claw-draw-url-file.js";
 import { SHARED_STYLES } from "../shadow-claw-draw-styles/shadow-claw-draw-styles.js";
 import { computeWorkspaceGridColumns } from "../shadow-claw-draw-styles/compute-workspace-grid-columns.js";
 import { installPageSwipeGuard } from "../shadow-claw-draw-styles/install-page-swipe-guard.js";
+import { setupSecondaryBarToggle } from "../shadow-claw-draw-styles/setup-secondary-bar-toggle.js";
 import { setupWorkbenchFullscreen } from "../shadow-claw-draw-styles/setup-workbench-fullscreen.js";
 import { scdraw } from "../../shadow-claw-draw-engine/scdraw.js";
 import { effect } from "../../shadow-claw-draw-signals.js";
@@ -468,15 +469,13 @@ export class ShadowClawDrawAnimationWorkbench extends BaseElement {
     const root = this.shadowRoot;
     if (!root) return;
 
-    const moreBtn = root.getElementById("scdraw-anim-more-toggle");
-    const secondaryBar = root.getElementById("scdraw-anim-secondary-bar");
-    moreBtn?.addEventListener("click", () => {
-      this._moreOpen = !this._moreOpen;
-      moreBtn.setAttribute("aria-expanded", String(this._moreOpen));
-      secondaryBar?.classList.toggle(
-        "scdraw-anim-wb__secondary-bar--open",
-        this._moreOpen,
-      );
+    setupSecondaryBarToggle({
+      moreBtn: root.getElementById("scdraw-anim-more-toggle"),
+      secondaryBar: root.getElementById("scdraw-anim-secondary-bar"),
+      openClass: "scdraw-anim-wb__secondary-bar--open",
+      onToggle: (open) => {
+        this._moreOpen = open;
+      },
     });
 
     root.getElementById("scdraw-anim-mode")?.addEventListener("change", (e) => {

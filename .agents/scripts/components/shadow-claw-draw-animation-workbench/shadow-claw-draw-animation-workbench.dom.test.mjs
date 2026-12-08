@@ -23,7 +23,27 @@ test("DOM: ShadowClawDrawAnimationWorkbench toolbar, mode switch, stage resize, 
     dom.triggerResize(800, 700);
     dom.triggerResize(1280, 800);
 
-    sr.getElementById("scdraw-anim-more-toggle")?.click();
+    const animMoreBtn = sr.getElementById("scdraw-anim-more-toggle");
+    const animSecondaryBar = sr.getElementById("scdraw-anim-secondary-bar");
+    assert.ok(animMoreBtn, "Animation More button exists");
+    assert.ok(animSecondaryBar, "Animation secondary bar exists");
+    assert.equal(animMoreBtn.hidden, false);
+    animMoreBtn.click();
+    assert.equal(animMoreBtn.getAttribute("aria-expanded"), "true");
+    assert.equal(
+      animSecondaryBar.classList.contains(
+        "scdraw-anim-wb__secondary-bar--open",
+      ),
+      true,
+    );
+    animMoreBtn.click();
+    assert.equal(animMoreBtn.getAttribute("aria-expanded"), "false");
+    assert.equal(
+      animSecondaryBar.classList.contains(
+        "scdraw-anim-wb__secondary-bar--open",
+      ),
+      false,
+    );
     sr.getElementById("scdraw-anim-play")?.click();
     sr.getElementById("scdraw-anim-play")?.click();
     sr.getElementById("scdraw-anim-undo")?.click();

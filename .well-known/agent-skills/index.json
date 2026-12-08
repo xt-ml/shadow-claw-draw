@@ -36,6 +36,13 @@
       "description": "Create, edit, align, layer, and export W3C SVG vector illustrations in ShadowClaw Draw Vector Studio using declarative scdraw_* tools.",
       "url": "../../.agents/skills/vector-illustration/SKILL.md",
       "digest": "sha256:3490efcc079e30eb08e1044348e92b909f40bd09c367e377fb84c2c692de6b56"
+    },
+    {
+      "name": "webvm-alpine",
+      "type": "skill-md",
+      "description": "Run Linux commands, install Alpine aarch64 packages, sync workspace files, and launch X11 GUI apps safely inside ShadowClaw's Unkernel WebVM (with graceful fallback to v86, just-bash, or headless mode).",
+      "url": "../../.agents/skills/webvm-alpine/SKILL.md",
+      "digest": "sha256:a0c92fe345d7ee625926da1494fd3884bedaebf32d10ba3a3656b86852b1b497"
     }
   ],
   "tools": [
@@ -273,7 +280,7 @@
       "name": "shadow-claw-draw-animation-workbench",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-animation-workbench.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-animation-workbench/shadow-claw-draw-animation-workbench.js",
-      "digest": "sha256:94db647758e76e5b8de5ddd913cef4eb4e395d56de7dc1c3ff777b0072668f9a"
+      "digest": "sha256:9b652cc9628e338373bd6e209a91f92b705ffbd85a5ea2f2c8238eb69a65e0af"
     },
     {
       "name": "client-to-bitmap-point",
@@ -321,7 +328,7 @@
       "name": "shadow-claw-draw-bitmap-workbench",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-bitmap-workbench.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-bitmap-workbench/shadow-claw-draw-bitmap-workbench.js",
-      "digest": "sha256:697667e54aff33ad95df4ab3f18bf23ba3c7e3eabfc81638ca5a66a0f169fa05"
+      "digest": "sha256:4321f30bd12101532a838bffebae846e3f65c4a9de489908b7c467dc21615c66"
     },
     {
       "name": "shadow-claw-draw-capture-panel",
@@ -388,6 +395,12 @@
       "description": "Portable ESM engine logic and tool execution handler for resolve-workbench-fullscreen-state.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-styles/resolve-workbench-fullscreen-state.js",
       "digest": "sha256:16e45f3c3fcb57200119fccf3fc1c3ff35ff755b27db1fdffc08b9be33a6c6f8"
+    },
+    {
+      "name": "setup-secondary-bar-toggle",
+      "description": "Portable ESM engine logic and tool execution handler for setup-secondary-bar-toggle.",
+      "url": "../../.agents/scripts/components/shadow-claw-draw-styles/setup-secondary-bar-toggle.js",
+      "digest": "sha256:dfcb6c29e4ee5909bcdf93421715ae24d3ed8f49ae332f567b0bc7cbcbdc0907"
     },
     {
       "name": "setup-workbench-fullscreen",
@@ -471,7 +484,7 @@
       "name": "shadow-claw-draw-vector-workbench",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-draw-vector-workbench.",
       "url": "../../.agents/scripts/components/shadow-claw-draw-vector-workbench/shadow-claw-draw-vector-workbench.js",
-      "digest": "sha256:19fe3bd00b19c29dfeb5cd678160bc8e2824b7ddce0c2a50057e398627c64f47"
+      "digest": "sha256:b8b971a9f063ece3f7fe311633824abbba56aff2547f1f1c1238e62a6dce02da"
     },
     {
       "name": "types",
@@ -1442,6 +1455,7 @@
       "../../.agents/scripts/components/shadow-claw-draw-styles/compute-workspace-grid-columns.js",
       "../../.agents/scripts/components/shadow-claw-draw-styles/install-page-swipe-guard.js",
       "../../.agents/scripts/components/shadow-claw-draw-styles/resolve-workbench-fullscreen-state.js",
+      "../../.agents/scripts/components/shadow-claw-draw-styles/setup-secondary-bar-toggle.js",
       "../../.agents/scripts/components/shadow-claw-draw-styles/setup-workbench-fullscreen.js",
       "../../.agents/scripts/components/shadow-claw-draw-styles/shadow-claw-draw-styles.js",
       "../../.agents/scripts/components/shadow-claw-draw-timeline.js",

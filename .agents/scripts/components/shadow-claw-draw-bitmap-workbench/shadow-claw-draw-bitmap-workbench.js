@@ -14,6 +14,7 @@ import { openDrawFileFromUrl } from "../../shadow-claw-draw-url-file.js";
 import { SHARED_STYLES } from "../shadow-claw-draw-styles/shadow-claw-draw-styles.js";
 import { computeWorkspaceGridColumns } from "../shadow-claw-draw-styles/compute-workspace-grid-columns.js";
 import { installPageSwipeGuard } from "../shadow-claw-draw-styles/install-page-swipe-guard.js";
+import { setupSecondaryBarToggle } from "../shadow-claw-draw-styles/setup-secondary-bar-toggle.js";
 import { setupWorkbenchFullscreen } from "../shadow-claw-draw-styles/setup-workbench-fullscreen.js";
 import { scdraw } from "../../shadow-claw-draw-engine/scdraw.js";
 import { effect } from "../../shadow-claw-draw-signals.js";
@@ -425,17 +426,13 @@ export class ShadowClawDrawBitmapWorkbench extends BaseElement {
     const root = this.shadowRoot;
     if (!root) return;
 
-    const moreBtn = root.getElementById("shadow-claw-draw-bitmap-more-toggle");
-    const secondaryBar = root.getElementById(
-      "shadow-claw-draw-bitmap-secondary-bar",
-    );
-    moreBtn?.addEventListener("click", () => {
-      this._moreOpen = !this._moreOpen;
-      moreBtn.setAttribute("aria-expanded", String(this._moreOpen));
-      secondaryBar?.classList.toggle(
-        "shadow-claw-draw-bitmap-wb__secondary-bar--open",
-        this._moreOpen,
-      );
+    setupSecondaryBarToggle({
+      moreBtn: root.getElementById("scdraw-bitmap-more-toggle"),
+      secondaryBar: root.getElementById("scdraw-bitmap-secondary-bar"),
+      openClass: "scdraw-bitmap-wb__secondary-bar--open",
+      onToggle: (open) => {
+        this._moreOpen = open;
+      },
     });
 
     root.getElementById("scdraw-bmp-new")?.addEventListener("click", () => {
@@ -1155,10 +1152,10 @@ export class ShadowClawDrawBitmapWorkbench extends BaseElement {
               </div>
               <button
                 type="button"
-                id="shadow-claw-draw-bitmap-more-toggle"
+                id="scdraw-bitmap-more-toggle"
                 class="scdraw-btn scdraw-btn--sm scdraw-bitmap-wb__more-toggle"
                 aria-expanded="false"
-                aria-controls="shadow-claw-draw-bitmap-secondary-bar">More ▾</button>
+                aria-controls="scdraw-bitmap-secondary-bar">More ▾</button>
             </div>
           </div>
 

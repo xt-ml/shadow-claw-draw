@@ -24,8 +24,32 @@ test("DOM: ShadowClawDrawVectorWorkbench toolbar, panels, resize, fullscreen, ta
     dom.triggerResize(800, 700);
     dom.triggerResize(1280, 800);
 
-    // Toolbar buttons
-    sr.getElementById("scdraw-more-toggle")?.click();
+    // Toolbar buttons & secondary drawer toggle
+    const vecMoreBtn = sr.getElementById("scdraw-vector-more-toggle");
+    const vecSecondaryBar = sr.getElementById("scdraw-vector-secondary-bar");
+    assert.ok(vecMoreBtn, "Vector More button exists");
+    assert.ok(vecSecondaryBar, "Vector secondary bar exists");
+    assert.equal(vecMoreBtn.hidden, false);
+    assert.equal(
+      vecMoreBtn.getAttribute("aria-controls"),
+      "scdraw-vector-secondary-bar",
+    );
+    vecMoreBtn.click();
+    assert.equal(vecMoreBtn.getAttribute("aria-expanded"), "true");
+    assert.equal(
+      vecSecondaryBar.classList.contains(
+        "scdraw-vector-wb__secondary-bar--open",
+      ),
+      true,
+    );
+    vecMoreBtn.click();
+    assert.equal(vecMoreBtn.getAttribute("aria-expanded"), "false");
+    assert.equal(
+      vecSecondaryBar.classList.contains(
+        "scdraw-vector-wb__secondary-bar--open",
+      ),
+      false,
+    );
     sr.getElementById("scdraw-btn-new")?.click();
     scdraw.dispatchVectorCommand({
       type: "add_element",
